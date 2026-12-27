@@ -40,7 +40,7 @@ jobs:
 
       - name: Python unit tests
         run: |
-          python3 -m pip install --quiet numpy
+          python3 -m pip install --quiet numpy scipy netCDF4 astropy
           python3 -m unittest tools/test_triage_atlas.py
           python3 -m unittest discover -s tools/builders/observations -p "test_*.py"
 
