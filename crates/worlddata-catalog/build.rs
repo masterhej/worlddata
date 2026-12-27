@@ -86,6 +86,29 @@ struct ChannelRow {
     commercial_provider: Option<String>,
     aliases: String,
     description: String,
+    #[serde(default)]
+    measurement_note: String,
+    #[serde(default)]
+    reference_period: String,
+    #[serde(default)]
+    source_edition: String,
+    #[serde(default)]
+    atlas_ids: Vec<String>,
+}
+
+#[derive(Deserialize)]
+struct ReadinessFile {
+    #[serde(default)]
+    families: Vec<ReadinessRow>,
+}
+#[derive(Deserialize)]
+struct ReadinessRow {
+    id: String,
+    #[serde(default)]
+    channel: Option<String>,
+    provider: String,
+    status: String,
+    commercial_ok: bool,
 }
 
 fn read_toml<T: for<'de> Deserialize<'de>>(path: &Path) -> T {
@@ -148,6 +171,8 @@ fn main() {
     let mut providers: Vec<ProviderRow> =
         read_toml::<ProvidersFile>(&manifest_dir.join("providers.toml")).providers;
     providers.sort_by(|a, b| a.id.cmp(&b.id));
+    let readiness_path = manifest_dir.join("atlas").join("readiness.toml");
+    let readiness_families = read_toml::<ReadinessFile>(&readiness_path).families;
 
     let mut chan_files: Vec<PathBuf> = fs::read_dir(manifest_dir.join("channels"))
         .expect("manifest/channels dir")
@@ -225,6 +250,38 @@ fn main() {
         );
     }
 
+    assert!(
+        !readiness_families.is_empty(),
+        "manifest/atlas/readiness.toml must define at least one readiness family"
+    );
+
+    let mut readiness_comm_ok: BTreeMap<&str, bool> = BTreeMap::new();
+    for fam in &readiness_families {
+        match fam.status.as_str() {
+            "implemented" => {
+                let Some(ch) = fam.channel.as_deref() else {
+                    panic!("implemented readiness family {} missing channel", fam.id);
+                };
+                assert!(
+                    seen_keys.contains(ch),
+                    "implemented readiness family {} references unknown channel {}",
+                    fam.id,
+                    ch
+                );
+                let prov_ok = prov_idx
+                    .get(fam.provider.as_str())
+                    .is_some_and(|&idx| providers[idx].commercial_ok);
+                let fam_ok = fam.commercial_ok && prov_ok;
+                let entry = readiness_comm_ok.entry(ch).or_insert(true);
+                if !fam_ok {
+                    *entry = false;
+                }
+            }
+            "queued" | "blocked" => {}
+            other => panic!("readiness family {} has invalid status {other:?}", fam.id),
+        }
+    }
+
     let mut out = String::from("// Auto-generated from worlddata/manifest/*.toml by build.rs.\n");
     out.push_str("pub const DOMAINS: &[DomainMeta] = &[\n");
     for d in &domains {
@@ -272,8 +329,10 @@ fn main() {
         let pi = prov_idx[c.provider.as_str()];
         let cpi = c.commercial_provider.as_deref().map(|cp| prov_idx[cp]);
         let colls: Vec<String> = c.collections.iter().map(|x| format!("{:?}", x)).collect();
+        let atlas_ids: Vec<String> = c.atlas_ids.iter().map(|x| format!("{:?}", x)).collect();
+        let r_ok = readiness_comm_ok.get(c.key.as_str()) != Some(&false);
         out.push_str(&format!(
-            "    ChannelMeta {{ key: {:?}, rust_ident: {:?}, title: {:?}, short: {:?}, domain: {:?}, domain_index: {}, collections: &[{}], source: {}, tier: {}, rank: {}, cadence: {}, mapped: {}, requires_key: {}, provider: {:?}, provider_index: {}, commercial_provider: {:?}, commercial_provider_index: {:?}, aliases: {:?}, description: {:?} }},\n",
+            "    ChannelMeta {{ key: {:?}, rust_ident: {:?}, title: {:?}, short: {:?}, domain: {:?}, domain_index: {}, collections: &[{}], source: {}, tier: {}, rank: {}, cadence: {}, mapped: {}, requires_key: {}, provider: {:?}, provider_index: {}, commercial_provider: {:?}, commercial_provider_index: {:?}, aliases: {:?}, description: {:?}, measurement_note: {:?}, reference_period: {:?}, source_edition: {:?}, atlas_ids: &[{}], readiness_commercial_ok: {} }},\n",
             c.key,
             c.rust_ident,
             c.title,
@@ -292,7 +351,12 @@ fn main() {
             c.commercial_provider.as_deref(),
             cpi,
             c.aliases,
-            c.description
+            c.description,
+            c.measurement_note,
+            c.reference_period,
+            c.source_edition,
+            atlas_ids.join(", "),
+            r_ok
         ));
     }
     out.push_str("];\n");

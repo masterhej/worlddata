@@ -602,3 +602,30 @@ parents = ["planet"]
 lead = "common_era"
 order = 67
 aliases = "paleoclimate common era pages2k deep time cenozoic benthic sea level ice core"
+
+[[collections]]
+id = "planetary_pulse"
+rust_ident = "PlanetaryPulse"
+label = "Planetary benchmarks"
+parents = ["planet"]
+lead = "temp_benchmarks"
+order = 68
+aliases = "global temperature hadcrut gistemp noaa globaltemp greenhouse radiative forcing aggi sea ice nsidc ocean ph acidification aloha"
+
+[[collections]]
+id = "clean_transition"
+rust_ident = "CleanTransition"
+label = "Energy & circularity"
+parents = ["transition"]
+lead = "renewable_shares"
+order = 69
+aliases = "renewables clean energy solar wind waste recycling circular green economy eurostat"
+
+[[collections]]
+id = "human_pulse"
+rust_ident = "HumanPulse"
+label = "Health, firms & R&D"
+parents = ["transition"]
+lead = "health_spending"
+order = 70
+aliases = "health spending out of pocket dependency ratio aging demography fertility r&d innovation startups business dynamics"

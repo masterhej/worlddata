@@ -166,7 +166,7 @@ rank = 300
 cadence = "realtime"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "national_open_portals"
 aliases = "radiation dosimetry gamma germany bundesland environment bfs odl hko hong kong china"
 description = "Hourly ambient gamma from German BfS stations and states or the Hong Kong Observatory network"
 
@@ -183,9 +183,13 @@ rank = 310
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "scientific_archives"
+provider = "nsidc"
 aliases = "sea ice arctic antarctic extent"
 description = "NOAA/NSIDC paired polar ice concentration, seasonal extent and historical comparison"
+measurement_note = "Sea ice extent counts grid cells with at least 15% concentration and exceeds concentration-weighted ice area; neither measures ice thickness or volume."
+reference_period = "1981-2010 median extent reference"
+source_edition = "NOAA@NSIDC Sea Ice Index v4.0 (G02135)"
+atlas_ids = ["nsidc:g02135_concentration"]
 
 [[channels]]
 key = "ocean_cargo"
@@ -217,7 +221,7 @@ rank = 330
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "bathymetry seafloor terrain canyon monterey hudson"
 description = "NOAA ETOPO 2022 relief and linked transects across submarine canyons around the world"
 
@@ -268,7 +272,7 @@ rank = 360
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_coops_ndbc"
 aliases = "buoy swell sea spectra"
 description = "Recorded NOAA buoy spectra, frequency slices and swell partitions at multiple wave stations"
 
@@ -302,7 +306,7 @@ rank = 380
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "usgs_smithsonian"
+provider = "usgs_water_geodesy"
 aliases = "tectonic displacement slow slip cascadia geodetic gnss"
 description = "Daily east, north and vertical GPS station displacements across North America in 1999"
 
@@ -319,7 +323,7 @@ rank = 390
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "eccc_ukea_usda"
 aliases = "snow snowpack drought reservoir sierra nevada snotel cascades rocky mountains"
 description = "Western US terrain and SNOTEL measurements of snow depth and water content for water years 2022 and 2023"
 
@@ -336,7 +340,7 @@ rank = 400
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "scientific_archives"
+provider = "national_open_portals"
 aliases = "gatun lake elevation panama canal water transits shipping ship beam drought locks traffic welland saint lawrence seaway montreal illinois ohio mississippi arkansas grain barge lock brittany bretagne france boats"
 description = "Water levels and monthly vessel counts or grain tonnage in Panama, North America and Brittany"
 
@@ -370,7 +374,7 @@ rank = 420
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "hawaii kamchatka tsunami tide water level harbor harbour hilo kahului honolulu"
 description = "One-minute NOAA tide gauge records and relief around Pacific harbors during the July 2025 tsunami"
 
@@ -387,7 +391,7 @@ rank = 430
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_coops_ndbc"
 aliases = "great lakes lake erie superior michigan huron ontario seiche storm surge water level toledo buffalo wind gauges"
 description = "December 2022 storm on all five Great Lakes, with four water gauges per lake and local wind observations"
 
@@ -404,7 +408,7 @@ rank = 440
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ngs"
 aliases = "garden key dry tortugas florida lidar topobathymetry seafloor reef bathymetry point cloud fort jefferson"
 description = "NOAA lidar returns and linked sections through coastal terrain, beaches, reefs and shallow water"
 
@@ -421,7 +425,7 @@ rank = 450
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "scientific_archives"
+provider = "nsidc"
 aliases = "great lakes lake superior michigan huron erie ontario st clair winter freshwater glerl freeze ice chart concentration"
 description = "NOAA ice concentration maps and lakewide totals for the Great Lakes and Lake St. Clair in February 2014 and 2024"
 
@@ -438,7 +442,7 @@ rank = 460
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "enso el nino niño pacific sst sea surface temperature anomaly"
 description = "NOAA tropical Pacific sea temperatures and anomalies across three warm seasons"
 
@@ -455,9 +459,13 @@ rank = 470
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_gml"
 aliases = "carbon dioxide co2 flask atmosphere mauna loa south pole seasonal"
 description = "Monthly NOAA flask CO2 observations with four reference stations, 1976-2025 where available"
+measurement_note = "Dry-air mole fraction (ppm) from discrete surface flask samples at four reference observatories; seasonal amplitude varies by latitude and differs from global annual emissions."
+reference_period = "1976-2025 monthly flask means"
+source_edition = "NOAA GML 2026-07-17"
+atlas_ids = ["noaa_gml:ccgg_flask_co2"]
 
 [[channels]]
 key = "ice_core"
@@ -472,7 +480,7 @@ rank = 480
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "nasa_jpl_gsfc"
+provider = "noaa_ncei"
 aliases = "epica antarctica dome c greenland vostok deuterium ice age air temperature paleoclimate proxy isotope"
 description = "Antarctic and Greenland ice cores with separate ice and air ages and site-specific climate indicators"
 
@@ -489,7 +497,7 @@ rank = 490
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_gml"
 aliases = "antarctic ozone hole polar ozonesonde south pole balloon profiles stratosphere ozone watch"
 description = "Paired NOAA balloon profiles with ozone, temperature and partial columns at eight launch sites"
 
@@ -523,7 +531,7 @@ rank = 510
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "moisture precipitation rain temperature ground soil uscrn durham tucson drought"
 description = "Compare storms at paired NOAA stations using hourly rain, soil moisture and temperature at five depths"
 
@@ -540,7 +548,7 @@ rank = 520
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "scientific_archives"
+provider = "usgs_water_geodesy"
 aliases = "usgs merced yosemite well water river runoff happy isles pohono streamflow discharge"
 description = "USGS terrain and paired discharge measurements along US rivers and streams, April-July 2022 and 2023"
 
@@ -625,9 +633,13 @@ rank = 570
 cadence = "static_archive"
 mapped = false
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "noaa coral reef watch puerto rico bleaching degree heating weeks dhw sea surface temperature sst"
 description = "Two 12-week calendars and an annual overlay of coral heat or sea temperature in 214 reef regions"
+measurement_note = "Degree Heating Weeks (DHW, deg C-weeks) accumulate 12-week thermal stress above local maximum monthly mean SST and differ from instantaneous SST and categorical bleaching alert levels."
+reference_period = "1985-2012 MMM climatology"
+source_edition = "NOAA Coral Reef Watch v3.1 Regional Virtual Stations"
+atlas_ids = ["noaa_crw:regional_dhw"]
 
 [[channels]]
 key = "fisheries"
@@ -645,6 +657,10 @@ requires_key = false
 provider = "world_bank_wdi"
 aliases = "world bank wdi fao fishstat capture fisheries aquaculture farmed fish catch harvest tonnes marine protection waters ocean"
 description = "Compare capture and farmed fisheries production and marine protection by economy"
+measurement_note = "Capture, aquaculture and total fisheries output share FAO data (including inland production); total output already includes capture and aquaculture. WDI aquaculture covers harvest for consumption including aquatic plants and excluding ornamentals; marine protected area (%) covers territorial waters only, not fishing effort."
+reference_period = "1990-2025 annual"
+source_edition = "World Bank WDI / FAO FishStat (Dec 2026)"
+atlas_ids = ["wdi:ER.FSH.PROD.MT", "wdi:ER.FSH.CAPT.MT", "wdi:ER.FSH.AQUA.MT", "wdi:ER.MRN.PTMR.ZS"]
 
 [[channels]]
 key = "temperature_record"
@@ -659,9 +675,13 @@ rank = 590
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "hadobs_metoffice"
 aliases = "hadcrut5 hadsst4 crutem5 met office global warming climate change land sea surface temperature anomaly hemisphere"
 description = "Read global or hemispheric temperature anomalies and uncertainty by year and month from 1850"
+measurement_note = "Anomalies (deg C) are relative to 1961-1990, not 1850-1900 preindustrial; HadCRUT5 blends CRUTEM5 land air and HadSST4 sea surface temperature with 95% confidence bounds."
+reference_period = "1961-1990 baseline (1850-2025)"
+source_edition = "Met Office Hadley Centre / CRU HadCRUT5, HadSST4, CRUTEM5"
+atlas_ids = ["hadobs:hadcrut5_monthly", "hadobs:hadsst4", "hadobs:crutem5"]
 
 [[channels]]
 key = "sea_level_record"
@@ -676,9 +696,13 @@ rank = 600
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_coops_ndbc"
 aliases = "noaa co-ops relative mean sea level tides coastal gauges monthly high low water"
 description = "Explore monthly mean sea level, high water and low water relative to each local tide gauge datum"
+measurement_note = "Relative coastal water levels include local vertical land motion (subsidence or uplift) and use each station's local tidal datum; stations do not share a single global zero."
+reference_period = "1983-2001 NTDE station datum"
+source_edition = "NOAA CO-OPS Monthly Verified Water Levels"
+atlas_ids = ["noaa_coops:monthly_msl"]
 
 [[channels]]
 key = "country_climate"
@@ -693,9 +717,13 @@ rank = 610
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "cru_uea"
 aliases = "cru cy 1901 2025 country territory rain precipitation monthly normals wet days temperature hot cold frost anomalies climate land"
 description = "Compare a region's monthly climate with 1991-2020 means and trace changes since 1901"
+measurement_note = "Area-weighted land-only national averages interpolated onto 0.5-deg grids (not population-weighted); early-century station sparsity relaxes toward climatology in data-sparse regions."
+reference_period = "1991-2020 normals (1901-2025)"
+source_edition = "CRU-CY v4.10 (University of East Anglia)"
+atlas_ids = ["cru:cy_v4"]
 
 [[channels]]
 key = "ocean_sections"
@@ -710,9 +738,13 @@ rank = 620
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "psmsl_argo"
 aliases = "go ship hydrography ocean sections water mass transect profile salinity oxygen temperature pressure Pacific Atlantic Indian Southern Arctic woce"
 description = "Inspect GO-SHIP repeat surveys from the surface to 6500 dbar across five oceans"
+measurement_note = "Vertical coordinate is seawater pressure in dbar (distinct from geometric depth in metres); repeat transects sample specific cruises and seasons rather than annual climatological means."
+reference_period = "Repeat cruise occupations"
+source_edition = "GO-SHIP Easy Ocean 2025"
+atlas_ids = ["goship:repeat_sections"]
 
 [[channels]]
 key = "climate_assessment"
@@ -727,9 +759,13 @@ rank = 630
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "ceda_ipcc"
 aliases = "ipcc ar6 assessment 1850 temperature warming land surface hadcrut5 noaa berkeley kadow"
 description = "Compare four published temperature analyses and their shared preindustrial reference"
+measurement_note = "Annual panel 2.11c (1850-2020) uses a shared 1850-1900 reference; AR6 defines warming via differences between period averages rather than linear trend fits, and the four analyses share underlying station inputs."
+reference_period = "1850-1900 baseline (1850-2020)"
+source_edition = "IPCC AR6 WGI Fig. 2.11 v20211207 (CEDA)"
+atlas_ids = ["ceda:ipcc_ar6_wgi_fig2_11"]
 
 [[channels]]
 key = "argo_profiles"
@@ -744,7 +780,7 @@ rank = 640
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "psmsl_argo"
 aliases = "argo floats ocean water profile temperature salinity seawater pressure diving hydrography"
 description = "Dive through delayed-mode float profiles in the Pacific, Atlantic and Indian oceans"
 
@@ -761,7 +797,7 @@ rank = 650
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "ghcn daily station weather temperature rain precipitation snow depth usa ncei"
 description = "Scrub five years of daily highs, lows, precipitation and snow at US stations"
 
@@ -778,7 +814,7 @@ rank = 660
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_coops_ndbc"
 aliases = "river water stage network potomac dc usgs nwps little falls flood flow discharge"
 description = "Follow nine gauges from Williamsport through Washington into the tidal Potomac"
 
@@ -795,7 +831,7 @@ rank = 670
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_coops_ndbc"
 aliases = "tides sea level harbor surge great lakes connecting channels igld 1985 anchorage cape hatteras detroit"
 description = "Trace the December 2022 storm through the Great Lakes waterways and compare tidal ranges"
 
@@ -812,7 +848,7 @@ rank = 680
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "eccc_ukea_usda"
 aliases = "canada canadian snow depth pillow canswe snowpack melt water equivalent blackwall"
 description = "Compare measured snow depth and stored water over two snow seasons in Canada"
 
@@ -829,9 +865,13 @@ rank = 690
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "psmsl_argo"
 aliases = "tide gauge rlr mean sea level coastal anomaly datum land motion uplift subsidence local GPS psmsl"
 description = "Explore monthly relative sea level against each gauge’s own 1991–2020 reference"
+measurement_note = "PSMSL Revised Local Reference (RLR) anomalies are relative to each station's 1991-2020 mean (requiring >=270 valid months) and conflate ocean rise with local vertical land motion shown separately via NGL GPS."
+reference_period = "1991-2020 station RLR mean"
+source_edition = "PSMSL RLR (2026-12-17) + NGL VLM"
+atlas_ids = ["psmsl:rlr_monthly", "ngl:gps_vlm"]
 
 [[channels]]
 key = "island_soil"
@@ -846,7 +886,7 @@ rank = 700
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "eccc_ukea_usda"
 aliases = "tropical moisture Hawaii Puerto Rico SCAN USDA soil sensor hydrology water depth"
 description = "Compare island soil moisture at measured depths from two to forty inches"
 
@@ -863,7 +903,7 @@ rank = 710
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "eccc_ukea_usda"
 aliases = "river flow surge snow melt discharge water canada england british columbia fraser hope thames kingston new zealand hutt taita gorge birchville"
 description = "Compare discharge across matched seasons on the Fraser, Thames and Hutt rivers"
 
@@ -880,7 +920,7 @@ rank = 720
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "usgs_water_geodesy"
 aliases = "geomagnetic storm usgs magnetometers guam hawaii honolulu november G4 quiet solar horizontal field"
 description = "Compare simultaneous magnetic disturbances at Honolulu and Guam with a quiet day"
 
@@ -897,7 +937,7 @@ rank = 730
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "eccc_ukea_usda"
 aliases = "mississippi arkansas ohio locks inland shipping grain empty loaded barge passage canal cargo usda"
 description = "Compare loaded and empty barge movements upstream and downstream at three US locks"
 
@@ -948,7 +988,7 @@ rank = 760
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "tsunami 2025 Kamchatka July Hawaii deep pressure buoy DART harbors Pacific residual"
 description = "Follow the July 2025 tsunami across 25 offshore buoys and 60 coastal gauges on a common UTC axis"
 
@@ -965,7 +1005,7 @@ rank = 770
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_coops_ndbc"
 aliases = "NDBC Bering Sea directional spectrum waves compass direction energy density 46035 R1 R2"
 description = "Read wave density, mean and principal directions across measured frequency bins"
 
@@ -999,7 +1039,7 @@ rank = 790
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "usgs_water_geodesy"
 aliases = "Monterey canyon current deep mooring velocity sediment 2015 2016 turbidity ocean"
 description = "Study turbidity, temperature and current speed at a Monterey Canyon mooring"
 
@@ -1016,7 +1056,7 @@ rank = 800
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "coral heat great barrier reef bleaching warning hot spot degree heating week DHW SST Hawaii Puerto Rico"
 description = "Read observed heat stress and alert codes for six Pacific, Caribbean and Atlantic reef regions"
 
@@ -1033,7 +1073,7 @@ rank = 810
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "eccc_ukea_usda"
 aliases = "great lakes peak annual ice maximum winter Canada concentration water surface temperature GLSEA basin"
 description = "Read basin peak weeks and compare daily temperatures and ice across six lakes"
 
@@ -1050,7 +1090,7 @@ rank = 820
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "usgs_water_geodesy"
 aliases = "pavlof alaska pressure volcano eruption acoustic infrasound array AVO"
 description = "Compare the pressure pulse at six microphones around Alaska’s Pavlof volcano"
 
@@ -1067,7 +1107,7 @@ rank = 830
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "usgs_water_geodesy"
 aliases = "earthquake rupture geometry planes FSP slip fault Myanmar New Zealand Turkey Kuril subduction"
 description = "Rotate four multi-plane rupture models and inspect slip, rake and timing at the modeled centers"
 
@@ -1084,7 +1124,7 @@ rank = 840
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "usgs_water_geodesy"
 aliases = "Japan Noto peninsula SAR InSAR radar surface displacement earthquake fault deformation"
 description = "Compare modeled motion against two satellite lines of sight on the Noto Peninsula"
 
@@ -1101,7 +1141,7 @@ rank = 850
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "nasa_jpl_gsfc"
+provider = "usgs_water_geodesy"
 aliases = "gps geodesy motion JPLM California rapid IGS20 station east north vertical sigma"
 description = "Scrub five-minute position offsets and their uncertainties at JPLM"
 
@@ -1118,7 +1158,7 @@ rank = 860
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "nasa_jpl_gsfc"
+provider = "usgs_water_geodesy"
 aliases = "atmosphere troposphere delay water vapor gps weather JPLM"
 description = "Inspect five-minute atmospheric delays, integrated water vapor and temperature"
 
@@ -1152,7 +1192,7 @@ rank = 880
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "wind sounding jet stream balloon IGRA weather Hilo Resolute Sapporo"
 description = "Follow the seasonal shift of upper winds at three pressure levels"
 
@@ -1169,7 +1209,7 @@ rank = 890
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "SPICEcore Antarctica ice core climate accumulation age gas nitrate south pole age model"
 description = "Trace the different ages of ice and trapped gas down a South Pole ice core"
 
@@ -1186,7 +1226,7 @@ rank = 900
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_gml"
 aliases = "CO2 flasks carbon dioxide atmosphere Atlantic Azores Terceira Ascension"
 description = "Check monthly surface CO2 and year-on-year change at two Atlantic islands"
 
@@ -1203,7 +1243,7 @@ rank = 910
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "nasa_jpl_gsfc"
 aliases = "Indonesian smoke palangkaraya 2015 extreme optical depth aerosol haze AERONET wavelength"
 description = "Inspect high optical depths during September 2015 at Palangkaraya"
 
@@ -1220,7 +1260,7 @@ rank = 920
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "gwosc_nist_spitzer"
 aliases = "nist emission spectral chemistry physics hydrogen helium neon strong lines light wavelength photon atomic spectrum ion laboratory"
 description = "Resolve visible emission lines by wavelength for neutral atoms and singly ionized species"
 
@@ -1237,7 +1277,7 @@ rank = 930
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "pacific sea surface temperature nino el niño anomaly enso la nina climate monthly oceantemperature ersst"
 description = "Compare monthly sea temperature and departures from normal across four tropical Pacific regions"
 
@@ -1254,9 +1294,13 @@ rank = 940
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "wgms"
 aliases = "wgms cryosphere hydrology water snow mass balance melt ice alps andes worldwide net glaciers"
 description = "Follow winter gains, summer losses and reported net change through hydrological years"
+measurement_note = "Annual, winter and summer balances in metres of water equivalent (m w.e.) follow each glacier's local hydrological year; uncertainties are positive magnitudes."
+reference_period = "Hydrological years (>=10 yr per glacier)"
+source_edition = "WGMS Fluctuations of Glaciers (2026-02-10)"
+atlas_ids = ["wgms:fog_2026"]
 
 [[channels]]
 key = "groundwater"
@@ -1271,7 +1315,7 @@ rank = 950
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "usgs_water_geodesy"
 aliases = "aquifer groundwater water table depth observation wells hydrology USGS US subsurface drought"
 description = "Explore approved daily depths sampled on the first day of each month at US wells"
 
@@ -1288,7 +1332,7 @@ rank = 960
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "hot_aloha_bats"
 aliases = "primary production sargasso plankton carbon photosynthesis productivity bermuda atlantic bats ecology water marine depth"
 description = "Trace primary production, temperature and salinity through the water column on Bermuda cruises"
 
@@ -1305,7 +1349,7 @@ rank = 970
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "hot_aloha_bats"
 aliases = "hawaii aloha hot sediment traps flux ocean carbon nitrogen phosphorus biological pump chemistry sinking material"
 description = "Compare sinking material caught at four depths at Station ALOHA in the North Pacific"
 
@@ -1322,9 +1366,13 @@ rank = 980
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "noaa ncei woa ocean heat content salinity temperature basin atlantic pacific indian world 700m 2000m"
 description = "Yearly ocean heat content, temperature and salinity anomalies for the world and three basins"
+measurement_note = "Annual 0-700 m heat content and mean temperature begin in 1955; 0-2000 m heat and 0-700 m salinity begin in 2005 without five-year splices. Salinity is mean concentration anomaly, not salt mass; basin values are non-additive."
+reference_period = "1955-2006 WOA climatology (1955-2025)"
+source_edition = "NOAA NCEI Global Ocean Heat & Salt Content (Dec 2026)"
+atlas_ids = ["ncei:woa_ohc"]
 
 [[channels]]
 key = "glacier_regions"
@@ -1339,9 +1387,13 @@ rank = 990
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "wgms"
 aliases = "wgms amce glacier mass balance rgi regions patagonia andes alaska ice loss gt mwe"
 description = "Annual global and regional glacier mass change and specific balance with uncertainties"
+measurement_note = "Global and 20 RGI regions exclude Greenland and Antarctic ice sheets; keeps Gt mass change and m w.e. specific balance with 1-sigma magnitudes on separate scales and omits derived sea-level equivalent (mmsle)."
+reference_period = "1976-2025 hydrological years"
+source_edition = "WGMS AMCE (2026-02-10)"
+atlas_ids = ["wgms:amce_2026"]
 
 [[channels]]
 key = "snow_cover"
@@ -1356,9 +1408,13 @@ rank = 1000
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "noaa ncei snow cover extent cdr northern hemisphere eurasia north america greenland monthly"
 description = "Monthly snow-covered land area across the Northern Hemisphere, Eurasia and North America"
+measurement_note = "Monthly mean snow-covered land area (million km2) from weekly CDR grids (charts before June 1999, daily IMS thereafter). Both NH and North America include Greenland; nine missing months in 1968-1971 remain gaps."
+reference_period = "1967-2025 monthly"
+source_edition = "NOAA NCEI Snow Cover Extent CDR v01r01 (C00756)"
+atlas_ids = ["ncei:nhsce_c00756"]
 
 [[channels]]
 key = "common_era"
@@ -1373,9 +1429,13 @@ rank = 1010
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "noaa_ncei"
 aliases = "pages2k neukom common era paleoclimate proxy reconstruction temperature 1 2000 lmr"
 description = "Common Era annual proxy temperature reconstructions and percentile bounds by method"
+measurement_note = "Annual proxy anomalies (1-2000 CE) relative to 1961-1990 without an instrumental splice. Seven Neukom et al. (2019) methods and LMRv2.1 share proxy records and are not independent; 2.5th-97.5th bounds reflect ensemble variation, not thermometer error."
+reference_period = "1961-1990 baseline (1-2000 CE)"
+source_edition = "NOAA WDS Paleoclimatology PAGES2k (Neukom et al. 2019)"
+atlas_ids = ["ncei:pages2k_neukom2019"]
 
 [[channels]]
 key = "deep_time_oceans"
@@ -1390,6 +1450,94 @@ rank = 1020
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "pangaea_paleo"
 aliases = "pangaea miller stern lisiecki benthic d18o sea level cenozoic paleoclimate deep ocean ka bp"
 description = "Cenozoic proxy sea level and regional benthic oxygen isotope stacks against age in ka BP"
+measurement_note = "Proxy-only paleoclimate records ordered toward 1950 (ka BP) with climate model runs excluded. Overlapping benthic d18O windows can reuse points, counts do not equal unique cores, and SE excludes chronology uncertainty."
+reference_period = "ka BP (before 1950)"
+source_edition = "PANGAEA Miller et al. 2020 & Stern & Lisiecki 2018"
+atlas_ids = ["pangaea:923139", "pangaea:891137"]
+
+[[channels]]
+key = "temp_benchmarks"
+rust_ident = "TempBenchmarks"
+title = "TEMP BENCHMARKS"
+short = "TEMP BENCH"
+domain = "earth"
+collections = ["planetary_pulse"]
+source = "archive"
+tier = "archive_deep"
+rank = 1030
+cadence = "static_archive"
+mapped = false
+requires_key = false
+provider = "hadobs_metoffice"
+aliases = "hadcrut5 noaa globaltemp nasa gistemp global temperature anomaly benchmark hemisphere baseline"
+description = "Compare HadCRUT5, NOAA GlobalTemp v6.1 and NASA GISTEMP v4 temperature benchmarks on their native baselines"
+measurement_note = "Three independent surface temperature anomaly benchmarks kept on published agency baselines without rebasing: HadCRUT 5.2.0.0 uses 1961-1990, NOAA GlobalTemp v6.1 uses 1901-2000, and NASA GISTEMP v4 uses 1951-1980. Incomplete 2026 values are excluded; baseline offsets must be accounted for before comparing levels across agencies."
+reference_period = "1961-1990 / 1901-2000 / 1951-1980 (1850-2025)"
+source_edition = "HadCRUT 5.2.0.0 / NOAA GlobalTemp v6.1 / NASA GISTEMP v4"
+atlas_ids = ["hadobs:hadcrut5", "ncei:globaltemp_v6", "giss:gistemp_v4"]
+
+[[channels]]
+key = "ghg_forcing"
+rust_ident = "GhgForcing"
+title = "GHG RADIATIVE FORCING"
+short = "GHG FORCE"
+domain = "earth"
+collections = ["planetary_pulse"]
+source = "archive"
+tier = "archive_deep"
+rank = 1040
+cadence = "static_archive"
+mapped = false
+requires_key = false
+provider = "noaa_gml"
+aliases = "noaa gml aggi greenhouse gas radiative forcing co2 ch4 n2o cfcs hcfcs hfcs climate"
+description = "Annual NOAA AGGI radiative forcing by greenhouse gas and CO2-equivalent summary since 1979"
+measurement_note = "Global radiative forcing (W/m2) relative to 1750 from well-mixed long-lived greenhouse gases (1979-2025), distinct from annual emissions and concentrations. Individual gas forcings share one W/m2 scale; total forcing, CO2-eq ppm, AGGI (1990=1) and YoY % use independent scales."
+reference_period = "1750 preindustrial / 1990=1 AGGI (1979-2025)"
+source_edition = "NOAA GML Annual Greenhouse Gas Index (2025)"
+atlas_ids = ["noaa_gml:aggi"]
+
+[[channels]]
+key = "sea_ice_index"
+rust_ident = "SeaIceIndex"
+title = "SEA ICE EXTENT INDEX"
+short = "SEA ICE"
+domain = "earth"
+collections = ["planetary_pulse", "heat_budget"]
+source = "archive"
+tier = "archive_deep"
+rank = 1050
+cadence = "static_archive"
+mapped = true
+requires_key = false
+provider = "nsidc"
+aliases = "nsidc sea ice extent area arctic antarctic cryosphere monthly satellite g02135"
+description = "Monthly NSIDC Arctic and Antarctic sea ice extent and area from satellite records since 1979"
+measurement_note = "Monthly Arctic and Antarctic sea ice extent and area (million km2, 1979-01 to 2025-12; incomplete 2026 excluded) share one scale. Extent counts cells with >=15% ice concentration while area weights by concentration fraction, so extent exceeds area and neither measures thickness or volume."
+reference_period = "1979-01 to 2025-12 monthly"
+source_edition = "NSIDC / NOAA@NSIDC Sea Ice Index v4.0 (G02135)"
+atlas_ids = ["nsidc:g02135"]
+
+[[channels]]
+key = "ocean_chemistry"
+rust_ident = "OceanChemistry"
+title = "OCEAN CHEMISTRY & PH"
+short = "OCEAN PH"
+domain = "earth"
+collections = ["planetary_pulse", "heat_budget"]
+source = "archive"
+tier = "archive_deep"
+rank = 1060
+cadence = "static_archive"
+mapped = true
+requires_key = false
+provider = "hot_aloha_bats"
+aliases = "station aloha hot ocean acidification ph pco2 aragonite dic alkalinity seawater carbonate chemistry"
+description = "Bottle-sampled surface seawater pH, pCO2, aragonite saturation and carbon chemistry at Station ALOHA"
+measurement_note = "Bottle-sampled surface seawater carbonate chemistry at Station ALOHA (22.75 N, 158.0 W, 1988-2024). pH uses a logarithmic total-hydrogen-ion scale (-0.1 pH equals ~26% higher H+ activity); acidification and carbon/hydrography metrics use independent scales and -999 missing readings stay blank."
+reference_period = "1988-2024 (days since 1988-10-01)"
+source_edition = "HOT Station ALOHA Surface CO2 (UH / NSF)"
+atlas_ids = ["hot:aloha_surface_co2"]

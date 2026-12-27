@@ -7,14 +7,16 @@ from zipfile import ZipFile
 
 from annual import TOUR, AnnualArchive
 from indicators import BULK, CREDIT, GROUPS as INDICATOR_GROUPS, tables
-from io_data import FIXTURES, OUT, get
+from io_data import FIXTURES, OUT, REPO_ROOT, get
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = REPO_ROOT
 ATLAS_INDICATORS_MD = ROOT / "docs/atlas-indicators.md"
+MAKE_ATLAS_PY = ROOT / "tools/builders/make_atlas.py"
 INDICATOR_URL = re.compile(
     r"https?://data\.worldbank\.org/indicator/([A-Z0-9]+(?:\.[A-Z0-9]+)+)"
 )
 INDICATOR_TICK = re.compile(r"`([A-Z][A-Z0-9]*(?:\.[A-Z0-9]+)+)`")
+INDICATOR_CODE = re.compile(r"\b[A-Z]{2,4}(?:\.[A-Z0-9]+){2,}\b")
 
 # A leading minus on a short code enables signed ranking colors. No
 # substitution of zeros, interpolation or rebasing across survey vintages.
@@ -71,10 +73,17 @@ def parse_price_group(spec=GROUPS):
 
 
 def prior_wdi_chunks(docs_path=ATLAS_INDICATORS_MD):
-    text = Path(docs_path).read_text(encoding="utf-8")
-    docs_codes = sorted(
-        set(INDICATOR_URL.findall(text)) | set(INDICATOR_TICK.findall(text))
-    )
+    path = Path(docs_path)
+    if path.is_file():
+        text = path.read_text(encoding="utf-8")
+        docs_codes = sorted(
+            set(INDICATOR_URL.findall(text)) | set(INDICATOR_TICK.findall(text))
+        )
+    elif path.resolve() == ATLAS_INDICATORS_MD.resolve() and MAKE_ATLAS_PY.is_file():
+        text = MAKE_ATLAS_PY.read_text(encoding="utf-8")
+        docs_codes = sorted(set(INDICATOR_CODE.findall(text)))
+    else:
+        raise FileNotFoundError(path)
     tourism_codes = ["ST.INT." + suffix for suffix, *_ in TOUR]
     indicator_codes = group_codes(INDICATOR_GROUPS)
     return (docs_codes, tourism_codes, indicator_codes)

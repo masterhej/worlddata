@@ -149,6 +149,13 @@
       "label": "Planet Records",
       "domain": "earth",
       "order": 14
+    },
+    {
+      "id": "transition",
+      "rust_ident": "Transition",
+      "label": "Transition & People",
+      "domain": "economy",
+      "order": 15
     }
   ],
   "collections": [
@@ -893,6 +900,39 @@
       "lead": "common_era",
       "order": 67,
       "aliases": "paleoclimate common era pages2k deep time cenozoic benthic sea level ice core"
+    },
+    {
+      "id": "planetary_pulse",
+      "rust_ident": "PlanetaryPulse",
+      "label": "Planetary benchmarks",
+      "parents": [
+        "planet"
+      ],
+      "lead": "temp_benchmarks",
+      "order": 68,
+      "aliases": "global temperature hadcrut gistemp noaa globaltemp greenhouse radiative forcing aggi sea ice nsidc ocean ph acidification aloha"
+    },
+    {
+      "id": "clean_transition",
+      "rust_ident": "CleanTransition",
+      "label": "Energy & circularity",
+      "parents": [
+        "transition"
+      ],
+      "lead": "renewable_shares",
+      "order": 69,
+      "aliases": "renewables clean energy solar wind waste recycling circular green economy eurostat"
+    },
+    {
+      "id": "human_pulse",
+      "rust_ident": "HumanPulse",
+      "label": "Health, firms & R&D",
+      "parents": [
+        "transition"
+      ],
+      "lead": "health_spending",
+      "order": 70,
+      "aliases": "health spending out of pocket dependency ratio aging demography fertility r&d innovation startups business dynamics"
     }
   ],
   "providers": [
@@ -917,6 +957,16 @@
       "commercial_note": "First-party MIT OR Apache-2.0 procedural visuals and documentation"
     },
     {
+      "id": "ceda_ipcc",
+      "name": "NERC EDS CEDA / IPCC AR6 WGI Data Archive",
+      "url": "https://catalogue.ceda.ac.uk/",
+      "license": "CC BY 4.0",
+      "attribution": "IPCC AR6 Working Group I assessment data curated via NERC EDS CEDA (Kaufman et al., Gulev et al., CC BY 4.0)",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "CC BY 4.0 IPCC AR6 assessment datasets via CEDA; retain IPCC and CEDA citations"
+    },
+    {
       "id": "celestrak",
       "name": "CelesTrak NORAD GP Orbital Elements",
       "url": "https://celestrak.org/",
@@ -925,6 +975,26 @@
       "commercial_ok": true,
       "commercial_tier": "open",
       "commercial_note": "Public GP orbital elements; cache aggressively and respect CelesTrak query-rate policies or Space-Track credentials"
+    },
+    {
+      "id": "cru_uea",
+      "name": "Climatic Research Unit, University of East Anglia (CRU)",
+      "url": "https://crudata.uea.ac.uk/",
+      "license": "ODbL 1.0 / DbCL 1.0",
+      "attribution": "CRU-CY v4.10 country-level monthly climate normals and historical land series (1901-2025) from the University of East Anglia (ODbL 1.0 / DbCL 1.0)",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "Commercial use permitted under Open Database License 1.0 / Database Contents License 1.0 with CRU UEA attribution and share-alike obligations for adapted databases"
+    },
+    {
+      "id": "eccc_ukea_usda",
+      "name": "ECCC, UK Environment Agency, Greater Wellington & USDA",
+      "url": "https://open.canada.ca/",
+      "license": "OGL-Canada / OGL v3.0 / CC BY 4.0 / Public Domain",
+      "attribution": "Environment and Climate Change Canada (Water Survey, CIS, CanSWE), UK Environment Agency, Greater Wellington Regional Council and USDA NRCS/AMS",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "Open government hydrology, snowpack, soil and inland transport datasets; retain OGL-Canada, OGL v3.0, CC BY 4.0 and USDA attributions"
     },
     {
       "id": "eurostat",
@@ -937,14 +1007,54 @@
       "commercial_note": "CC BY 4.0 official EU statistics; retain Eurostat attribution"
     },
     {
+      "id": "faostat",
+      "name": "Food and Agriculture Organization of the United Nations (FAOSTAT)",
+      "url": "https://www.fao.org/faostat/",
+      "license": "CC BY 4.0",
+      "attribution": "FAOSTAT Crops and livestock products (QCL) statistical database via FAO (CC BY 4.0)",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "CC BY 4.0 open agricultural statistics under FAO database terms; commercial use permitted with FAOSTAT attribution"
+    },
+    {
       "id": "fintraffic_kystverket",
       "name": "Fintraffic Digitraffic, Kystverket & NOAA MarineCadastre",
       "url": "https://www.digitraffic.fi/",
       "license": "CC BY 4.0 / Public Domain",
-      "attribution": "Maritime AIS vessel tracking via Fintraffic (CC BY 4.0), Kystverket and NOAA MarineCadastre",
+      "attribution": "Fintraffic Digitraffic rail & maritime AIS telemetry (CC BY 4.0), Kystverket and NOAA MarineCadastre",
       "commercial_ok": true,
       "commercial_tier": "open",
-      "commercial_note": "CC BY 4.0 (Fintraffic) and Public Domain (NOAA); retain attribution"
+      "commercial_note": "CC BY 4.0 (Fintraffic Digitraffic rail & maritime) and Public Domain (NOAA); retain attribution"
+    },
+    {
+      "id": "gwosc_nist_spitzer",
+      "name": "GWOSC, NIST Atomic Spectra & Spitzer/STScI Spectral Archives",
+      "url": "https://gwosc.org/",
+      "license": "Public Domain / CC BY 4.0",
+      "attribution": "Gravitational Wave Open Science Center (GWOSC GWTC-1), NIST Handbook of Basic Atomic Spectroscopic Data, Spitzer IRSA and STScI CALSPEC",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "Open physics and astrophysics reference archives (Public Domain / CC BY 4.0); retain catalog citations"
+    },
+    {
+      "id": "hadobs_metoffice",
+      "name": "Met Office Hadley Centre / CRU (HadOBS)",
+      "url": "https://www.metoffice.gov.uk/hadobs/",
+      "license": "Open Government Licence v3.0 (OGL v3.0)",
+      "attribution": "Met Office Hadley Centre and Climatic Research Unit HadCRUT5, HadSST4 and CRUTEM5 global temperature benchmarks (OGL v3.0)",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "Crown Copyright licensed under Open Government Licence v3.0; commercial reuse permitted with Met Office Hadley Centre / CRU attribution"
+    },
+    {
+      "id": "hot_aloha_bats",
+      "name": "HOT Station ALOHA & BATS Ocean Time-Series (UH / BIOS / BCO-DMO)",
+      "url": "https://hahana.soest.hawaii.edu/hot/",
+      "license": "CC BY 4.0",
+      "attribution": "Hawaii Ocean Time-series (HOT) Station ALOHA surface CO2 and sediment traps (UH / NSF) and Bermuda Atlantic Time-series Study (BATS) via BCO-DMO (CC BY 4.0)",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "CC BY 4.0 ocean biogeochemistry time-series; retain HOT, BATS and BCO-DMO citations"
     },
     {
       "id": "local_system",
@@ -990,11 +1100,21 @@
       "id": "nasa_jpl_gsfc",
       "name": "NASA / JPL / GSFC / PDS Open Science Archives",
       "url": "https://api.nasa.gov/",
-      "license": "U.S. Government Public Domain / Open Science",
+      "license": "U.S. Government Public Domain",
       "attribution": "NASA EPIC, CNEOS/SBDB, Exoplanet Archive, DSN, MOLA, PDS, Wind/WAVES, AERONET and GSFC",
       "commercial_ok": true,
       "commercial_tier": "open",
       "commercial_note": "U.S. Federal Public Domain open science feeds and archives"
+    },
+    {
+      "id": "national_open_portals",
+      "name": "National Open Government Data Portals (BfS ODL, HKO, Waterways, Panama Canal, Seaway & ESA WorldCover)",
+      "url": "https://odlinfo.bfs.de/",
+      "license": "Datenlizenz Deutschland 2.0 / DATA.GOV.HK Terms / Licence Ouverte 2.0 / CC BY 4.0 / Public Domain",
+      "attribution": "German Federal Office for Radiation Protection (BfS ODL, Datenlizenz Deutschland 2.0 / dl-de/by-2-0), Hong Kong Observatory (DATA.GOV.HK Terms), Region Bretagne / French inland waterways (Licence Ouverte 2.0), Panama Canal Authority, St. Lawrence Seaway (SLSMC/GLS), USDA (U.S. Government Public Domain), and ESA WorldCover (CC BY 4.0)",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "Open national government and scientific licenses permitting commercial reuse with attribution: Datenlizenz Deutschland 2.0 (dl-de/by-2-0), DATA.GOV.HK Terms, French Licence Ouverte 2.0, Panama Canal Authority, St. Lawrence Seaway (SLSMC/GLS), USDA Public Domain, and ESA WorldCover (CC BY 4.0)"
     },
     {
       "id": "neso_eia_grid",
@@ -1027,6 +1147,26 @@
       "commercial_note": "U.S. Federal Public Domain data; commercial use permitted"
     },
     {
+      "id": "noaa_gml",
+      "name": "NOAA Global Monitoring Laboratory (GML)",
+      "url": "https://gml.noaa.gov/",
+      "license": "U.S. Government Public Domain",
+      "attribution": "NOAA Global Monitoring Laboratory Annual Greenhouse Gas Index (AGGI), surface CO2 flask network and polar ozonesonde profiles",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "U.S. Federal Public Domain atmospheric monitoring records; commercial use permitted with NOAA GML attribution"
+    },
+    {
+      "id": "noaa_ncei",
+      "name": "NOAA National Centers for Environmental Information (NCEI)",
+      "url": "https://www.ncei.noaa.gov/",
+      "license": "U.S. Government Public Domain",
+      "attribution": "NOAA NCEI ocean heat and salt content, Snow Cover Extent CDR, GHCN-Daily, IGRA, ETOPO 2022, Coral Reef Watch, Paleoclimatology, ERSSTv5 and tsunami archives",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "U.S. Federal Public Domain climate, ocean and geophysical archives; commercial use permitted with NOAA NCEI attribution"
+    },
+    {
       "id": "noaa_nexrad_iem",
       "name": "NOAA NHC, NASA EONET, GDACS & IEM NEXRAD",
       "url": "https://mesonet.agron.iastate.edu/ogc/",
@@ -1035,6 +1175,16 @@
       "commercial_ok": true,
       "commercial_tier": "open",
       "commercial_note": "Public Domain U.S. NEXRAD radar mosaic and open storm tracks; commercial use permitted with attribution"
+    },
+    {
+      "id": "noaa_ngs",
+      "name": "NOAA National Geodetic Survey / Digital Coast",
+      "url": "https://coast.noaa.gov/digitalcoast/",
+      "license": "U.S. Government Public Domain",
+      "attribution": "NOAA National Geodetic Survey topobathymetric lidar surveys distributed via NOAA Digital Coast",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "U.S. Federal Public Domain coastal lidar datasets via NOAA NGS / Digital Coast; commercial use permitted with NOAA NGS attribution"
     },
     {
       "id": "noaa_swpc",
@@ -1047,6 +1197,16 @@
       "commercial_note": "U.S. Federal Public Domain data; commercial use permitted with attribution"
     },
     {
+      "id": "nsidc",
+      "name": "National Snow and Ice Data Center (NSIDC / NOAA@NSIDC)",
+      "url": "https://nsidc.org/",
+      "license": "U.S. Government Public Domain",
+      "attribution": "NSIDC / NOAA@NSIDC Sea Ice Index v4.0 (G02135), polar sea ice concentration archives, and NOAA GLERL Daily Great Lakes Ice Concentration (NSIDC G10029, doi:10.7265/krkb-f591)",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "Public Domain NOAA@NSIDC and NOAA GLERL cryosphere products; commercial use permitted with NSIDC / NOAA GLERL G10029 citation"
+    },
+    {
       "id": "open_meteo",
       "name": "Open-Meteo & CAMS ENSEMBLE",
       "url": "https://open-meteo.com/",
@@ -1055,6 +1215,26 @@
       "commercial_ok": false,
       "commercial_tier": "commercial_api_plan",
       "commercial_note": "Data is CC BY 4.0, but Open-Meteo's free hosted API is non-commercial; commercial builds default weather to MET Norway (CC BY 4.0) and accept a commercial or self-hosted Open-Meteo URL in Settings"
+    },
+    {
+      "id": "pangaea_paleo",
+      "name": "PANGAEA Earth & Environmental Paleoclimate Archives",
+      "url": "https://www.pangaea.de/",
+      "license": "CC BY 4.0 / CC BY 3.0",
+      "attribution": "PANGAEA proxy paleoclimate datasets including Miller et al. (2020, CC BY 4.0) and Stern & Lisiecki (2018, CC BY 3.0)",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "CC BY 3.0 / 4.0 proxy paleoclimate records via PANGAEA; retain per-dataset DOI attributions"
+    },
+    {
+      "id": "psmsl_argo",
+      "name": "PSMSL, International Argo Program & GO-SHIP Hydrography",
+      "url": "https://psmsl.org/",
+      "license": "CC BY 4.0",
+      "attribution": "Permanent Service for Mean Sea Level (PSMSL) RLR tide records, International Argo Program GDAC profiles and GO-SHIP repeat ocean sections",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "Open oceanographic archives (CC BY 4.0 / Argo open data terms); retain PSMSL, Argo and GO-SHIP acknowledgements"
     },
     {
       "id": "rainviewer_nhc",
@@ -1088,10 +1268,10 @@
     },
     {
       "id": "scientific_archives",
-      "name": "NOAA NCEI, WGMS, USGS, FAOSTAT, GWOSC, NIST & Open Science Archives",
+      "name": "Multi-Agency Open Science Archives (EHT, CERN, IERS, GFZ, ZTF & Partners)",
       "url": "https://www.ncei.noaa.gov/",
-      "license": "Public Domain / CC BY 4.0 / Open Science",
-      "attribution": "Peer-reviewed public geophysical, oceanographic, climate, paleoclimate and physics archives",
+      "license": "Public Domain / CC BY 4.0",
+      "attribution": "Peer-reviewed multi-agency geophysical, astronomy, radar ecology, particle physics and national transport archives",
       "commercial_ok": true,
       "commercial_tier": "open",
       "commercial_note": "Open scientific datasets; retain per-dataset citations in DATA_NOTICE.md"
@@ -1105,6 +1285,16 @@
       "commercial_ok": true,
       "commercial_tier": "open",
       "commercial_note": "Public vendor status feeds and GitHub release Atom feeds"
+    },
+    {
+      "id": "us_census_bea_bts",
+      "name": "U.S. Census Bureau, BEA & Bureau of Transportation Statistics",
+      "url": "https://www.census.gov/",
+      "license": "U.S. Government Public Domain",
+      "attribution": "U.S. Census Bureau Business Dynamics Statistics (BDS), Bureau of Economic Analysis (BEA) GDP/SAGDP9 accounts and BTS/CBP border crossing statistics",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "U.S. Federal Public Domain economic and transport statistics; commercial use permitted with agency attribution"
     },
     {
       "id": "us_treasury",
@@ -1135,6 +1325,26 @@
       "commercial_ok": true,
       "commercial_tier": "open",
       "commercial_note": "USGS public domain feeds and open scientific data; retain attribution"
+    },
+    {
+      "id": "usgs_water_geodesy",
+      "name": "USGS Water, Volcano, Fault & Nevada Geodetic Laboratory",
+      "url": "https://www.usgs.gov/",
+      "license": "U.S. Government Public Domain / CC BY 4.0",
+      "attribution": "USGS groundwater, streamflow, geomagnetism, finite-fault/InSAR, Coordinated Canyon Experiment, Alaska Volcano Observatory, Nevada Geodetic Laboratory and GFZ Potsdam (CC BY 4.0)",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "U.S. Federal Public Domain USGS datasets, GFZ Potsdam (CC BY 4.0) geomagnetic indices, and open academic geodetic products; retain USGS, GFZ Potsdam, AVO and NGL citations"
+    },
+    {
+      "id": "wgms",
+      "name": "World Glacier Monitoring Service (WGMS)",
+      "url": "https://wgms.ch/",
+      "license": "CC BY 4.0",
+      "attribution": "World Glacier Monitoring Service Fluctuations of Glaciers (FoG) and Annual Mass-Change Estimates (AMCE, CC BY 4.0)",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "CC BY 4.0 global glacier mass-balance archives; retain WGMS DOI citations"
     },
     {
       "id": "world_bank_wdi",
@@ -1352,7 +1562,7 @@
       "cadence": "realtime",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "national_open_portals",
       "aliases": "radiation dosimetry gamma germany bundesland environment bfs odl hko hong kong china",
       "description": "Hourly ambient gamma from German BfS stations and states or the Hong Kong Observatory network"
     },
@@ -1373,9 +1583,15 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "nsidc",
       "aliases": "sea ice arctic antarctic extent",
-      "description": "NOAA/NSIDC paired polar ice concentration, seasonal extent and historical comparison"
+      "description": "NOAA/NSIDC paired polar ice concentration, seasonal extent and historical comparison",
+      "measurement_note": "Sea ice extent counts grid cells with at least 15% concentration and exceeds concentration-weighted ice area; neither measures ice thickness or volume.",
+      "reference_period": "1981-2010 median extent reference",
+      "source_edition": "NOAA@NSIDC Sea Ice Index v4.0 (G02135)",
+      "atlas_ids": [
+        "nsidc:g02135_concentration"
+      ]
     },
     {
       "key": "ocean_cargo",
@@ -1412,7 +1628,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "bathymetry seafloor terrain canyon monterey hudson",
       "description": "NOAA ETOPO 2022 relief and linked transects across submarine canyons around the world"
     },
@@ -1471,7 +1687,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_coops_ndbc",
       "aliases": "buoy swell sea spectra",
       "description": "Recorded NOAA buoy spectra, frequency slices and swell partitions at multiple wave stations"
     },
@@ -1510,7 +1726,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "usgs_smithsonian",
+      "provider": "usgs_water_geodesy",
       "aliases": "tectonic displacement slow slip cascadia geodetic gnss",
       "description": "Daily east, north and vertical GPS station displacements across North America in 1999"
     },
@@ -1531,7 +1747,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "eccc_ukea_usda",
       "aliases": "snow snowpack drought reservoir sierra nevada snotel cascades rocky mountains",
       "description": "Western US terrain and SNOTEL measurements of snow depth and water content for water years 2022 and 2023"
     },
@@ -1550,7 +1766,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "national_open_portals",
       "aliases": "gatun lake elevation panama canal water transits shipping ship beam drought locks traffic welland saint lawrence seaway montreal illinois ohio mississippi arkansas grain barge lock brittany bretagne france boats",
       "description": "Water levels and monthly vessel counts or grain tonnage in Panama, North America and Brittany"
     },
@@ -1591,7 +1807,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "hawaii kamchatka tsunami tide water level harbor harbour hilo kahului honolulu",
       "description": "One-minute NOAA tide gauge records and relief around Pacific harbors during the July 2025 tsunami"
     },
@@ -1612,7 +1828,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_coops_ndbc",
       "aliases": "great lakes lake erie superior michigan huron ontario seiche storm surge water level toledo buffalo wind gauges",
       "description": "December 2022 storm on all five Great Lakes, with four water gauges per lake and local wind observations"
     },
@@ -1632,7 +1848,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ngs",
       "aliases": "garden key dry tortugas florida lidar topobathymetry seafloor reef bathymetry point cloud fort jefferson",
       "description": "NOAA lidar returns and linked sections through coastal terrain, beaches, reefs and shallow water"
     },
@@ -1653,7 +1869,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "nsidc",
       "aliases": "great lakes lake superior michigan huron erie ontario st clair winter freshwater glerl freeze ice chart concentration",
       "description": "NOAA ice concentration maps and lakewide totals for the Great Lakes and Lake St. Clair in February 2014 and 2024"
     },
@@ -1673,7 +1889,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "enso el nino niño pacific sst sea surface temperature anomaly",
       "description": "NOAA tropical Pacific sea temperatures and anomalies across three warm seasons"
     },
@@ -1693,9 +1909,15 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_gml",
       "aliases": "carbon dioxide co2 flask atmosphere mauna loa south pole seasonal",
-      "description": "Monthly NOAA flask CO2 observations with four reference stations, 1976-2025 where available"
+      "description": "Monthly NOAA flask CO2 observations with four reference stations, 1976-2025 where available",
+      "measurement_note": "Dry-air mole fraction (ppm) from discrete surface flask samples at four reference observatories; seasonal amplitude varies by latitude and differs from global annual emissions.",
+      "reference_period": "1976-2025 monthly flask means",
+      "source_edition": "NOAA GML 2026-07-17",
+      "atlas_ids": [
+        "noaa_gml:ccgg_flask_co2"
+      ]
     },
     {
       "key": "ice_core",
@@ -1713,7 +1935,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "nasa_jpl_gsfc",
+      "provider": "noaa_ncei",
       "aliases": "epica antarctica dome c greenland vostok deuterium ice age air temperature paleoclimate proxy isotope",
       "description": "Antarctic and Greenland ice cores with separate ice and air ages and site-specific climate indicators"
     },
@@ -1733,7 +1955,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_gml",
       "aliases": "antarctic ozone hole polar ozonesonde south pole balloon profiles stratosphere ozone watch",
       "description": "Paired NOAA balloon profiles with ozone, temperature and partial columns at eight launch sites"
     },
@@ -1773,7 +1995,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "moisture precipitation rain temperature ground soil uscrn durham tucson drought",
       "description": "Compare storms at paired NOAA stations using hourly rain, soil moisture and temperature at five depths"
     },
@@ -1794,7 +2016,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "usgs_water_geodesy",
       "aliases": "usgs merced yosemite well water river runoff happy isles pohono streamflow discharge",
       "description": "USGS terrain and paired discharge measurements along US rivers and streams, April-July 2022 and 2023"
     },
@@ -1893,9 +2115,15 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "noaa coral reef watch puerto rico bleaching degree heating weeks dhw sea surface temperature sst",
-      "description": "Two 12-week calendars and an annual overlay of coral heat or sea temperature in 214 reef regions"
+      "description": "Two 12-week calendars and an annual overlay of coral heat or sea temperature in 214 reef regions",
+      "measurement_note": "Degree Heating Weeks (DHW, deg C-weeks) accumulate 12-week thermal stress above local maximum monthly mean SST and differ from instantaneous SST and categorical bleaching alert levels.",
+      "reference_period": "1985-2012 MMM climatology",
+      "source_edition": "NOAA Coral Reef Watch v3.1 Regional Virtual Stations",
+      "atlas_ids": [
+        "noaa_crw:regional_dhw"
+      ]
     },
     {
       "key": "fisheries",
@@ -1915,7 +2143,16 @@
       "requires_key": false,
       "provider": "world_bank_wdi",
       "aliases": "world bank wdi fao fishstat capture fisheries aquaculture farmed fish catch harvest tonnes marine protection waters ocean",
-      "description": "Compare capture and farmed fisheries production and marine protection by economy"
+      "description": "Compare capture and farmed fisheries production and marine protection by economy",
+      "measurement_note": "Capture, aquaculture and total fisheries output share FAO data (including inland production); total output already includes capture and aquaculture. WDI aquaculture covers harvest for consumption including aquatic plants and excluding ornamentals; marine protected area (%) covers territorial waters only, not fishing effort.",
+      "reference_period": "1990-2025 annual",
+      "source_edition": "World Bank WDI / FAO FishStat (Dec 2026)",
+      "atlas_ids": [
+        "wdi:ER.FSH.PROD.MT",
+        "wdi:ER.FSH.CAPT.MT",
+        "wdi:ER.FSH.AQUA.MT",
+        "wdi:ER.MRN.PTMR.ZS"
+      ]
     },
     {
       "key": "temperature_record",
@@ -1932,9 +2169,17 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "hadobs_metoffice",
       "aliases": "hadcrut5 hadsst4 crutem5 met office global warming climate change land sea surface temperature anomaly hemisphere",
-      "description": "Read global or hemispheric temperature anomalies and uncertainty by year and month from 1850"
+      "description": "Read global or hemispheric temperature anomalies and uncertainty by year and month from 1850",
+      "measurement_note": "Anomalies (deg C) are relative to 1961-1990, not 1850-1900 preindustrial; HadCRUT5 blends CRUTEM5 land air and HadSST4 sea surface temperature with 95% confidence bounds.",
+      "reference_period": "1961-1990 baseline (1850-2025)",
+      "source_edition": "Met Office Hadley Centre / CRU HadCRUT5, HadSST4, CRUTEM5",
+      "atlas_ids": [
+        "hadobs:hadcrut5_monthly",
+        "hadobs:hadsst4",
+        "hadobs:crutem5"
+      ]
     },
     {
       "key": "sea_level_record",
@@ -1953,9 +2198,15 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_coops_ndbc",
       "aliases": "noaa co-ops relative mean sea level tides coastal gauges monthly high low water",
-      "description": "Explore monthly mean sea level, high water and low water relative to each local tide gauge datum"
+      "description": "Explore monthly mean sea level, high water and low water relative to each local tide gauge datum",
+      "measurement_note": "Relative coastal water levels include local vertical land motion (subsidence or uplift) and use each station's local tidal datum; stations do not share a single global zero.",
+      "reference_period": "1983-2001 NTDE station datum",
+      "source_edition": "NOAA CO-OPS Monthly Verified Water Levels",
+      "atlas_ids": [
+        "noaa_coops:monthly_msl"
+      ]
     },
     {
       "key": "country_climate",
@@ -1973,9 +2224,15 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "cru_uea",
       "aliases": "cru cy 1901 2025 country territory rain precipitation monthly normals wet days temperature hot cold frost anomalies climate land",
-      "description": "Compare a region's monthly climate with 1991-2020 means and trace changes since 1901"
+      "description": "Compare a region's monthly climate with 1991-2020 means and trace changes since 1901",
+      "measurement_note": "Area-weighted land-only national averages interpolated onto 0.5-deg grids (not population-weighted); early-century station sparsity relaxes toward climatology in data-sparse regions.",
+      "reference_period": "1991-2020 normals (1901-2025)",
+      "source_edition": "CRU-CY v4.10 (University of East Anglia)",
+      "atlas_ids": [
+        "cru:cy_v4"
+      ]
     },
     {
       "key": "ocean_sections",
@@ -1993,9 +2250,15 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "psmsl_argo",
       "aliases": "go ship hydrography ocean sections water mass transect profile salinity oxygen temperature pressure Pacific Atlantic Indian Southern Arctic woce",
-      "description": "Inspect GO-SHIP repeat surveys from the surface to 6500 dbar across five oceans"
+      "description": "Inspect GO-SHIP repeat surveys from the surface to 6500 dbar across five oceans",
+      "measurement_note": "Vertical coordinate is seawater pressure in dbar (distinct from geometric depth in metres); repeat transects sample specific cruises and seasons rather than annual climatological means.",
+      "reference_period": "Repeat cruise occupations",
+      "source_edition": "GO-SHIP Easy Ocean 2025",
+      "atlas_ids": [
+        "goship:repeat_sections"
+      ]
     },
     {
       "key": "climate_assessment",
@@ -2012,9 +2275,15 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "ceda_ipcc",
       "aliases": "ipcc ar6 assessment 1850 temperature warming land surface hadcrut5 noaa berkeley kadow",
-      "description": "Compare four published temperature analyses and their shared preindustrial reference"
+      "description": "Compare four published temperature analyses and their shared preindustrial reference",
+      "measurement_note": "Annual panel 2.11c (1850-2020) uses a shared 1850-1900 reference; AR6 defines warming via differences between period averages rather than linear trend fits, and the four analyses share underlying station inputs.",
+      "reference_period": "1850-1900 baseline (1850-2020)",
+      "source_edition": "IPCC AR6 WGI Fig. 2.11 v20211207 (CEDA)",
+      "atlas_ids": [
+        "ceda:ipcc_ar6_wgi_fig2_11"
+      ]
     },
     {
       "key": "argo_profiles",
@@ -2032,7 +2301,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "psmsl_argo",
       "aliases": "argo floats ocean water profile temperature salinity seawater pressure diving hydrography",
       "description": "Dive through delayed-mode float profiles in the Pacific, Atlantic and Indian oceans"
     },
@@ -2051,7 +2320,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "ghcn daily station weather temperature rain precipitation snow depth usa ncei",
       "description": "Scrub five years of daily highs, lows, precipitation and snow at US stations"
     },
@@ -2070,7 +2339,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_coops_ndbc",
       "aliases": "river water stage network potomac dc usgs nwps little falls flood flow discharge",
       "description": "Follow nine gauges from Williamsport through Washington into the tidal Potomac"
     },
@@ -2090,7 +2359,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_coops_ndbc",
       "aliases": "tides sea level harbor surge great lakes connecting channels igld 1985 anchorage cape hatteras detroit",
       "description": "Trace the December 2022 storm through the Great Lakes waterways and compare tidal ranges"
     },
@@ -2109,7 +2378,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "eccc_ukea_usda",
       "aliases": "canada canadian snow depth pillow canswe snowpack melt water equivalent blackwall",
       "description": "Compare measured snow depth and stored water over two snow seasons in Canada"
     },
@@ -2129,9 +2398,16 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "psmsl_argo",
       "aliases": "tide gauge rlr mean sea level coastal anomaly datum land motion uplift subsidence local GPS psmsl",
-      "description": "Explore monthly relative sea level against each gauge’s own 1991–2020 reference"
+      "description": "Explore monthly relative sea level against each gauge’s own 1991–2020 reference",
+      "measurement_note": "PSMSL Revised Local Reference (RLR) anomalies are relative to each station's 1991-2020 mean (requiring >=270 valid months) and conflate ocean rise with local vertical land motion shown separately via NGL GPS.",
+      "reference_period": "1991-2020 station RLR mean",
+      "source_edition": "PSMSL RLR (2026-12-17) + NGL VLM",
+      "atlas_ids": [
+        "psmsl:rlr_monthly",
+        "ngl:gps_vlm"
+      ]
     },
     {
       "key": "island_soil",
@@ -2149,7 +2425,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "eccc_ukea_usda",
       "aliases": "tropical moisture Hawaii Puerto Rico SCAN USDA soil sensor hydrology water depth",
       "description": "Compare island soil moisture at measured depths from two to forty inches"
     },
@@ -2168,7 +2444,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "eccc_ukea_usda",
       "aliases": "river flow surge snow melt discharge water canada england british columbia fraser hope thames kingston new zealand hutt taita gorge birchville",
       "description": "Compare discharge across matched seasons on the Fraser, Thames and Hutt rivers"
     },
@@ -2187,7 +2463,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "usgs_water_geodesy",
       "aliases": "geomagnetic storm usgs magnetometers guam hawaii honolulu november G4 quiet solar horizontal field",
       "description": "Compare simultaneous magnetic disturbances at Honolulu and Guam with a quiet day"
     },
@@ -2208,7 +2484,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "eccc_ukea_usda",
       "aliases": "mississippi arkansas ohio locks inland shipping grain empty loaded barge passage canal cargo usda",
       "description": "Compare loaded and empty barge movements upstream and downstream at three US locks"
     },
@@ -2268,7 +2544,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "tsunami 2025 Kamchatka July Hawaii deep pressure buoy DART harbors Pacific residual",
       "description": "Follow the July 2025 tsunami across 25 offshore buoys and 60 coastal gauges on a common UTC axis"
     },
@@ -2288,7 +2564,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_coops_ndbc",
       "aliases": "NDBC Bering Sea directional spectrum waves compass direction energy density 46035 R1 R2",
       "description": "Read wave density, mean and principal directions across measured frequency bins"
     },
@@ -2327,7 +2603,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "usgs_water_geodesy",
       "aliases": "Monterey canyon current deep mooring velocity sediment 2015 2016 turbidity ocean",
       "description": "Study turbidity, temperature and current speed at a Monterey Canyon mooring"
     },
@@ -2347,7 +2623,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "coral heat great barrier reef bleaching warning hot spot degree heating week DHW SST Hawaii Puerto Rico",
       "description": "Read observed heat stress and alert codes for six Pacific, Caribbean and Atlantic reef regions"
     },
@@ -2366,7 +2642,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "eccc_ukea_usda",
       "aliases": "great lakes peak annual ice maximum winter Canada concentration water surface temperature GLSEA basin",
       "description": "Read basin peak weeks and compare daily temperatures and ice across six lakes"
     },
@@ -2385,7 +2661,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "usgs_water_geodesy",
       "aliases": "pavlof alaska pressure volcano eruption acoustic infrasound array AVO",
       "description": "Compare the pressure pulse at six microphones around Alaska’s Pavlof volcano"
     },
@@ -2404,7 +2680,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "usgs_water_geodesy",
       "aliases": "earthquake rupture geometry planes FSP slip fault Myanmar New Zealand Turkey Kuril subduction",
       "description": "Rotate four multi-plane rupture models and inspect slip, rake and timing at the modeled centers"
     },
@@ -2423,7 +2699,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "usgs_water_geodesy",
       "aliases": "Japan Noto peninsula SAR InSAR radar surface displacement earthquake fault deformation",
       "description": "Compare modeled motion against two satellite lines of sight on the Noto Peninsula"
     },
@@ -2442,7 +2718,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "nasa_jpl_gsfc",
+      "provider": "usgs_water_geodesy",
       "aliases": "gps geodesy motion JPLM California rapid IGS20 station east north vertical sigma",
       "description": "Scrub five-minute position offsets and their uncertainties at JPLM"
     },
@@ -2461,7 +2737,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "nasa_jpl_gsfc",
+      "provider": "usgs_water_geodesy",
       "aliases": "atmosphere troposphere delay water vapor gps weather JPLM",
       "description": "Inspect five-minute atmospheric delays, integrated water vapor and temperature"
     },
@@ -2499,7 +2775,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "wind sounding jet stream balloon IGRA weather Hilo Resolute Sapporo",
       "description": "Follow the seasonal shift of upper winds at three pressure levels"
     },
@@ -2519,7 +2795,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "SPICEcore Antarctica ice core climate accumulation age gas nitrate south pole age model",
       "description": "Trace the different ages of ice and trapped gas down a South Pole ice core"
     },
@@ -2538,7 +2814,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_gml",
       "aliases": "CO2 flasks carbon dioxide atmosphere Atlantic Azores Terceira Ascension",
       "description": "Check monthly surface CO2 and year-on-year change at two Atlantic islands"
     },
@@ -2557,7 +2833,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "nasa_jpl_gsfc",
       "aliases": "Indonesian smoke palangkaraya 2015 extreme optical depth aerosol haze AERONET wavelength",
       "description": "Inspect high optical depths during September 2015 at Palangkaraya"
     },
@@ -2576,7 +2852,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "gwosc_nist_spitzer",
       "aliases": "nist emission spectral chemistry physics hydrogen helium neon strong lines light wavelength photon atomic spectrum ion laboratory",
       "description": "Resolve visible emission lines by wavelength for neutral atoms and singly ionized species"
     },
@@ -2596,7 +2872,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "pacific sea surface temperature nino el niño anomaly enso la nina climate monthly oceantemperature ersst",
       "description": "Compare monthly sea temperature and departures from normal across four tropical Pacific regions"
     },
@@ -2616,9 +2892,15 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "wgms",
       "aliases": "wgms cryosphere hydrology water snow mass balance melt ice alps andes worldwide net glaciers",
-      "description": "Follow winter gains, summer losses and reported net change through hydrological years"
+      "description": "Follow winter gains, summer losses and reported net change through hydrological years",
+      "measurement_note": "Annual, winter and summer balances in metres of water equivalent (m w.e.) follow each glacier's local hydrological year; uncertainties are positive magnitudes.",
+      "reference_period": "Hydrological years (>=10 yr per glacier)",
+      "source_edition": "WGMS Fluctuations of Glaciers (2026-02-10)",
+      "atlas_ids": [
+        "wgms:fog_2026"
+      ]
     },
     {
       "key": "groundwater",
@@ -2635,7 +2917,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "usgs_water_geodesy",
       "aliases": "aquifer groundwater water table depth observation wells hydrology USGS US subsurface drought",
       "description": "Explore approved daily depths sampled on the first day of each month at US wells"
     },
@@ -2655,7 +2937,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "hot_aloha_bats",
       "aliases": "primary production sargasso plankton carbon photosynthesis productivity bermuda atlantic bats ecology water marine depth",
       "description": "Trace primary production, temperature and salinity through the water column on Bermuda cruises"
     },
@@ -2674,7 +2956,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "hot_aloha_bats",
       "aliases": "hawaii aloha hot sediment traps flux ocean carbon nitrogen phosphorus biological pump chemistry sinking material",
       "description": "Compare sinking material caught at four depths at Station ALOHA in the North Pacific"
     },
@@ -2693,9 +2975,15 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "noaa ncei woa ocean heat content salinity temperature basin atlantic pacific indian world 700m 2000m",
-      "description": "Yearly ocean heat content, temperature and salinity anomalies for the world and three basins"
+      "description": "Yearly ocean heat content, temperature and salinity anomalies for the world and three basins",
+      "measurement_note": "Annual 0-700 m heat content and mean temperature begin in 1955; 0-2000 m heat and 0-700 m salinity begin in 2005 without five-year splices. Salinity is mean concentration anomaly, not salt mass; basin values are non-additive.",
+      "reference_period": "1955-2006 WOA climatology (1955-2025)",
+      "source_edition": "NOAA NCEI Global Ocean Heat & Salt Content (Dec 2026)",
+      "atlas_ids": [
+        "ncei:woa_ohc"
+      ]
     },
     {
       "key": "glacier_regions",
@@ -2712,9 +3000,15 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "wgms",
       "aliases": "wgms amce glacier mass balance rgi regions patagonia andes alaska ice loss gt mwe",
-      "description": "Annual global and regional glacier mass change and specific balance with uncertainties"
+      "description": "Annual global and regional glacier mass change and specific balance with uncertainties",
+      "measurement_note": "Global and 20 RGI regions exclude Greenland and Antarctic ice sheets; keeps Gt mass change and m w.e. specific balance with 1-sigma magnitudes on separate scales and omits derived sea-level equivalent (mmsle).",
+      "reference_period": "1976-2025 hydrological years",
+      "source_edition": "WGMS AMCE (2026-02-10)",
+      "atlas_ids": [
+        "wgms:amce_2026"
+      ]
     },
     {
       "key": "snow_cover",
@@ -2731,9 +3025,15 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "noaa ncei snow cover extent cdr northern hemisphere eurasia north america greenland monthly",
-      "description": "Monthly snow-covered land area across the Northern Hemisphere, Eurasia and North America"
+      "description": "Monthly snow-covered land area across the Northern Hemisphere, Eurasia and North America",
+      "measurement_note": "Monthly mean snow-covered land area (million km2) from weekly CDR grids (charts before June 1999, daily IMS thereafter). Both NH and North America include Greenland; nine missing months in 1968-1971 remain gaps.",
+      "reference_period": "1967-2025 monthly",
+      "source_edition": "NOAA NCEI Snow Cover Extent CDR v01r01 (C00756)",
+      "atlas_ids": [
+        "ncei:nhsce_c00756"
+      ]
     },
     {
       "key": "common_era",
@@ -2750,9 +3050,15 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "noaa_ncei",
       "aliases": "pages2k neukom common era paleoclimate proxy reconstruction temperature 1 2000 lmr",
-      "description": "Common Era annual proxy temperature reconstructions and percentile bounds by method"
+      "description": "Common Era annual proxy temperature reconstructions and percentile bounds by method",
+      "measurement_note": "Annual proxy anomalies (1-2000 CE) relative to 1961-1990 without an instrumental splice. Seven Neukom et al. (2019) methods and LMRv2.1 share proxy records and are not independent; 2.5th-97.5th bounds reflect ensemble variation, not thermometer error.",
+      "reference_period": "1961-1990 baseline (1-2000 CE)",
+      "source_edition": "NOAA WDS Paleoclimatology PAGES2k (Neukom et al. 2019)",
+      "atlas_ids": [
+        "ncei:pages2k_neukom2019"
+      ]
     },
     {
       "key": "deep_time_oceans",
@@ -2769,9 +3075,120 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "pangaea_paleo",
       "aliases": "pangaea miller stern lisiecki benthic d18o sea level cenozoic paleoclimate deep ocean ka bp",
-      "description": "Cenozoic proxy sea level and regional benthic oxygen isotope stacks against age in ka BP"
+      "description": "Cenozoic proxy sea level and regional benthic oxygen isotope stacks against age in ka BP",
+      "measurement_note": "Proxy-only paleoclimate records ordered toward 1950 (ka BP) with climate model runs excluded. Overlapping benthic d18O windows can reuse points, counts do not equal unique cores, and SE excludes chronology uncertainty.",
+      "reference_period": "ka BP (before 1950)",
+      "source_edition": "PANGAEA Miller et al. 2020 & Stern & Lisiecki 2018",
+      "atlas_ids": [
+        "pangaea:923139",
+        "pangaea:891137"
+      ]
+    },
+    {
+      "key": "temp_benchmarks",
+      "rust_ident": "TempBenchmarks",
+      "title": "TEMP BENCHMARKS",
+      "short": "TEMP BENCH",
+      "domain": "earth",
+      "collections": [
+        "planetary_pulse"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 1030,
+      "cadence": "static_archive",
+      "mapped": false,
+      "requires_key": false,
+      "provider": "hadobs_metoffice",
+      "aliases": "hadcrut5 noaa globaltemp nasa gistemp global temperature anomaly benchmark hemisphere baseline",
+      "description": "Compare HadCRUT5, NOAA GlobalTemp v6.1 and NASA GISTEMP v4 temperature benchmarks on their native baselines",
+      "measurement_note": "Three independent surface temperature anomaly benchmarks kept on published agency baselines without rebasing: HadCRUT 5.2.0.0 uses 1961-1990, NOAA GlobalTemp v6.1 uses 1901-2000, and NASA GISTEMP v4 uses 1951-1980. Incomplete 2026 values are excluded; baseline offsets must be accounted for before comparing levels across agencies.",
+      "reference_period": "1961-1990 / 1901-2000 / 1951-1980 (1850-2025)",
+      "source_edition": "HadCRUT 5.2.0.0 / NOAA GlobalTemp v6.1 / NASA GISTEMP v4",
+      "atlas_ids": [
+        "hadobs:hadcrut5",
+        "ncei:globaltemp_v6",
+        "giss:gistemp_v4"
+      ]
+    },
+    {
+      "key": "ghg_forcing",
+      "rust_ident": "GhgForcing",
+      "title": "GHG RADIATIVE FORCING",
+      "short": "GHG FORCE",
+      "domain": "earth",
+      "collections": [
+        "planetary_pulse"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 1040,
+      "cadence": "static_archive",
+      "mapped": false,
+      "requires_key": false,
+      "provider": "noaa_gml",
+      "aliases": "noaa gml aggi greenhouse gas radiative forcing co2 ch4 n2o cfcs hcfcs hfcs climate",
+      "description": "Annual NOAA AGGI radiative forcing by greenhouse gas and CO2-equivalent summary since 1979",
+      "measurement_note": "Global radiative forcing (W/m2) relative to 1750 from well-mixed long-lived greenhouse gases (1979-2025), distinct from annual emissions and concentrations. Individual gas forcings share one W/m2 scale; total forcing, CO2-eq ppm, AGGI (1990=1) and YoY % use independent scales.",
+      "reference_period": "1750 preindustrial / 1990=1 AGGI (1979-2025)",
+      "source_edition": "NOAA GML Annual Greenhouse Gas Index (2025)",
+      "atlas_ids": [
+        "noaa_gml:aggi"
+      ]
+    },
+    {
+      "key": "sea_ice_index",
+      "rust_ident": "SeaIceIndex",
+      "title": "SEA ICE EXTENT INDEX",
+      "short": "SEA ICE",
+      "domain": "earth",
+      "collections": [
+        "planetary_pulse",
+        "heat_budget"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 1050,
+      "cadence": "static_archive",
+      "mapped": true,
+      "requires_key": false,
+      "provider": "nsidc",
+      "aliases": "nsidc sea ice extent area arctic antarctic cryosphere monthly satellite g02135",
+      "description": "Monthly NSIDC Arctic and Antarctic sea ice extent and area from satellite records since 1979",
+      "measurement_note": "Monthly Arctic and Antarctic sea ice extent and area (million km2, 1979-01 to 2025-12; incomplete 2026 excluded) share one scale. Extent counts cells with >=15% ice concentration while area weights by concentration fraction, so extent exceeds area and neither measures thickness or volume.",
+      "reference_period": "1979-01 to 2025-12 monthly",
+      "source_edition": "NSIDC / NOAA@NSIDC Sea Ice Index v4.0 (G02135)",
+      "atlas_ids": [
+        "nsidc:g02135"
+      ]
+    },
+    {
+      "key": "ocean_chemistry",
+      "rust_ident": "OceanChemistry",
+      "title": "OCEAN CHEMISTRY & PH",
+      "short": "OCEAN PH",
+      "domain": "earth",
+      "collections": [
+        "planetary_pulse",
+        "heat_budget"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 1060,
+      "cadence": "static_archive",
+      "mapped": true,
+      "requires_key": false,
+      "provider": "hot_aloha_bats",
+      "aliases": "station aloha hot ocean acidification ph pco2 aragonite dic alkalinity seawater carbonate chemistry",
+      "description": "Bottle-sampled surface seawater pH, pCO2, aragonite saturation and carbon chemistry at Station ALOHA",
+      "measurement_note": "Bottle-sampled surface seawater carbonate chemistry at Station ALOHA (22.75 N, 158.0 W, 1988-2024). pH uses a logarithmic total-hydrogen-ion scale (-0.1 pH equals ~26% higher H+ activity); acidification and carbon/hydrography metrics use independent scales and -999 missing readings stay blank.",
+      "reference_period": "1988-2024 (days since 1988-10-01)",
+      "source_edition": "HOT Station ALOHA Surface CO2 (UH / NSF)",
+      "atlas_ids": [
+        "hot:aloha_surface_co2"
+      ]
     },
     {
       "key": "grid_pulse",
@@ -2847,7 +3264,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "fintraffic_kystverket",
       "aliases": "trains train railway railroad finland ic 945 helsinki turku delay digitraffic gps stops",
       "description": "Fintraffic GPS, speeds and scheduled vs recorded station times on ten passenger services"
     },
@@ -2867,7 +3284,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "us_census_bea_bts",
       "aliases": "us customs crossing traffic freight truck rail bts mexico canada border entry trade",
       "description": "BTS inbound crossings at US ports of entry on both land borders in 2019, 2020 and 2025"
     },
@@ -2927,7 +3344,7 @@
       "cadence": "static_archive",
       "mapped": false,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "us_census_bea_bts",
       "aliases": "bea gross domestic product expenditure demand growth trade exports investment consumption imports government economy",
       "description": "US real GDP growth and contributions from consumption, investment, trade and government over 16 quarters"
     },
@@ -2949,7 +3366,15 @@
       "requires_key": false,
       "provider": "world_bank_wdi",
       "aliases": "world bank wdi demography people urban growth population density age pyramid dependency fertility",
-      "description": "Compare population, density, urbanization, age groups and fertility across economies since 1990"
+      "description": "Compare population, density, urbanization, age groups and fertility across economies since 1990",
+      "measurement_note": "Midyear de facto resident population estimates from UN World Population Prospects; total fertility is a synthetic period rate (births per woman) and urbanization follows each country's national urban definition.",
+      "reference_period": "1990-2025 annual",
+      "source_edition": "World Bank WDI / UN WPP (Dec 2026)",
+      "atlas_ids": [
+        "wdi:SP.POP.TOTL",
+        "wdi:SP.URB.TOTL.IN.ZS",
+        "wdi:SP.DYN.TFRT.IN"
+      ]
     },
     {
       "key": "basic_services",
@@ -2969,7 +3394,15 @@
       "requires_key": false,
       "provider": "world_bank_wdi",
       "aliases": "world bank wdi mobile cellular subscriptions sanitation basic drinking water electricity cooking internet broadband access",
-      "description": "See how drinking water, sanitation, electricity, clean cooking and internet access have spread"
+      "description": "See how drinking water, sanitation, electricity, clean cooking and internet access have spread",
+      "measurement_note": "Basic water/sanitation follow WHO/UNICEF JMP service ladders (distinct from safely managed access); mobile subscriptions per 100 people can exceed 100 due to multi-SIM ownership and differ from unique users.",
+      "reference_period": "1990-2025 annual",
+      "source_edition": "World Bank WDI / JMP / ITU (Dec 2026)",
+      "atlas_ids": [
+        "wdi:SH.H2O.BASW.ZS",
+        "wdi:EG.ELC.ACCS.ZS",
+        "wdi:IT.NET.USER.ZS"
+      ]
     },
     {
       "key": "health_atlas",
@@ -2989,7 +3422,15 @@
       "requires_key": false,
       "provider": "world_bank_wdi",
       "aliases": "world bank wdi life expectancy health spending gdp infant child mortality doctors nurses midwives hospital beds immunization",
-      "description": "Track life expectancy at birth, infant and child mortality and health spending by economy"
+      "description": "Track life expectancy at birth, infant and child mortality and health spending by economy",
+      "measurement_note": "Life expectancy at birth is a period life-table summary of current-year mortality rates, not a cohort forecast; infant and under-five mortality are expressed per 1,000 live births and workforce densities vary by reporting year.",
+      "reference_period": "1990-2025 annual",
+      "source_edition": "World Bank WDI / WHO / UN IGME (Dec 2026)",
+      "atlas_ids": [
+        "wdi:SP.DYN.LE00.IN",
+        "wdi:SH.DYN.MORT",
+        "wdi:SH.XPD.CHEX.GD.ZS"
+      ]
     },
     {
       "key": "national_accounts",
@@ -3009,7 +3450,15 @@
       "requires_key": false,
       "provider": "world_bank_wdi",
       "aliases": "world bank wdi gdp inflation trade export import industry services agriculture economy growth",
-      "description": "Compare GDP growth, inflation, trade and the contributions of agriculture, industry and services"
+      "description": "Compare GDP growth, inflation, trade and the contributions of agriculture, industry and services",
+      "measurement_note": "Real GDP growth is annual % volume change in local constant prices, distinct from CPI inflation and trade (% GDP, which sums exports plus imports and can exceed 100%). Sector value-added shares exclude net taxes and need not sum to 100%.",
+      "reference_period": "1990-2025 annual",
+      "source_edition": "World Bank WDI National Accounts (Dec 2026)",
+      "atlas_ids": [
+        "wdi:NY.GDP.MKTP.KD.ZG",
+        "wdi:FP.CPI.TOTL.ZG",
+        "wdi:NE.TRD.GNFS.ZS"
+      ]
     },
     {
       "key": "energy_mix",
@@ -3069,7 +3518,18 @@
       "requires_key": false,
       "provider": "world_bank_wdi",
       "aliases": "world bank wdi water stress scarcity freshwater withdrawal irrigation productivity industry agriculture",
-      "description": "Examine water stress, internal freshwater, productivity and withdrawals by sector"
+      "description": "Examine water stress, internal freshwater, productivity and withdrawals by sector",
+      "measurement_note": "FAO AQUASTAT via WDI: sector series report agriculture, domestic and industry shares (% of gross freshwater drawn, including return flows rather than net consumption), internal freshwater is m3/person, water productivity uses constant 2015 USD/m3, and water stress can exceed 100%.",
+      "reference_period": "1990-2025 annual",
+      "source_edition": "World Bank WDI / FAO AQUASTAT (Dec 2026)",
+      "atlas_ids": [
+        "wdi:ER.H2O.FWST.ZS",
+        "wdi:ER.H2O.INTR.PC",
+        "wdi:ER.H2O.FWAG.ZS",
+        "wdi:ER.H2O.FWDM.ZS",
+        "wdi:ER.H2O.FWIN.ZS",
+        "wdi:ER.GDP.FWTL.M3.KD"
+      ]
     },
     {
       "key": "transport_atlas",
@@ -3175,7 +3635,15 @@
       "requires_key": false,
       "provider": "world_bank_wdi",
       "aliases": "world bank wdi climate emissions greenhouse gases carbon dioxide co2 methane ch4 nitrous oxide n2o pm2.5 exposure air pollution",
-      "description": "Greenhouse gas emissions excluding land use and forestry, plus annual PM2.5 exposure"
+      "description": "Greenhouse gas emissions excluding land use and forestry, plus annual PM2.5 exposure",
+      "measurement_note": "Territorial EDGAR greenhouse gas emissions exclude LULUCF (land-use change and forestry) and international aviation/bunker fuels; PM2.5 is population-weighted annual mean ambient concentration (ug/m3).",
+      "reference_period": "1990-2025 annual",
+      "source_edition": "World Bank WDI / EDGAR / GBD (Dec 2026)",
+      "atlas_ids": [
+        "wdi:EN.GHG.CO2.MT.CE.AR5",
+        "wdi:EN.GHG.CH4.MT.CE.AR5",
+        "wdi:EN.ATM.PM25.MC.M3"
+      ]
     },
     {
       "key": "capital_flows",
@@ -3213,7 +3681,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "us_census_bea_bts",
       "aliases": "seasonal availability border port monthly entry bts trucks trains pedestrians crossing traffic canada mexico",
       "description": "Check seven full years of monthly inbound traffic and reporting gaps by border port"
     },
@@ -3232,7 +3700,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "fintraffic_kystverket",
       "aliases": "rail Finland train 106 arrivals departures transit railway recovery delay station digitraffic",
       "description": "Check minutes lost and regained during each stop on seven runs of train 106"
     },
@@ -3252,7 +3720,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "us_census_bea_bts",
       "aliases": "economic economy GDP by state regional US production BEA industry real manufacturing",
       "description": "Compare real state GDP and five industry series across the US and DC"
     },
@@ -3291,9 +3759,15 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "world_bank_wdi",
+      "provider": "faostat",
       "aliases": "faostat fao grain cereals agriculture harvest crops production maize wheat sugar cane rice avocado coffee soybean potato yield food",
-      "description": "Compare yield, tonnes and harvested area for eight crops by reporting economy"
+      "description": "Compare yield, tonnes and harvested area for eight crops by reporting economy",
+      "measurement_note": "FAOSTAT QCL separates harvested area (ha), gross production (tonnes) and derived yield (kg/ha) per crop; flags distinguish official, estimated and imputed figures and harvested area counts multi-cropped land per harvest.",
+      "reference_period": "1990-2024 annual",
+      "source_edition": "FAOSTAT Crops & Livestock Products (Dec 2025)",
+      "atlas_ids": [
+        "faostat:qcl_crops"
+      ]
     },
     {
       "key": "international_tourism",
@@ -3464,7 +3938,8 @@
       "domain": "economy",
       "collections": [
         "materials",
-        "homes"
+        "homes",
+        "clean_transition"
       ],
       "source": "archive",
       "tier": "archive_deep",
@@ -3749,7 +4224,13 @@
       "requires_key": false,
       "provider": "eurostat",
       "aliases": "eurostat hicp inflation consumer price index cpi food energy services core monthly europe",
-      "description": "Monthly HICP annual inflation rates for headline, food, energy, services and core baskets"
+      "description": "Monthly HICP annual inflation rates for headline, food, energy, services and core baskets",
+      "measurement_note": "Monthly HICP year-on-year rates (%) share one scale and are non-additive. Uses the completed 1997-2025 legacy ECOICOP v1 basket (excluding reclassified ECOICOP v2 and index levels); negative rates stay visible and breaks leave gaps.",
+      "reference_period": "1997-01 to 2025-12 monthly YoY",
+      "source_edition": "Eurostat prc_hicp_manr (ECOICOP v1)",
+      "atlas_ids": [
+        "eurostat:prc_hicp_manr"
+      ]
     },
     {
       "key": "housing_space",
@@ -3768,7 +4249,13 @@
       "requires_key": false,
       "provider": "eurostat",
       "aliases": "eurostat eu silc housing overcrowding space poverty threshold income europe",
-      "description": "Overcrowding rates for the total population split at 60% of median equivalised income"
+      "description": "Overcrowding rates for the total population split at 60% of median equivalised income",
+      "measurement_note": "EU-SILC percentage of persons in eligible private households (not dwellings; institutions excluded). Income splits at 60% of national median equivalised income define relative groups, not poverty rates; break years including IE 2019-2020 stay blank.",
+      "reference_period": "2003-2025 annual EU-SILC",
+      "source_edition": "Eurostat ilc_lvho05a",
+      "atlas_ids": [
+        "eurostat:ilc_lvho05a"
+      ]
     },
     {
       "key": "green_economy",
@@ -3777,7 +4264,8 @@
       "short": "GREEN ECON",
       "domain": "economy",
       "collections": [
-        "materials"
+        "materials",
+        "clean_transition"
       ],
       "source": "archive",
       "tier": "archive_deep",
@@ -3787,7 +4275,14 @@
       "requires_key": false,
       "provider": "eurostat",
       "aliases": "eurostat egss cofog gf05 green jobs environmental expenditure fte gdp europe",
-      "description": "Environmental goods and services employment alongside government protection spending"
+      "description": "Environmental goods and services employment alongside government protection spending",
+      "measurement_note": "Legacy CEPA/CReMA EGSS employment in domestic production units (FTE, 2000-2023; distinct from resident headcounts and newer CEP) and general-government COFOG GF05 expenditure (% GDP, S13; distinct from economy-wide EPEA) use separate scales; negative ESA 2010 net outlays are preserved.",
+      "reference_period": "2000-2025 annual (EGSS 2000-2023)",
+      "source_edition": "Eurostat env_ac_egss1 & gov_10a_exp",
+      "atlas_ids": [
+        "eurostat:env_ac_egss1",
+        "eurostat:gov_10a_exp"
+      ]
     },
     {
       "key": "cultural_work",
@@ -3806,7 +4301,13 @@
       "requires_key": false,
       "provider": "eurostat",
       "aliases": "eurostat culture cultural employment creative jobs workforce share gender female male europe",
-      "description": "Cultural employment headcounts and shares of total, female and male employment"
+      "description": "Cultural employment headcounts and shares of total, female and male employment",
+      "measurement_note": "EU-LFS employed persons by main job (thousands, excluding secondary jobs and FTE conversion) on a separate scale from shares (%) of total, female and male employment (not shares of cultural work). Uses NACE Rev. 2 / ISCO-08; FR includes Mayotte from 2024.",
+      "reference_period": "2011-2025 annual EU-LFS",
+      "source_edition": "Eurostat cult_emp_sex (2025 recalculation)",
+      "atlas_ids": [
+        "eurostat:cult_emp_sex"
+      ]
     },
     {
       "key": "price_levels",
@@ -3825,7 +4326,179 @@
       "requires_key": false,
       "provider": "world_bank_wdi",
       "aliases": "world bank wdi ppp purchasing power parity price level index pli gdp gni deflator inflation",
-      "description": "Compare PPP price level indices, income per person and GDP deflator inflation by economy"
+      "description": "Compare PPP price level indices, income per person and GDP deflator inflation by economy",
+      "measurement_note": "Price level indices compare PPP with market exchange rates (US=100; WLD absent and replaced by reporting-economy median). GDP and GNI per capita use constant 2021 international $; implicit GDP deflator measures annual local-currency price change, distinct from PPP levels and CPI.",
+      "reference_period": "1990-2025 annual (constant 2021 PPP $)",
+      "source_edition": "World Bank WDI / ICP (Dec 2026)",
+      "atlas_ids": [
+        "wdi:PA.NUS.GDP.PLI",
+        "wdi:PA.NUS.PRVT.PLI",
+        "wdi:NY.GDP.PCAP.PP.KD",
+        "wdi:NY.GNP.PCAP.PP.KD",
+        "wdi:NY.GDP.DEFL.KD.ZG"
+      ]
+    },
+    {
+      "key": "renewable_shares",
+      "rust_ident": "RenewableShares",
+      "title": "RENEWABLE ENERGY SHARES",
+      "short": "RENEWABLES",
+      "domain": "economy",
+      "collections": [
+        "clean_transition",
+        "generation"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 740,
+      "cadence": "static_archive",
+      "mapped": false,
+      "requires_key": false,
+      "provider": "eurostat",
+      "aliases": "eurostat renewable energy share electricity heating cooling transport red nrg_ind_ren europe",
+      "description": "European renewable energy shares overall and across electricity, heating and cooling, and transport",
+      "measurement_note": "Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator.",
+      "reference_period": "2004-2024 annual (completed years)",
+      "source_edition": "Eurostat nrg_ind_ren (RED accounting)",
+      "atlas_ids": [
+        "eurostat:nrg_ind_ren"
+      ]
+    },
+    {
+      "key": "municipal_waste",
+      "rust_ident": "MunicipalWaste",
+      "title": "MUNICIPAL WASTE",
+      "short": "WASTE",
+      "domain": "economy",
+      "collections": [
+        "clean_transition"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 750,
+      "cadence": "static_archive",
+      "mapped": false,
+      "requires_key": false,
+      "provider": "eurostat",
+      "aliases": "eurostat municipal waste recycling composting incineration landfill kg per capita env_wasmun europe",
+      "description": "European municipal waste generated and treated by recycling, composting, incineration and landfill",
+      "measurement_note": "Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration/energy recovery, landfill) need not sum to generated waste due to storage, exports, moisture loss and reporting differences.",
+      "reference_period": "1995-2024 annual",
+      "source_edition": "Eurostat env_wasmun",
+      "atlas_ids": [
+        "eurostat:env_wasmun"
+      ]
+    },
+    {
+      "key": "rd_intensity",
+      "rust_ident": "RdIntensity",
+      "title": "R&D INTENSITY",
+      "short": "R&D GDP",
+      "domain": "economy",
+      "collections": [
+        "human_pulse",
+        "learning"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 760,
+      "cadence": "static_archive",
+      "mapped": false,
+      "requires_key": false,
+      "provider": "eurostat",
+      "aliases": "eurostat gerd research development intensity gdp business government higher education rd_e_gerdtot europe",
+      "description": "European intramural R&D expenditure (GERD) as a share of GDP by performing sector",
+      "measurement_note": "Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business (BES), higher education (HES) and government (GOV); measures spending intensity, not research output or funding source.",
+      "reference_period": "1995-2024 annual",
+      "source_edition": "Eurostat rd_e_gerdtot",
+      "atlas_ids": [
+        "eurostat:rd_e_gerdtot"
+      ]
+    },
+    {
+      "key": "business_dynamics",
+      "rust_ident": "BusinessDynamics",
+      "title": "US BUSINESS DYNAMICS",
+      "short": "FIRM DYN",
+      "domain": "economy",
+      "collections": [
+        "human_pulse"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 770,
+      "cadence": "static_archive",
+      "mapped": false,
+      "requires_key": false,
+      "provider": "us_census_bea_bts",
+      "aliases": "us census bds business dynamics firms establishments job creation destruction turnover reallocation",
+      "description": "US private-sector firm and establishment counts, entry and exit rates, and job reallocation since 1978",
+      "measurement_note": "US economy-wide private-sector business dynamics (1978-2023). Firms (enterprise ownership units) differ from establishments (physical locations). Counts use independent scales while entry, exit, job creation, job destruction, signed net job creation and reallocation rates share one % scale.",
+      "reference_period": "1978-2023 annual",
+      "source_edition": "US Census Bureau BDS 2023",
+      "atlas_ids": [
+        "census:bds2023"
+      ]
+    },
+    {
+      "key": "health_spending",
+      "rust_ident": "HealthSpending",
+      "title": "HEALTH SPENDING",
+      "short": "HEALTH $",
+      "domain": "economy",
+      "collections": [
+        "human_pulse",
+        "food"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 780,
+      "cadence": "static_archive",
+      "mapped": true,
+      "requires_key": false,
+      "provider": "world_bank_wdi",
+      "aliases": "world bank wdi who health expenditure per capita ppp out of pocket government private share",
+      "description": "Compare per-capita health spending in USD and PPP alongside government, private and out-of-pocket shares",
+      "measurement_note": "WHO GHED via WDI (1990-2025). Current US$ and current PPP international $ per capita are nominal and non-interchangeable. Government, out-of-pocket and domestic private shares of current health expenditure must not be summed because out-of-pocket is a subset of domestic private and external financing is omitted.",
+      "reference_period": "1990-2025 annual (current USD / PPP)",
+      "source_edition": "World Bank WDI / WHO GHED (Dec 2026)",
+      "atlas_ids": [
+        "wdi:SH.XPD.CHEX.PC.CD",
+        "wdi:SH.XPD.CHEX.PP.CD",
+        "wdi:SH.XPD.GHED.CH.ZS",
+        "wdi:SH.XPD.OOPC.CH.ZS",
+        "wdi:SH.XPD.PVTD.CH.ZS"
+      ]
+    },
+    {
+      "key": "age_dependency",
+      "rust_ident": "AgeDependency",
+      "title": "DEMOGRAPHIC TRANSITION",
+      "short": "AGE DEP",
+      "domain": "economy",
+      "collections": [
+        "human_pulse",
+        "cities"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 790,
+      "cadence": "static_archive",
+      "mapped": true,
+      "requires_key": false,
+      "provider": "world_bank_wdi",
+      "aliases": "world bank wdi un wpp age dependency ratio young old survival 65 adolescent fertility demographics",
+      "description": "Track young and old-age dependency ratios, survival to age 65 and adolescent fertility by economy",
+      "measurement_note": "UN WPP via WDI (1990-2025). Young (<15) and old-age (65+) dependency ratios are expressed per 100 working-age people (15-64), not as shares of total population. Survival to age 65 is a synthetic period life-table probability, and adolescent fertility measures births per 1,000 women ages 15-19.",
+      "reference_period": "1990-2025 annual",
+      "source_edition": "World Bank WDI / UN WPP (Dec 2026)",
+      "atlas_ids": [
+        "wdi:SP.POP.DPND.YG",
+        "wdi:SP.POP.DPND.OL",
+        "wdi:SP.DYN.TO65.FE.ZS",
+        "wdi:SP.DYN.TO65.MA.ZS",
+        "wdi:SP.ADO.TFRT"
+      ]
     },
     {
       "key": "socket_matrix",
@@ -4310,7 +4983,13 @@
       "requires_key": false,
       "provider": "open_meteo",
       "aliases": "air quality smog aqi particles pm25",
-      "description": "Modeled air pollution: US AQI and particles"
+      "description": "Modeled air pollution: US AQI and particles",
+      "measurement_note": "CAMS ENSEMBLE modeled gridded particulate concentrations (PM2.5 and PM10 in ug/m3) and derived US AQI differ from local regulatory ground monitors; Open-Meteo hosted API is non-commercial.",
+      "reference_period": "Hourly live model forecast",
+      "source_edition": "Open-Meteo / CAMS ENSEMBLE",
+      "atlas_ids": [
+        "cams:air_quality_hourly"
+      ]
     },
     {
       "key": "pulse_log",
@@ -4773,9 +5452,15 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "gwosc_nist_spitzer",
       "aliases": "spitzer stellar spectra stars infrared spectrum irsa ips sass spectroscopy flux wavelength wolf rayet brown dwarfs",
-      "description": "Inspect Spitzer infrared spectra, measured flux and uncertainty for 159 stellar targets"
+      "description": "Inspect Spitzer infrared spectra, measured flux and uncertainty for 159 stellar targets",
+      "measurement_note": "Spitzer IRS observed flux densities (Jy) and formal uncertainties on native infrared wavelength grids (um); spectra are not dereddened for interstellar extinction or normalized to a shared continuum.",
+      "reference_period": "Spitzer IRS cryogenic mission",
+      "source_edition": "IRSA Spitzer IRS Stellar Atlas (IPS / SASS)",
+      "atlas_ids": [
+        "spitzer:irs_stellar_atlas"
+      ]
     },
     {
       "key": "stellar_standards",
@@ -4793,7 +5478,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "gwosc_nist_spitzer",
       "aliases": "spectra flux optical infrared vega sirius sun stars calspec calibration wavelength spectrum stis hubble",
       "description": "Read CALSPEC reference spectra and uncertainties on their original wavelength grids"
     },
@@ -4833,7 +5518,7 @@
       "cadence": "static_archive",
       "mapped": true,
       "requires_key": false,
-      "provider": "scientific_archives",
+      "provider": "gwosc_nist_spitzer",
       "aliases": "LIGO Virgo gravity wave gravitational waves strain chirp black holes binary merger gwosc spacetime spectrogram GW150914 hanford livingston",
       "description": "Compare the frequency sweep in two detectors during ten binary black hole mergers"
     },

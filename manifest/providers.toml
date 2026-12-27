@@ -124,7 +124,7 @@ commercial_note = "U.S. Federal Public Domain data; commercial use permitted"
 id = "nasa_jpl_gsfc"
 name = "NASA / JPL / GSFC / PDS Open Science Archives"
 url = "https://api.nasa.gov/"
-license = "U.S. Government Public Domain / Open Science"
+license = "U.S. Government Public Domain"
 attribution = "NASA EPIC, CNEOS/SBDB, Exoplanet Archive, DSN, MOLA, PDS, Wind/WAVES, AERONET and GSFC"
 commercial_ok = true
 commercial_tier = "open"
@@ -175,10 +175,10 @@ id = "fintraffic_kystverket"
 name = "Fintraffic Digitraffic, Kystverket & NOAA MarineCadastre"
 url = "https://www.digitraffic.fi/"
 license = "CC BY 4.0 / Public Domain"
-attribution = "Maritime AIS vessel tracking via Fintraffic (CC BY 4.0), Kystverket and NOAA MarineCadastre"
+attribution = "Fintraffic Digitraffic rail & maritime AIS telemetry (CC BY 4.0), Kystverket and NOAA MarineCadastre"
 commercial_ok = true
 commercial_tier = "open"
-commercial_note = "CC BY 4.0 (Fintraffic) and Public Domain (NOAA); retain attribution"
+commercial_note = "CC BY 4.0 (Fintraffic Digitraffic rail & maritime) and Public Domain (NOAA); retain attribution"
 
 [[providers]]
 id = "neso_eia_grid"
@@ -211,6 +211,16 @@ commercial_tier = "open"
 commercial_note = "CC BY 4.0 official EU statistics; retain Eurostat attribution"
 
 [[providers]]
+id = "faostat"
+name = "Food and Agriculture Organization of the United Nations (FAOSTAT)"
+url = "https://www.fao.org/faostat/"
+license = "CC BY 4.0"
+attribution = "FAOSTAT Crops and livestock products (QCL) statistical database via FAO (CC BY 4.0)"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "CC BY 4.0 open agricultural statistics under FAO database terms; commercial use permitted with FAOSTAT attribution"
+
+[[providers]]
 id = "status_releases"
 name = "Public Service Status Pages & GitHub Releases"
 url = "https://www.githubstatus.com/"
@@ -231,11 +241,171 @@ commercial_tier = "open"
 commercial_note = "Operator-supplied endpoints; no third-party data redistribution"
 
 [[providers]]
-id = "scientific_archives"
-name = "NOAA NCEI, WGMS, USGS, FAOSTAT, GWOSC, NIST & Open Science Archives"
+id = "noaa_ncei"
+name = "NOAA National Centers for Environmental Information (NCEI)"
 url = "https://www.ncei.noaa.gov/"
-license = "Public Domain / CC BY 4.0 / Open Science"
-attribution = "Peer-reviewed public geophysical, oceanographic, climate, paleoclimate and physics archives"
+license = "U.S. Government Public Domain"
+attribution = "NOAA NCEI ocean heat and salt content, Snow Cover Extent CDR, GHCN-Daily, IGRA, ETOPO 2022, Coral Reef Watch, Paleoclimatology, ERSSTv5 and tsunami archives"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "U.S. Federal Public Domain climate, ocean and geophysical archives; commercial use permitted with NOAA NCEI attribution"
+
+[[providers]]
+id = "noaa_ngs"
+name = "NOAA National Geodetic Survey / Digital Coast"
+url = "https://coast.noaa.gov/digitalcoast/"
+license = "U.S. Government Public Domain"
+attribution = "NOAA National Geodetic Survey topobathymetric lidar surveys distributed via NOAA Digital Coast"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "U.S. Federal Public Domain coastal lidar datasets via NOAA NGS / Digital Coast; commercial use permitted with NOAA NGS attribution"
+
+[[providers]]
+id = "noaa_gml"
+name = "NOAA Global Monitoring Laboratory (GML)"
+url = "https://gml.noaa.gov/"
+license = "U.S. Government Public Domain"
+attribution = "NOAA Global Monitoring Laboratory Annual Greenhouse Gas Index (AGGI), surface CO2 flask network and polar ozonesonde profiles"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "U.S. Federal Public Domain atmospheric monitoring records; commercial use permitted with NOAA GML attribution"
+
+[[providers]]
+id = "nsidc"
+name = "National Snow and Ice Data Center (NSIDC / NOAA@NSIDC)"
+url = "https://nsidc.org/"
+license = "U.S. Government Public Domain"
+attribution = "NSIDC / NOAA@NSIDC Sea Ice Index v4.0 (G02135), polar sea ice concentration archives, and NOAA GLERL Daily Great Lakes Ice Concentration (NSIDC G10029, doi:10.7265/krkb-f591)"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Public Domain NOAA@NSIDC and NOAA GLERL cryosphere products; commercial use permitted with NSIDC / NOAA GLERL G10029 citation"
+
+[[providers]]
+id = "hadobs_metoffice"
+name = "Met Office Hadley Centre / CRU (HadOBS)"
+url = "https://www.metoffice.gov.uk/hadobs/"
+license = "Open Government Licence v3.0 (OGL v3.0)"
+attribution = "Met Office Hadley Centre and Climatic Research Unit HadCRUT5, HadSST4 and CRUTEM5 global temperature benchmarks (OGL v3.0)"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Crown Copyright licensed under Open Government Licence v3.0; commercial reuse permitted with Met Office Hadley Centre / CRU attribution"
+
+[[providers]]
+id = "cru_uea"
+name = "Climatic Research Unit, University of East Anglia (CRU)"
+url = "https://crudata.uea.ac.uk/"
+license = "ODbL 1.0 / DbCL 1.0"
+attribution = "CRU-CY v4.10 country-level monthly climate normals and historical land series (1901-2025) from the University of East Anglia (ODbL 1.0 / DbCL 1.0)"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Commercial use permitted under Open Database License 1.0 / Database Contents License 1.0 with CRU UEA attribution and share-alike obligations for adapted databases"
+
+[[providers]]
+id = "ceda_ipcc"
+name = "NERC EDS CEDA / IPCC AR6 WGI Data Archive"
+url = "https://catalogue.ceda.ac.uk/"
+license = "CC BY 4.0"
+attribution = "IPCC AR6 Working Group I assessment data curated via NERC EDS CEDA (Kaufman et al., Gulev et al., CC BY 4.0)"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "CC BY 4.0 IPCC AR6 assessment datasets via CEDA; retain IPCC and CEDA citations"
+
+[[providers]]
+id = "wgms"
+name = "World Glacier Monitoring Service (WGMS)"
+url = "https://wgms.ch/"
+license = "CC BY 4.0"
+attribution = "World Glacier Monitoring Service Fluctuations of Glaciers (FoG) and Annual Mass-Change Estimates (AMCE, CC BY 4.0)"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "CC BY 4.0 global glacier mass-balance archives; retain WGMS DOI citations"
+
+[[providers]]
+id = "psmsl_argo"
+name = "PSMSL, International Argo Program & GO-SHIP Hydrography"
+url = "https://psmsl.org/"
+license = "CC BY 4.0"
+attribution = "Permanent Service for Mean Sea Level (PSMSL) RLR tide records, International Argo Program GDAC profiles and GO-SHIP repeat ocean sections"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Open oceanographic archives (CC BY 4.0 / Argo open data terms); retain PSMSL, Argo and GO-SHIP acknowledgements"
+
+[[providers]]
+id = "hot_aloha_bats"
+name = "HOT Station ALOHA & BATS Ocean Time-Series (UH / BIOS / BCO-DMO)"
+url = "https://hahana.soest.hawaii.edu/hot/"
+license = "CC BY 4.0"
+attribution = "Hawaii Ocean Time-series (HOT) Station ALOHA surface CO2 and sediment traps (UH / NSF) and Bermuda Atlantic Time-series Study (BATS) via BCO-DMO (CC BY 4.0)"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "CC BY 4.0 ocean biogeochemistry time-series; retain HOT, BATS and BCO-DMO citations"
+
+[[providers]]
+id = "pangaea_paleo"
+name = "PANGAEA Earth & Environmental Paleoclimate Archives"
+url = "https://www.pangaea.de/"
+license = "CC BY 4.0 / CC BY 3.0"
+attribution = "PANGAEA proxy paleoclimate datasets including Miller et al. (2020, CC BY 4.0) and Stern & Lisiecki (2018, CC BY 3.0)"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "CC BY 3.0 / 4.0 proxy paleoclimate records via PANGAEA; retain per-dataset DOI attributions"
+
+[[providers]]
+id = "us_census_bea_bts"
+name = "U.S. Census Bureau, BEA & Bureau of Transportation Statistics"
+url = "https://www.census.gov/"
+license = "U.S. Government Public Domain"
+attribution = "U.S. Census Bureau Business Dynamics Statistics (BDS), Bureau of Economic Analysis (BEA) GDP/SAGDP9 accounts and BTS/CBP border crossing statistics"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "U.S. Federal Public Domain economic and transport statistics; commercial use permitted with agency attribution"
+
+[[providers]]
+id = "gwosc_nist_spitzer"
+name = "GWOSC, NIST Atomic Spectra & Spitzer/STScI Spectral Archives"
+url = "https://gwosc.org/"
+license = "Public Domain / CC BY 4.0"
+attribution = "Gravitational Wave Open Science Center (GWOSC GWTC-1), NIST Handbook of Basic Atomic Spectroscopic Data, Spitzer IRSA and STScI CALSPEC"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Open physics and astrophysics reference archives (Public Domain / CC BY 4.0); retain catalog citations"
+
+[[providers]]
+id = "eccc_ukea_usda"
+name = "ECCC, UK Environment Agency, Greater Wellington & USDA"
+url = "https://open.canada.ca/"
+license = "OGL-Canada / OGL v3.0 / CC BY 4.0 / Public Domain"
+attribution = "Environment and Climate Change Canada (Water Survey, CIS, CanSWE), UK Environment Agency, Greater Wellington Regional Council and USDA NRCS/AMS"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Open government hydrology, snowpack, soil and inland transport datasets; retain OGL-Canada, OGL v3.0, CC BY 4.0 and USDA attributions"
+
+[[providers]]
+id = "usgs_water_geodesy"
+name = "USGS Water, Volcano, Fault & Nevada Geodetic Laboratory"
+url = "https://www.usgs.gov/"
+license = "U.S. Government Public Domain / CC BY 4.0"
+attribution = "USGS groundwater, streamflow, geomagnetism, finite-fault/InSAR, Coordinated Canyon Experiment, Alaska Volcano Observatory, Nevada Geodetic Laboratory and GFZ Potsdam (CC BY 4.0)"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "U.S. Federal Public Domain USGS datasets, GFZ Potsdam (CC BY 4.0) geomagnetic indices, and open academic geodetic products; retain USGS, GFZ Potsdam, AVO and NGL citations"
+
+[[providers]]
+id = "national_open_portals"
+name = "National Open Government Data Portals (BfS ODL, HKO, Waterways, Panama Canal, Seaway & ESA WorldCover)"
+url = "https://odlinfo.bfs.de/"
+license = "Datenlizenz Deutschland 2.0 / DATA.GOV.HK Terms / Licence Ouverte 2.0 / CC BY 4.0 / Public Domain"
+attribution = "German Federal Office for Radiation Protection (BfS ODL, Datenlizenz Deutschland 2.0 / dl-de/by-2-0), Hong Kong Observatory (DATA.GOV.HK Terms), Region Bretagne / French inland waterways (Licence Ouverte 2.0), Panama Canal Authority, St. Lawrence Seaway (SLSMC/GLS), USDA (U.S. Government Public Domain), and ESA WorldCover (CC BY 4.0)"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Open national government and scientific licenses permitting commercial reuse with attribution: Datenlizenz Deutschland 2.0 (dl-de/by-2-0), DATA.GOV.HK Terms, French Licence Ouverte 2.0, Panama Canal Authority, St. Lawrence Seaway (SLSMC/GLS), USDA Public Domain, and ESA WorldCover (CC BY 4.0)"
+
+[[providers]]
+id = "scientific_archives"
+name = "Multi-Agency Open Science Archives (EHT, CERN, IERS, GFZ, ZTF & Partners)"
+url = "https://www.ncei.noaa.gov/"
+license = "Public Domain / CC BY 4.0"
+attribution = "Peer-reviewed multi-agency geophysical, astronomy, radar ecology, particle physics and national transport archives"
 commercial_ok = true
 commercial_tier = "open"
 commercial_note = "Open scientific datasets; retain per-dataset citations in DATA_NOTICE.md"

@@ -4,8 +4,9 @@ import json
 import subprocess
 from pathlib import Path
 
-CACHE = Path("target/atlas-dev/data")
-FIXTURES = Path("src/providers/fixtures")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+CACHE = REPO_ROOT / "target/atlas-dev/data"
+FIXTURES = REPO_ROOT / "fixtures"
 OUT = CACHE.parent / "rebuilt"
 INPUTS = set()
 EMITTED = set()

@@ -273,6 +273,10 @@ requires_key = false
 provider = "open_meteo"
 aliases = "air quality smog aqi particles pm25"
 description = "Modeled air pollution: US AQI and particles"
+measurement_note = "CAMS ENSEMBLE modeled gridded particulate concentrations (PM2.5 and PM10 in ug/m3) and derived US AQI differ from local regulatory ground monitors; Open-Meteo hosted API is non-commercial."
+reference_period = "Hourly live model forecast"
+source_edition = "Open-Meteo / CAMS ENSEMBLE"
+atlas_ids = ["cams:air_quality_hourly"]
 
 [[channels]]
 key = "pulse_log"

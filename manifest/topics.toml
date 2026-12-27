@@ -97,3 +97,10 @@ rust_ident = "Planet"
 label = "Planet Records"
 domain = "earth"
 order = 14
+
+[[topics]]
+id = "transition"
+rust_ident = "Transition"
+label = "Transition & People"
+domain = "economy"
+order = 15

@@ -38,6 +38,11 @@ jobs:
           python3 tools/validate_catalog.py --write --strict
           git diff --exit-code manifest/generated/catalog.json DATA_NOTICE.md
 
+      - name: Python unit tests
+        run: |
+          python3 -m unittest tools/test_triage_atlas.py
+          python3 -m unittest discover -s tools/builders/observations -p "test_*.py"
+
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@master
         with:

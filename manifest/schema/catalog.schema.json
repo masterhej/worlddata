@@ -104,7 +104,14 @@
           "provider": { "type": "string" },
           "commercial_provider": { "type": "string" },
           "aliases": { "type": "string" },
-          "description": { "type": "string", "minLength": 1 }
+          "description": { "type": "string", "minLength": 1 },
+          "measurement_note": { "type": "string" },
+          "reference_period": { "type": "string" },
+          "source_edition": { "type": "string" },
+          "atlas_ids": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
         },
         "additionalProperties": false
       }

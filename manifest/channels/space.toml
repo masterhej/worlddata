@@ -370,9 +370,13 @@ rank = 420
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "gwosc_nist_spitzer"
 aliases = "spitzer stellar spectra stars infrared spectrum irsa ips sass spectroscopy flux wavelength wolf rayet brown dwarfs"
 description = "Inspect Spitzer infrared spectra, measured flux and uncertainty for 159 stellar targets"
+measurement_note = "Spitzer IRS observed flux densities (Jy) and formal uncertainties on native infrared wavelength grids (um); spectra are not dereddened for interstellar extinction or normalized to a shared continuum."
+reference_period = "Spitzer IRS cryogenic mission"
+source_edition = "IRSA Spitzer IRS Stellar Atlas (IPS / SASS)"
+atlas_ids = ["spitzer:irs_stellar_atlas"]
 
 [[channels]]
 key = "stellar_standards"
@@ -387,7 +391,7 @@ rank = 430
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "gwosc_nist_spitzer"
 aliases = "spectra flux optical infrared vega sirius sun stars calspec calibration wavelength spectrum stis hubble"
 description = "Read CALSPEC reference spectra and uncertainties on their original wavelength grids"
 
@@ -421,6 +425,6 @@ rank = 450
 cadence = "static_archive"
 mapped = true
 requires_key = false
-provider = "scientific_archives"
+provider = "gwosc_nist_spitzer"
 aliases = "LIGO Virgo gravity wave gravitational waves strain chirp black holes binary merger gwosc spacetime spectrogram GW150914 hanford livingston"
 description = "Compare the frequency sweep in two detectors during ten binary black hole mergers"
