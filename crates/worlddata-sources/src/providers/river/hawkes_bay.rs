@@ -32,10 +32,7 @@ fn station(id: &str) -> Result<(&'static str, bool), FeedError> {
 }
 
 impl Window<'_> {
-    pub fn hawkes_bay(
-        self,
-        agent: &ureq::Agent,
-    ) -> Result<(Readings, Option<u64>), FeedError> {
+    pub fn hawkes_bay(self, agent: &ureq::Agent) -> Result<(Readings, Option<u64>), FeedError> {
         let (name, rated) = station(self.id)?;
         let channel = |key| {
             let site = encoded(name);

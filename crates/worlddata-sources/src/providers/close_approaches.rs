@@ -6,8 +6,14 @@ use std::sync::{Arc, OnceLock};
 const API: &str = "https://ssd-api.jpl.nasa.gov/cad.api";
 const UPCOMING: &str =
     "body=Earth&date-max=%2B21&dist-max=0.05&sort=date&limit=120&diameter=true&fullname=true";
-const ARCHIVE: &str = include_str!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/close_approaches/approaches.json"));
-const APOPHIS: &str = include_str!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/close_approaches/apophis.json"));
+const ARCHIVE: &str = include_str!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/close_approaches/approaches.json"
+));
+const APOPHIS: &str = include_str!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/close_approaches/apophis.json"
+));
 
 pub const AU_KM: f64 = 149_597_870.7;
 pub const LD_KM: f64 = 384_400.0;

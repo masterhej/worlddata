@@ -6,9 +6,14 @@ use std::sync::{Arc, OnceLock};
 
 const RAOB_URL: &str = "https://mesonet.agron.iastate.edu/json/raob.py";
 const LIMIT: usize = 512 * 1024;
-const BEFORE_IGRA_ZLIB: &[u8] =
-    include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/2021-06-24T12.igra.zlib"));
-const HEAT_IGRA_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/2021-06-28T12.igra.zlib"));
+const BEFORE_IGRA_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/2021-06-24T12.igra.zlib"
+));
+const HEAT_IGRA_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/2021-06-28T12.igra.zlib"
+));
 
 type Station = (&'static str, &'static str);
 const IEM: &str = "https://mesonet.agron.iastate.edu/archive/raob/";
@@ -374,10 +379,7 @@ fn fetch_station(
     Err(last_err)
 }
 
-pub fn fetch_at(
-    agent: &ureq::Agent,
-    index: usize,
-) -> Result<Arc<Catalog>, super::FeedError> {
+pub fn fetch_at(agent: &ureq::Agent, index: usize) -> Result<Arc<Catalog>, super::FeedError> {
     let now = DateTime::from_timestamp(super::now() as i64, 0).ok_or_else(bad)?;
     let times = candidate_synoptic_times(now);
     fetch_group(index, |code, name| fetch_station(agent, code, name, &times))
@@ -487,7 +489,10 @@ pub fn reference_heat_dome() -> Arc<Catalog> {
 }
 
 fn regional_flights() -> Vec<Arc<Catalog>> {
-    let raw = crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/sounding/december-2026.z")));
+    let raw = crate::asset_codec::inflate_zlib(include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/sounding/december-2026.z"
+    )));
     let mut pairs: std::collections::BTreeMap<String, [RaobProfile; 2]> =
         serde_json::from_slice(&raw).expect("paired IEM soundings");
     let mut catalogs = Vec::new();

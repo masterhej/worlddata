@@ -44,7 +44,7 @@ fn fetch_from(
 ) -> Result<Acquired, FeedError> {
     let start = end.saturating_sub(WINDOW);
     let common = format!(
-        "station={station}&datum=MLLW&time_zone=gmt&units=metric&application=cybercenter&format=json&begin_date={}",
+        "station={station}&datum=MLLW&time_zone=gmt&units=metric&application=worlddata&format=json&begin_date={}",
         query_date(start),
     );
     let prediction_end = end.saturating_add(FORECAST);

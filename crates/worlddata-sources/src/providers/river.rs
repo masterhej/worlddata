@@ -15,7 +15,10 @@ mod hawkes_bay;
 mod netherlands;
 mod queensland;
 mod swiss;
-include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/river/stations.rs"));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/river/stations.rs"
+));
 
 const DAY: u64 = 86_400;
 const USGS: &str = "https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items";
@@ -256,7 +259,10 @@ fn timestamp(time: &str) -> Option<u64> {
 
 /// Explicit place replays only. Never insert a recording into a live cache.
 pub fn archive(id: &str) -> Option<Snapshot> {
-    const PACKED: &[u8] = include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/river/observations.z"));
+    const PACKED: &[u8] = include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/river/observations.z"
+    ));
     let index = PLACES.iter().position(|p| p.id == id)?;
     let bytes = PACKED.get(RANGES.get(index)?.clone())?;
     let mut body = String::new();

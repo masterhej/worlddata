@@ -330,7 +330,9 @@ impl CoastalDatum {
     pub const fn archive(self) -> &'static str {
         match self {
             Self::Mllw => "NOAA CO-OPS / preliminary archive / 2026-12-21",
-            Self::Chart => "Kartverket / Norwegian Mapping Authority, Hydrographic Service / archive / 2026-12-21",
+            Self::Chart => {
+                "Kartverket / Norwegian Mapping Authority, Hydrographic Service / archive / 2026-12-21"
+            }
             Self::Lat => "Queensland Government / Coastal Data System / archive / 2026-12-21",
         }
     }

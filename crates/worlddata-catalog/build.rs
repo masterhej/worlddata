@@ -127,12 +127,18 @@ fn cadence_enum(s: &str) -> &'static str {
 }
 
 fn main() {
-    let manifest_dir = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap()).join("../../manifest");
-    println!("cargo:rerun-if-changed={}", manifest_dir.join("channels").display());
+    let manifest_dir =
+        PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap()).join("../../manifest");
+    println!(
+        "cargo:rerun-if-changed={}",
+        manifest_dir.join("channels").display()
+    );
 
-    let mut domains: Vec<DomainRow> = read_toml::<DomainsFile>(&manifest_dir.join("domains.toml")).domains;
+    let mut domains: Vec<DomainRow> =
+        read_toml::<DomainsFile>(&manifest_dir.join("domains.toml")).domains;
     domains.sort_by_key(|d| d.order);
-    let mut topics: Vec<TopicRow> = read_toml::<TopicsFile>(&manifest_dir.join("topics.toml")).topics;
+    let mut topics: Vec<TopicRow> =
+        read_toml::<TopicsFile>(&manifest_dir.join("topics.toml")).topics;
     topics.sort_by_key(|t| t.order);
     let mut collections: Vec<CollectionRow> =
         read_toml::<CollectionsFile>(&manifest_dir.join("collections.toml")).collections;
@@ -152,18 +158,49 @@ fn main() {
         channels.extend(read_toml::<ChannelsFile>(&path).channels);
     }
 
-    let domain_idx: BTreeMap<&str, usize> = domains.iter().enumerate().map(|(i, d)| (d.id.as_str(), i)).collect();
-    let topic_idx: BTreeMap<&str, usize> = topics.iter().enumerate().map(|(i, t)| (t.id.as_str(), i)).collect();
-    let coll_idx: BTreeMap<&str, usize> = collections.iter().enumerate().map(|(i, c)| (c.id.as_str(), i)).collect();
-    let prov_idx: BTreeMap<&str, usize> = providers.iter().enumerate().map(|(i, p)| (p.id.as_str(), i)).collect();
+    let domain_idx: BTreeMap<&str, usize> = domains
+        .iter()
+        .enumerate()
+        .map(|(i, d)| (d.id.as_str(), i))
+        .collect();
+    let topic_idx: BTreeMap<&str, usize> = topics
+        .iter()
+        .enumerate()
+        .map(|(i, t)| (t.id.as_str(), i))
+        .collect();
+    let coll_idx: BTreeMap<&str, usize> = collections
+        .iter()
+        .enumerate()
+        .map(|(i, c)| (c.id.as_str(), i))
+        .collect();
+    let prov_idx: BTreeMap<&str, usize> = providers
+        .iter()
+        .enumerate()
+        .map(|(i, p)| (p.id.as_str(), i))
+        .collect();
 
     let mut seen_keys = HashSet::new();
     for c in &channels {
-        assert!(seen_keys.insert(c.key.as_str()), "duplicate channel key {}", c.key);
-        assert!(domain_idx.contains_key(c.domain.as_str()), "unknown domain {}", c.domain);
-        assert!(prov_idx.contains_key(c.provider.as_str()), "unknown provider {}", c.provider);
+        assert!(
+            seen_keys.insert(c.key.as_str()),
+            "duplicate channel key {}",
+            c.key
+        );
+        assert!(
+            domain_idx.contains_key(c.domain.as_str()),
+            "unknown domain {}",
+            c.domain
+        );
+        assert!(
+            prov_idx.contains_key(c.provider.as_str()),
+            "unknown provider {}",
+            c.provider
+        );
         for col in &c.collections {
-            assert!(coll_idx.contains_key(col.as_str()), "unknown collection {col}");
+            assert!(
+                coll_idx.contains_key(col.as_str()),
+                "unknown collection {col}"
+            );
         }
     }
 
@@ -194,10 +231,17 @@ fn main() {
     }
     out.push_str("];\n\npub const COLLECTIONS: &[CollectionMeta] = &[\n");
     for c in &collections {
-        let parents: Vec<String> = c.parents.iter().map(|p| {
-            assert!(topic_idx.contains_key(p.as_str()), "unknown parent topic {p}");
-            format!("{:?}", p)
-        }).collect();
+        let parents: Vec<String> = c
+            .parents
+            .iter()
+            .map(|p| {
+                assert!(
+                    topic_idx.contains_key(p.as_str()),
+                    "unknown parent topic {p}"
+                );
+                format!("{:?}", p)
+            })
+            .collect();
         out.push_str(&format!(
             "    CollectionMeta {{ id: {:?}, rust_ident: {:?}, label: {:?}, parents: &[{}], lead: {:?}, order: {}, aliases: {:?} }},\n",
             c.id, c.rust_ident, c.label, parents.join(", "), c.lead, c.order, c.aliases

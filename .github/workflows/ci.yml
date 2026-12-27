@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check DCO Signed-off-by on PR commits
+        if: github.event_name == 'pull_request'
+        run: |
+          git log --format='%H %B' "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}" | \
+          python3 -c '
+          import subprocess, sys
+          base = "${{ github.event.pull_request.base.sha }}"
+          head = "${{ github.event.pull_request.head.sha }}"
+          revs = subprocess.check_output(["git", "rev-list", f"{base}..{head}"], text=True).splitlines()
+          missing = []
+          for rev in revs:
+              body = subprocess.check_output(["git", "show", "-s", "--format=%B", rev], text=True)
+              if "Signed-off-by:" not in body:
+                  missing.append(rev[:10])
+          if missing:
+              sys.exit(f"Missing DCO Signed-off-by trailer on commits: {missing}")
+          print(f"DCO OK ({len(revs)} commits)")
+          '
+
+      - name: Validate catalog manifests & generated artifacts
+        run: |
+          python3 tools/validate_catalog.py --strict --report
+          python3 tools/validate_catalog.py --write --strict
+          git diff --exit-code manifest/generated/catalog.json DATA_NOTICE.md
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.99"
+          components: rustfmt, clippy
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Clippy (-D warnings)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Workspace tests
+        run: cargo test --workspace

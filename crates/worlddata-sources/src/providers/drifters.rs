@@ -219,8 +219,10 @@ fn parse_gdp_row(line: &str) -> Option<(String, Fix)> {
     ))
 }
 
-const ATLANTIC_2012_ZLIB: &[u8] =
-    include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/north-atlantic-2012.csv.zlib"));
+const ATLANTIC_2012_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/north-atlantic-2012.csv.zlib"
+));
 
 fn parse_atlantic_2012_fixture() -> Arc<DrifterArray> {
     let body = crate::asset_codec::inflate_zlib_str(ATLANTIC_2012_ZLIB);

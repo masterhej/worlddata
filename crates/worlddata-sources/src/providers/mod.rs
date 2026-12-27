@@ -73,8 +73,7 @@ pub use fireballs::demo as demo_fireballs;
 pub use flights::lookup_flight;
 pub use grid::PERIOD as GRID_PERIOD;
 pub use magnetometer::{
-    Array as MagnetometerArray, Station as MagnetometerStation,
-    demo_snapshot as demo_magnetometer,
+    Array as MagnetometerArray, Station as MagnetometerStation, demo_snapshot as demo_magnetometer,
 };
 pub use sounding::{
     Catalog as SoundingCatalog, Level as SoundingLevel, Sounding, demo as demo_sounding,

@@ -282,7 +282,10 @@ pub fn fetch(agent: &ureq::Agent) -> Option<OceanSnapshot> {
     let Session { meta, tracks, .. } = &mut *session;
     apply(collection(&bytes)?, meta, tracks, super::now() as i64)
 }
-const FIXTURE_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/baltic-capture.json.zlib"));
+const FIXTURE_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/baltic-capture.json.zlib"
+));
 #[derive(Deserialize)]
 struct Capture {
     vessels: Vec<Metadata>,

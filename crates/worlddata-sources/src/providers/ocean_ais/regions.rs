@@ -133,12 +133,7 @@ pub const BASINS: &[Area] = &[
 
 /// Closed land/lake rings and open river centerlines share the same
 /// fixed-point format and map projection as the vessel fixes.
-pub fn chart<T>(
-    data: &str,
-    index: usize,
-    rivers: bool,
-    project: impl Fn(Fix) -> T,
-) -> Vec<Vec<T>> {
+pub fn chart<T>(data: &str, index: usize, rivers: bool, project: impl Fn(Fix) -> T) -> Vec<Vec<T>> {
     data.split('#')
         .nth(index + 1)
         .unwrap_or_default()

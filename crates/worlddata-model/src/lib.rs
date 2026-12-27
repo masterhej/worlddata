@@ -10,9 +10,9 @@ pub mod snapshot;
 
 pub use config::{
     COASTAL_DEFAULT_STATION, City, GeoCity, RELEASE_DEFAULT_REPOS, RELEASE_MAX_REPOS,
-    RIVER_DEFAULT_STATION, SourceConfig, WAVE_DEFAULT_STATION, npm_release_name,
-    pypi_release_name, release_repositories, status_targets, valid_release_repo,
-    valid_release_target, valid_wave_station,
+    RIVER_DEFAULT_STATION, SourceConfig, WAVE_DEFAULT_STATION, npm_release_name, pypi_release_name,
+    release_repositories, status_targets, valid_release_repo, valid_release_target,
+    valid_wave_station,
 };
 pub use place::{Place, distance_km};
 pub use snapshot::{

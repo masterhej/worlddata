@@ -6,7 +6,10 @@ use serde_json::Value;
 use std::sync::Arc;
 
 const URL: &str = "https://ssd-api.jpl.nasa.gov/fireball.api?limit=80&sort=-date&vel-comp=true";
-const DEMO: &str = include_str!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/fireball-demo.json"));
+const DEMO: &str = include_str!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/fireball-demo.json"
+));
 const MAX_EVENTS: usize = 80;
 
 #[derive(Deserialize)]

@@ -65,11 +65,14 @@ struct Site {
 }
 
 fn site(id: &str) -> Site {
-    let mut cols = include_str!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/dart/ndbc-stations.csv"))
-        .lines()
-        .find(|row| row.starts_with(id))
-        .expect("known NDBC DART station")
-        .split(',');
+    let mut cols = include_str!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/dart/ndbc-stations.csv"
+    ))
+    .lines()
+    .find(|row| row.starts_with(id))
+    .expect("known NDBC DART station")
+    .split(',');
     Site {
         id: cols.next().unwrap(),
         name: cols.next().unwrap(),
@@ -365,7 +368,10 @@ pub fn fetch_at(agent: &ureq::Agent, index: usize) -> Result<Arc<Array>, super::
 fn day_file(id: &str) -> Result<String, super::FeedError> {
     static DATA: OnceLock<String> = OnceLock::new();
     let day = DATA.get_or_init(|| {
-        crate::asset_codec::inflate_zlib_str(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/dart/ndbc-2026-12-09.z")))
+        crate::asset_codec::inflate_zlib_str(include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/dart/ndbc-2026-12-09.z"
+        )))
     });
     day.split("\n\n")
         .filter_map(|part| part.split_once('\n'))
@@ -408,7 +414,10 @@ fn fixture_station_name(id: &str) -> String {
     }
 }
 
-const TOHOKU_WINDOW_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/window.json.zlib"));
+const TOHOKU_WINDOW_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/window.json.zlib"
+));
 
 fn parse_tohoku_fixture() -> Arc<Array> {
     let raw = crate::asset_codec::inflate_zlib_str(TOHOKU_WINDOW_ZLIB);

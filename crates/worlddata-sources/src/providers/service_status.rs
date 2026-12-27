@@ -7,10 +7,7 @@ use std::sync::Arc;
 const LIMIT: usize = 16 * 1024;
 const RETAIN_LIMIT: u64 = 3600;
 
-pub fn fetch(
-    agent: &ureq::Agent,
-    config: &crate::config::Config,
-) -> Result<Acquired, FeedError> {
+pub fn fetch(agent: &ureq::Agent, config: &crate::config::Config) -> Result<Acquired, FeedError> {
     let ids = crate::config::status_targets(&config.status_services);
     let results = std::thread::scope(|scope| {
         let workers: Vec<_> = ids

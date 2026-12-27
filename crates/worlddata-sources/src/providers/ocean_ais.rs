@@ -277,6 +277,12 @@ struct Download {
     bytes: Option<Arc<Vec<u8>>>,
 }
 
+impl Default for DownloadCache {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl DownloadCache {
     pub const fn new() -> Self {
         Self(Mutex::new(None))
@@ -373,8 +379,10 @@ fn download(agent: &ureq::Agent, url: &str) -> Option<Vec<u8>> {
         .ok()
 }
 
-const KYSTVERKET_ZLIB: &[u8] =
-    include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/kystverket-cargo.json.zlib"));
+const KYSTVERKET_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/kystverket-cargo.json.zlib"
+));
 
 pub fn demo() -> &'static OceanSnapshot {
     static DEMO: std::sync::OnceLock<OceanSnapshot> = std::sync::OnceLock::new();
@@ -394,7 +402,10 @@ mod tests {
         use std::io::{BufRead, BufReader, Read, Write};
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         let url = format!("http://{}/positions", listener.local_addr().unwrap());
-        let body = include_str!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/ocean_ais/kystverket-cargo.json"));
+        let body = include_str!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/ocean_ais/kystverket-cargo.json"
+        ));
         let worker = std::thread::spawn(move || {
             let mut stream = accept_deadline(listener).expect("request");
             let request: Vec<String> = BufReader::new(&stream)

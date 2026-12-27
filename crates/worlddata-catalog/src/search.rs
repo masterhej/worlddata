@@ -1,5 +1,8 @@
 //! Unified ranked search across channels, collections, topics, and providers.
-use crate::{ChannelMeta, order::{Facet, SortMode, ordered_channels}};
+use crate::{
+    ChannelMeta,
+    order::{Facet, SortMode, ordered_channels},
+};
 
 fn normalize(value: &str) -> String {
     value
@@ -20,7 +23,11 @@ fn score_channel(ch: &ChannelMeta, query: &str) -> Option<u8> {
         return Some(1);
     }
     let aliases = normalize(&format!("{} {}", ch.short, ch.aliases));
-    let provider = normalize(&format!("{} {}", ch.provider_meta().name, ch.domain_meta().label));
+    let provider = normalize(&format!(
+        "{} {}",
+        ch.provider_meta().name,
+        ch.domain_meta().label
+    ));
     let desc = normalize(ch.description);
     let includes = |field: &str, term: &str| field.split_whitespace().any(|w| w.starts_with(term));
     let mut worst = 0u8;

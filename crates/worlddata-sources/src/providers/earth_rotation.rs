@@ -3,7 +3,10 @@
 use std::sync::{Arc, OnceLock};
 
 const URL: &str = "https://maia.usno.navy.mil/ser7/finals2000A.daily";
-const DEMO_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/finals2000A.daily.zlib"));
+const DEMO_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/finals2000A.daily.zlib"
+));
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, serde::Serialize, serde::Deserialize)]
 pub enum Status {

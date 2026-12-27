@@ -99,6 +99,33 @@ pub struct AcquiredData {
     pub retry_after: Option<u64>,
 }
 
+#[derive(Debug, Clone)]
+pub struct FetchContext {
+    pub config: worlddata_model::SourceConfig,
+    pub place: usize,
+    pub probe: probe::ProbeSpec,
+    pub probe_host: String,
+    pub finnhub_token: Option<String>,
+    pub opensky_credentials: Option<(String, String)>,
+    /// When `true`, `SourceRegistry::poll` blocks non-open/non-commercial free APIs
+    /// (`!ProviderMeta::commercial_ok`) before issuing any network request.
+    pub commercial_only: bool,
+}
+
+impl Default for FetchContext {
+    fn default() -> Self {
+        Self {
+            config: worlddata_model::SourceConfig::default(),
+            place: 0,
+            probe: probe::ProbeSpec::default(),
+            probe_host: "cloudflare.com".into(),
+            finnhub_token: None,
+            opensky_credentials: None,
+            commercial_only: false,
+        }
+    }
+}
+
 pub trait DataSource: Send + Sync {
     fn key(&self) -> &'static str;
 
@@ -106,5 +133,13 @@ pub trait DataSource: Send + Sync {
         worlddata_catalog::channel_by_key(self.key())
     }
 
-    fn fetch(&self, agent: &ureq::Agent) -> Result<AcquiredData, SourceError>;
+    fn fetch_with(
+        &self,
+        agent: &ureq::Agent,
+        ctx: &FetchContext,
+    ) -> Result<AcquiredData, SourceError>;
+
+    fn fetch(&self, agent: &ureq::Agent) -> Result<AcquiredData, SourceError> {
+        self.fetch_with(agent, &FetchContext::default())
+    }
 }

@@ -252,9 +252,12 @@ fn parse_window(data: &str, code: &str, start: u64, end: u64) -> Result<Station,
     Ok(series)
 }
 
-const DEMO_CMO_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/CMO.json.zlib"));
-const DEMO_BOU_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/BOU.json.zlib"));
-const DEMO_TUC_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/TUC.json.zlib"));
+const DEMO_CMO_ZLIB: &[u8] =
+    include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/CMO.json.zlib"));
+const DEMO_BOU_ZLIB: &[u8] =
+    include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/BOU.json.zlib"));
+const DEMO_TUC_ZLIB: &[u8] =
+    include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/TUC.json.zlib"));
 
 pub fn demo_stations() -> Vec<Station> {
     [DEMO_CMO_ZLIB, DEMO_BOU_ZLIB, DEMO_TUC_ZLIB]
@@ -275,7 +278,10 @@ fn demo_group(index: usize) -> Arc<Array> {
                 let mut stations = demo_stations().into_iter();
                 return Arc::new(std::array::from_fn(|_| stations.next()));
             }
-            const REGIONAL: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/regional.json.zlib"));
+            const REGIONAL: &[u8] = include_bytes!(concat!(
+                env!("WORLDDATA_COMPRESSED_DIR"),
+                "/regional.json.zlib"
+            ));
             static ARCHIVE: OnceLock<Vec<Response>> = OnceLock::new();
             let archive = ARCHIVE.get_or_init(|| {
                 let body = crate::asset_codec::inflate_zlib_str(REGIONAL);
@@ -321,10 +327,7 @@ pub fn demo_at(snap: &mut crate::model::Snapshot, index: usize) {
     snap.magnetometer = Some(arr);
 }
 
-pub fn fetch_at(
-    agent: &ureq::Agent,
-    index: usize,
-) -> Result<super::Acquired, super::FeedError> {
+pub fn fetch_at(agent: &ureq::Agent, index: usize) -> Result<super::Acquired, super::FeedError> {
     let end = (super::now() / 60) * 60 - 1200;
     let start = end - 6 * 3600;
     acquire(index, |code| fetch_station(agent, code, start, end))

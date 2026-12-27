@@ -89,11 +89,7 @@ fn encode(text: &str) -> String {
 }
 
 #[cfg(test)]
-pub fn positions(
-    raw: &str,
-    timestamp: u64,
-    selection: &[String],
-) -> Result<Vec<Point>, FeedError> {
+pub fn positions(raw: &str, timestamp: u64, selection: &[String]) -> Result<Vec<Point>, FeedError> {
     let elements = elements(raw)?;
     element_positions(&elements, timestamp, selection)
 }
@@ -129,10 +125,7 @@ pub struct PreparedOrbit {
     constants: Constants,
 }
 
-pub fn prepare_json(
-    raw: &str,
-    selection: &[String],
-) -> Result<Vec<PreparedOrbit>, FeedError> {
+pub fn prepare_json(raw: &str, selection: &[String]) -> Result<Vec<PreparedOrbit>, FeedError> {
     Ok(prepare(elements(raw)?, selection))
 }
 

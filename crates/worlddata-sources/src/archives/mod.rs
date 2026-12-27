@@ -70,7 +70,10 @@ mod tests {
 
         let corrupt = ArchivePack {
             bytes: b"not-valid-zlib-data",
-            entries: &[ArchiveEntry { offset: 0, length: 19 }],
+            entries: &[ArchiveEntry {
+                offset: 0,
+                length: 19,
+            }],
         };
         assert!(corrupt.read_raw(0).is_err());
     }

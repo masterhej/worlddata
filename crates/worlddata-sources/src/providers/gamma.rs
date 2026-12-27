@@ -27,7 +27,10 @@ const HONG_KONG: crate::places::Place = crate::places::Place::new(
     HK_URL,
 ).aliases("HKO Ping Chau Tap Mun Kat O Yuen Ng Fan Tai Mei Tuk Sha Tau Kok Kwun Tong Sai Wan Ho King's Park Tsim Bei Tsui Cape D'Aguilar Chek Lap Kok");
 
-include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/gamma_lab/places.in"));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/gamma_lab/places.in"
+));
 pub const HK: usize = PLACES.len() - 1;
 
 pub fn single_site(place: usize) -> bool {
@@ -216,7 +219,10 @@ pub fn parse_bfs_odl(val: &Value) -> Option<GammaSnapshot> {
     Some(aggregate(stations, false))
 }
 
-const HKO_ARCHIVE: &str = include_str!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/gamma_lab/hko.csv"));
+const HKO_ARCHIVE: &str = include_str!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/gamma_lab/hko.csv"
+));
 
 fn parse_hko(csv: &str) -> Option<GammaSnapshot> {
     let mut rows = csv.trim_start_matches('\u{feff}').lines();
@@ -320,8 +326,12 @@ pub fn recorded_for(place: usize) -> &'static GammaSnapshot {
 
 pub fn recorded() -> &'static GammaSnapshot {
     static ARCHIVE: LazyLock<GammaSnapshot> = LazyLock::new(|| {
-        let stream =
-            flate2::read::ZlibDecoder::new(&include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/gamma_lab/stations.z"))[..]);
+        let stream = flate2::read::ZlibDecoder::new(
+            &include_bytes!(concat!(
+                env!("WORLDDATA_FIXTURES_DIR"),
+                "/gamma_lab/stations.z"
+            ))[..],
+        );
         let json = serde_json::from_reader(stream).expect("BfS station archive");
         let mut snapshot = parse_bfs_odl(&json).expect("recorded BfS measurements");
         snapshot.live = false;

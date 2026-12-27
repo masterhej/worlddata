@@ -9,7 +9,10 @@ use std::sync::LazyLock;
 
 pub const RADIUS_KM: f64 = 1200.;
 const URL: &str = "https://erddap.aoml.noaa.gov/gdp/erddap/info/SBD_RealTime/index.html";
-pub const CAPTURE: &[u8] = include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/drifters/iridium-20261221.csv.zlib"));
+pub const CAPTURE: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/drifters/iridium-20261221.csv.zlib"
+));
 
 const fn sector(
     id: &'static str,
@@ -135,4 +138,3 @@ pub fn demo_at(s: &mut Snapshot, index: usize) {
     });
     deliver(s, DEMOS.get(index).cloned().flatten());
 }
-

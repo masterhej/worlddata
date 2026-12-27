@@ -18,11 +18,7 @@ const QUERY: &str = r#"query River($station: String!, $start: AWSDateTime!, $end
 }"#;
 
 impl Window<'_> {
-    pub fn foen(
-        self,
-        agent: &ureq::Agent,
-        id: &str,
-    ) -> Result<(Readings, Option<u64>), FeedError> {
+    pub fn foen(self, agent: &ureq::Agent, id: &str) -> Result<(Readings, Option<u64>), FeedError> {
         let body = serde_json::json!({
             "query": QUERY,
             "variables": {"station": id, "start": query_date(self.start), "end": query_date(self.end)}

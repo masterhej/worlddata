@@ -26,7 +26,11 @@ pub fn fetch(agent: &ureq::Agent) -> Result<Acquired, FeedError> {
     fetch_from(agent, URL, today)
 }
 
-pub fn fetch_from(agent: &ureq::Agent, base: &str, today: NaiveDate) -> Result<Acquired, FeedError> {
+pub fn fetch_from(
+    agent: &ureq::Agent,
+    base: &str,
+    today: NaiveDate,
+) -> Result<Acquired, FeedError> {
     let for_month = |month: NaiveDate| {
         let month = month.format("%Y%m");
         let url =

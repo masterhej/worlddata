@@ -7,12 +7,18 @@ pub const COMPRESSED_DIR: &str = env!("WORLDDATA_COMPRESSED_DIR");
 
 /// Shared geographic vector and boundary packs used by both CyberCenter and WorldCenter.
 pub mod map {
-    pub const BORDERS_ZLIB: &[u8] =
-        include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/borders.txt.zlib"));
-    pub const COASTLINES_ZLIB: &[u8] =
-        include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/coastlines.txt.zlib"));
-    pub const PLATES_ZLIB: &[u8] =
-        include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/plates.txt.zlib"));
+    pub const BORDERS_ZLIB: &[u8] = include_bytes!(concat!(
+        env!("WORLDDATA_COMPRESSED_DIR"),
+        "/borders.txt.zlib"
+    ));
+    pub const COASTLINES_ZLIB: &[u8] = include_bytes!(concat!(
+        env!("WORLDDATA_COMPRESSED_DIR"),
+        "/coastlines.txt.zlib"
+    ));
+    pub const PLATES_ZLIB: &[u8] = include_bytes!(concat!(
+        env!("WORLDDATA_COMPRESSED_DIR"),
+        "/plates.txt.zlib"
+    ));
     pub const COUNTRIES_TXT: &str =
         include_str!(concat!(env!("WORLDDATA_ASSETS_DIR"), "/countries.txt"));
     pub const LOCATOR_LAND_Z: &[u8] =

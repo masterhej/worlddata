@@ -22,7 +22,10 @@ pub const HISTORY: &[Place] = {
         p.detail = "NOAA CO-OPS / monthly means, m relative to local MSL";
         p
     }
-    include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/atlas/stations.inc"))
+    include!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/atlas/stations.inc"
+    ))
 };
 
 macro_rules! kartverket {

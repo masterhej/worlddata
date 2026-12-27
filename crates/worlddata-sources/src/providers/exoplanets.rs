@@ -9,7 +9,10 @@ use std::{
 
 const ENDPOINT: &str = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync";
 const QUERY: &str = "SELECT pl_name,hostname,sy_dist,ra,dec,st_spectype,st_teff,st_lum,pl_orbsmax,pl_orbper,pl_rade,pl_bmasse,pl_orbeccen,pl_eqt,discoverymethod,disc_year FROM pscomppars WHERE sy_dist <= 15 AND sy_dist > 0 ORDER BY sy_dist,hostname,pl_name";
-const DEMO: &str = include_str!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/exoplanets-demo.json"));
+const DEMO: &str = include_str!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/exoplanets-demo.json"
+));
 
 #[derive(Deserialize)]
 struct Row {

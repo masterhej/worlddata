@@ -171,7 +171,10 @@ pub fn fetch(agent: &ureq::Agent, index: usize) -> Result<Acquired, FeedError> {
 pub fn demo(snap: &mut Snapshot, index: usize) {
     static ARCHIVE: OnceLock<[Arc<GridReport>; 2]> = OnceLock::new();
     let zones = ARCHIVE.get_or_init(|| {
-        let raw = crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/grid_pulse/denmark.json.z")));
+        let raw = crate::asset_codec::inflate_zlib(include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/grid_pulse/denmark.json.z"
+        )));
         decode(&raw, 1_791_072_000)
             .expect("Energinet sample")
             .map(Arc::new)
@@ -192,7 +195,10 @@ mod tests {
     const START: u64 = 1_791_072_000;
 
     fn raw() -> Vec<u8> {
-        crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/grid_pulse/denmark.json.z")))
+        crate::asset_codec::inflate_zlib(include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/grid_pulse/denmark.json.z"
+        )))
     }
 
     #[test]

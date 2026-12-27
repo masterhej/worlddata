@@ -44,7 +44,7 @@ fn request(
         .get(url)
         .header(
             "User-Agent",
-            concat!("cybercenter-whodis/", env!("CARGO_PKG_VERSION")),
+            concat!("worlddata-whodis/", env!("CARGO_PKG_VERSION")),
         )
         .config()
         .timeout_global(Some(Duration::from_secs(6)))

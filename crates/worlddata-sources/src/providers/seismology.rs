@@ -619,10 +619,9 @@ fn curated_submarine_event(site: &SubmarineSite, quakes: &[SeismicEvent]) -> Sei
 
 fn enrich_submarine(event: &mut SeismicEvent, quakes: &[SeismicEvent]) {
     let (count, max_mag, latest) = tremor_stats(event.lat, event.lon, quakes);
-    let (plate, slip_mm_yr) =
-        crate::plates::nearest_boundary(event.lat, event.lon, 7.0)
-            .map(|(tag, velocity, _)| (tag, velocity))
-            .unwrap_or_default();
+    let (plate, slip_mm_yr) = crate::plates::nearest_boundary(event.lat, event.lon, 7.0)
+        .map(|(tag, velocity, _)| (tag, velocity))
+        .unwrap_or_default();
     event.alert = tremor_alert(count, max_mag).into();
     event.magnitude = event.magnitude.max(max_mag);
     event.observed = event.observed.max(latest);

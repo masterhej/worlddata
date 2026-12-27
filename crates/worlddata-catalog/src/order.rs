@@ -134,7 +134,9 @@ pub fn flagship_channels(commercial_only: bool) -> Vec<&'static ChannelMeta> {
     LOGICAL_ORDER
         .iter()
         .copied()
-        .filter(|ch| ch.tier == Tier::Flagship && (!commercial_only || ch.provider_meta().commercial_ok))
+        .filter(|ch| {
+            ch.tier == Tier::Flagship && (!commercial_only || ch.provider_meta().commercial_ok)
+        })
         .collect()
 }
 
@@ -165,7 +167,11 @@ mod tests {
         let mut seen = Vec::new();
         for ch in by_dom {
             if seen.last().copied() != Some(ch.domain) {
-                assert!(!seen.contains(&ch.domain), "duplicate domain block: {}", ch.domain);
+                assert!(
+                    !seen.contains(&ch.domain),
+                    "duplicate domain block: {}",
+                    ch.domain
+                );
                 seen.push(ch.domain);
             }
         }
@@ -173,6 +179,9 @@ mod tests {
         // Commercial-only filter excludes free-tier-restricted APIs cleanly
         let comm = ordered_channels(SortMode::Logical, Facet::All, true);
         assert!(!comm.iter().any(|c| c.key == "stocks" || c.key == "weather"));
-        assert!(comm.iter().any(|c| c.key == "yield_curve" && c.provider == "us_treasury"));
+        assert!(
+            comm.iter()
+                .any(|c| c.key == "yield_curve" && c.provider == "us_treasury")
+        );
     }
 }

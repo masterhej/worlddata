@@ -44,7 +44,10 @@ pub fn get_text(
                 .with_retry_after(retry_after),
         );
     }
-    let mut limited = response.into_body().into_reader().take((max_bytes + 1) as u64);
+    let mut limited = response
+        .into_body()
+        .into_reader()
+        .take((max_bytes + 1) as u64);
     let mut buf = Vec::new();
     limited
         .read_to_end(&mut buf)

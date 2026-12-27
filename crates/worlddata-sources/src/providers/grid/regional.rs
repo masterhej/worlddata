@@ -254,7 +254,10 @@ fn archive(index: usize) -> Option<&'static Forecast> {
     static ARCHIVE: OnceLock<Vec<Forecast>> = OnceLock::new();
     ARCHIVE
         .get_or_init(|| {
-            let bytes = crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/grid_pulse/region.json.z")));
+            let bytes = crate::asset_codec::inflate_zlib(include_bytes!(concat!(
+                env!("WORLDDATA_FIXTURES_DIR"),
+                "/grid_pulse/region.json.z"
+            )));
             let responses: Vec<Region> =
                 serde_json::from_slice(&bytes).expect("NESO regional sample");
             responses

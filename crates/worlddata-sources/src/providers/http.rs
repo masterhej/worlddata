@@ -7,7 +7,11 @@ pub fn shared_agent() -> &'static ureq::Agent {
     AGENT.get_or_init(|| {
         ureq::Agent::config_builder()
             .timeout_global(Some(Duration::from_secs(20)))
-            .user_agent("cybercenter/1.3 (personal terminal dashboard)")
+            .user_agent(concat!(
+                "worlddata/",
+                env!("CARGO_PKG_VERSION"),
+                " (open data catalog client)"
+            ))
             .build()
             .into()
     })

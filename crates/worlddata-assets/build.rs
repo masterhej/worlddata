@@ -133,9 +133,18 @@ fn main() -> io::Result<()> {
     println!("cargo:assets={}", assets_dir.display());
     println!("cargo:fixtures={}", fixtures_dir.display());
     println!("cargo:compressed={}", out_dir.display());
-    println!("cargo:rustc-env=WORLDDATA_ASSETS_DIR={}", assets_dir.display());
-    println!("cargo:rustc-env=WORLDDATA_FIXTURES_DIR={}", fixtures_dir.display());
-    println!("cargo:rustc-env=WORLDDATA_COMPRESSED_DIR={}", out_dir.display());
+    println!(
+        "cargo:rustc-env=WORLDDATA_ASSETS_DIR={}",
+        assets_dir.display()
+    );
+    println!(
+        "cargo:rustc-env=WORLDDATA_FIXTURES_DIR={}",
+        fixtures_dir.display()
+    );
+    println!(
+        "cargo:rustc-env=WORLDDATA_COMPRESSED_DIR={}",
+        out_dir.display()
+    );
     Ok(())
 }
 

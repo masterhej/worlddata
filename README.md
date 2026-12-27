@@ -16,7 +16,7 @@ Third-party upstream data providers and bundled scientific/economic datasets ret
 - `crates/worlddata-assets` — Build-time asset & fixture compressor (`links = "worlddata_assets"`) exporting `DEP_WORLDDATA_ASSETS_{ASSETS,FIXTURES,COMPRESSED}` and shared map slices (`pub mod map`).
 - `crates/worlddata-catalog` — Zero-UI, zero-network Rust catalog crate compiled from `manifest/*.toml` with multi-axis logical ordering (`Logical`, `ByDomain`, `Alphabetical`), capability facets (`Live`, `Local`, `Archive`, `Mapped`, `Visual`), commercial-tier tracking (`open`, `commercial_api_plan`, `non_commercial_free_api`), provider attribution lookup, and ranked search.
 - `crates/worlddata-model` — Normalized app-independent domain types, orbital propagation (`orbit`), solar/lunar/aurora geometry (`astro`), configuration validators (`config`), place catalogs (`place`), and panic-free zlib codecs (`codec`).
-- `crates/worlddata-sources` — Complete app-independent provider suite (all 54 live/hybrid/local providers), cross-platform host/GPU telemetry (`metrics/`), custom HTTP/JSON probe (`probe`), tectonic plates & country geometry (`plates`, `geo`), station place catalogs (`places/`), `Snapshot`/`ExtPayload`, standalone `SourceRegistry`, and `ArchivePack`.
+- `crates/worlddata-sources` — Complete app-independent provider suite (all 54 live/hybrid/local provider modules), cross-platform host/GPU telemetry (`metrics/`), custom HTTP/JSON probe (`probe`), tectonic plates & country geometry (`plates`, `geo`), station place catalogs (`places/`), `Snapshot`/`ExtPayload`, standalone 50-channel `SourceRegistry` with runtime `FetchContext::commercial_only` enforcement, and `ArchivePack`.
 - `tools/` — `validate_catalog.py`, `add_source.py` (with `--scaffold-provider` and atomic rollback), `export_from_cybercenter.py`, and `tools/builders/` (50+ reproducible dataset generators and observation scripts).
 
 ## Add a Source
@@ -34,6 +34,7 @@ cargo test --workspace
 ## Validate & Test
 
 ```bash
-python3 tools/validate_catalog.py --strict --report
-cargo test --workspace
+./scripts/check.sh
 ```
+
+(Runs `python3 tools/validate_catalog.py --strict --report`, `cargo fmt --all -- --check`, `cargo clippy --workspace --all-targets -- -D warnings`, and `cargo test --workspace` — mirrored by `.github/workflows/ci.yml`.)
