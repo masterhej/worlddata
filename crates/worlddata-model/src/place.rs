@@ -40,3 +40,10 @@ impl Place {
         self
     }
 }
+
+pub fn distance_km((lat, lon): (f64, f64), (other_lat, other_lon): (f64, f64)) -> f64 {
+    let sine = |degrees: f64| (degrees.to_radians() * 0.5).sin().powi(2);
+    let a = sine(other_lat - lat)
+        + lat.to_radians().cos() * other_lat.to_radians().cos() * sine(other_lon - lon);
+    2.0 * crate::orbit::EARTH_KM * a.sqrt().min(1.0).asin()
+}

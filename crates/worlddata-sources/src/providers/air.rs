@@ -1,11 +1,45 @@
 //! Modeled air quality from Open-Meteo / CAMS ENSEMBLE (app-independent).
-use crate::{AcquiredData, SourceError, SourcePayload, http::get_text};
+use super::{Acquired, FeedError, acquired, get, indexed_locations, snapshot};
+use crate::{
+    config::City,
+    model::{AirCity, AirSample, sanitize},
+};
 use serde::Deserialize;
-use worlddata_model::{AirCity, AirSample, GeoCity, sanitize};
+use std::sync::Arc;
 
-pub const SOURCE_LABEL: &str = "Open-Meteo / CAMS ENSEMBLE (model)";
 pub const URL: &str = "https://air-quality-api.open-meteo.com/v1/air-quality";
 pub const MAX_CITIES: usize = 3;
+
+pub fn fetch(agent: &ureq::Agent, cities: &[City]) -> Result<Acquired, FeedError> {
+    let cities = &cities[..cities.len().min(MAX_CITIES)];
+    if cities.is_empty() {
+        return Err(FeedError::new("No air quality cities configured"));
+    }
+    let lat = cities
+        .iter()
+        .map(|c| c.lat.to_string())
+        .collect::<Vec<_>>()
+        .join(",");
+    let lon = cities
+        .iter()
+        .map(|c| c.lon.to_string())
+        .collect::<Vec<_>>()
+        .join(",");
+    let query = format!(
+        "latitude={lat}&longitude={lon}&current=us_aqi,pm2_5,pm10&hourly=us_aqi,pm2_5,pm10&forecast_days=2&timezone=GMT&timeformat=unixtime"
+    );
+    let (raw, _, _) = get(agent, &format!("{URL}?{query}"), 128 * 1024)?;
+    let air = normalize(&raw, cities)?;
+    let observed = air
+        .iter()
+        .filter_map(|city| city.current.map(|p| p.time))
+        .max()
+        .unwrap_or(0);
+    let mut snap = snapshot("air", "Open-Meteo / CAMS ENSEMBLE (model)", observed);
+    snap.lines.push(format!("{} model locations", air.len()));
+    snap.air = Some(Arc::new(air));
+    Ok(acquired(snap))
+}
 
 #[derive(Deserialize)]
 #[serde(untagged)]
@@ -53,52 +87,24 @@ fn sample(time: u64, aqi: Option<u16>, pm25: Option<f64>, pm10: Option<f64>) -> 
     }
 }
 
-fn has_value(s: &AirSample) -> bool {
-    s.us_aqi.is_some() || s.pm25.is_some() || s.pm10.is_some()
+fn has_value(sample: &AirSample) -> bool {
+    sample.us_aqi.is_some() || sample.pm25.is_some() || sample.pm10.is_some()
 }
 
-pub fn build_query_url(cities: &[GeoCity]) -> Result<String, SourceError> {
-    let cities = &cities[..cities.len().min(MAX_CITIES)];
-    if cities.is_empty() {
-        return Err(SourceError::new("No air quality cities configured"));
-    }
-    let lat = cities
-        .iter()
-        .map(|c| c.lat.to_string())
-        .collect::<Vec<_>>()
-        .join(",");
-    let lon = cities
-        .iter()
-        .map(|c| c.lon.to_string())
-        .collect::<Vec<_>>()
-        .join(",");
-    Ok(format!(
-        "{URL}?latitude={lat}&longitude={lon}&current=us_aqi,pm2_5,pm10&hourly=us_aqi,pm2_5,pm10&forecast_days=2&timezone=GMT&timeformat=unixtime"
-    ))
-}
-
-pub fn normalize(raw: &str, cities: &[GeoCity]) -> Result<Vec<AirCity>, SourceError> {
+pub fn normalize(raw: &str, cities: &[City]) -> Result<Vec<AirCity>, FeedError> {
     let rows = match serde_json::from_str::<Responses>(raw)
-        .map_err(|_| SourceError::new("Open-Meteo air quality response unavailable"))?
+        .map_err(|_| FeedError::new("Open-Meteo air quality response unavailable"))?
     {
         Responses::One(row) => vec![*row],
         Responses::Many(rows) => rows,
     };
     if rows.len() != cities.len() {
-        return Err(SourceError::new(
+        return Err(FeedError::new(
             "Open-Meteo did not return the requested city count",
         ));
     }
-    let mut locations: Vec<Option<SiteResponse>> = (0..cities.len()).map(|_| None).collect();
-    for row in rows {
-        let idx = row.location_id.unwrap_or(0);
-        let slot = locations
-            .get_mut(idx)
-            .filter(|slot| slot.is_none())
-            .ok_or_else(|| SourceError::new("Unexpected Open-Meteo location index"))?;
-        *slot = Some(row);
-    }
-    let air: Vec<_> = locations
+    let indexed = indexed_locations(rows, cities.len(), |row| Some(row.location_id.unwrap_or(0)))?;
+    let air: Vec<_> = indexed
         .into_iter()
         .flatten()
         .zip(cities)
@@ -135,52 +141,32 @@ pub fn normalize(raw: &str, cities: &[GeoCity]) -> Result<Vec<AirCity>, SourceEr
         .iter()
         .all(|city| city.current.is_none() && !city.hourly.iter().any(has_value))
     {
-        return Err(SourceError::new("No air quality model readings"));
+        return Err(FeedError::new("No air quality model readings"));
     }
     Ok(air)
-}
-
-pub fn fetch_with<F>(cities: &[GeoCity], fetch_json: F) -> Result<AcquiredData, SourceError>
-where
-    F: FnOnce(&str) -> Result<(String, Option<u64>), SourceError>,
-{
-    let cities = &cities[..cities.len().min(MAX_CITIES)];
-    let url = build_query_url(cities)?;
-    let (raw, retry) = fetch_json(&url)?;
-    let air = normalize(&raw, cities)?;
-    let observed = air
-        .iter()
-        .filter_map(|city| city.current.map(|p| p.time))
-        .max()
-        .unwrap_or(0);
-    let summary = format!("{} model locations", air.len());
-    Ok(AcquiredData {
-        source_key: "air",
-        source_label: SOURCE_LABEL,
-        observed_unix: observed,
-        lines: vec![summary],
-        payload: SourcePayload::AirQuality(air),
-        retry_after: retry,
-    })
-}
-
-pub fn fetch(agent: &ureq::Agent, cities: &[GeoCity]) -> Result<AcquiredData, SourceError> {
-    fetch_with(cities, |url| get_text(agent, url, 128 * 1024))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn cities() -> Vec<GeoCity> {
+    fn cities() -> Vec<City> {
         vec![
-            GeoCity { name: "First".into(), lat: 0.0, lon: 0.0 },
-            GeoCity { name: "Second".into(), lat: 1.0, lon: 1.0 },
+            City {
+                name: "First".into(),
+                lat: 0.0,
+                lon: 0.0,
+            },
+            City {
+                name: "Second".into(),
+                lat: 1.0,
+                lon: 1.0,
+            },
         ]
     }
 
     #[test]
-    fn preserves_location_order_and_rejects_negative_pm() {
+    fn location_indexes_and_unavailable_measurements_are_preserved() {
         let raw = r#"[
             {"location_id":1,"current":{"time":1800000000,"us_aqi":0,"pm2_5":-7,"pm10":2.4}},
             {"current":{"time":1800000000,"us_aqi":31,"pm2_5":8.2,"pm10":null},
@@ -190,6 +176,15 @@ mod tests {
         assert_eq!(rows[0].name, "First");
         assert_eq!(rows[0].current.unwrap().us_aqi, Some(31));
         assert_eq!(rows[0].hourly[0].us_aqi, Some(33));
+        assert_eq!(rows[0].hourly[1].us_aqi, None);
+        assert_eq!(rows[0].hourly[1].pm25, Some(7.0));
+        assert_eq!(rows[1].current.unwrap().us_aqi, Some(0));
         assert_eq!(rows[1].current.unwrap().pm25, None);
+    }
+
+    #[test]
+    fn mismatched_location_counts_and_duplicate_ids_are_rejected() {
+        assert!(normalize(r#"{"current":{"time":1800000000,"us_aqi":22}}"#, &cities()).is_err());
+        assert!(normalize(r#"[{"current":{"time":1800000000,"us_aqi":22}},{"location_id":0,"current":{"time":1800000000,"us_aqi":12}}]"#,&cities()).is_err());
     }
 }

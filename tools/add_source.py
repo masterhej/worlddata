@@ -42,6 +42,11 @@ def main() -> int:
     p.add_argument("--provider", required=True, help="Provider id from manifest/providers.toml")
     p.add_argument("--aliases", default="", help="Space-separated search keywords")
     p.add_argument("--description", required=True, help="Concise one-line description")
+    p.add_argument(
+        "--scaffold-provider",
+        action="store_true",
+        help="Also generate a standalone MIT/Apache-2.0 DataSource module stub in crates/worlddata-sources/src/providers/",
+    )
     args = p.parse_args()
 
     if not KEY_RE.match(args.key):
@@ -84,6 +89,35 @@ def main() -> int:
         print(f"Validation failed; rolled back {chan_file.relative_to(ROOT)} cleanly.", file=sys.stderr)
         return res.returncode
     print(f"Added channel '{args.key}' ({ident}) to {chan_file.relative_to(ROOT)} and refreshed catalog.json + DATA_NOTICE.md.")
+    if args.scaffold_provider:
+        stub_path = ROOT / "crates/worlddata-sources/src/providers" / f"{args.key}.rs"
+        if stub_path.exists():
+            print(f"Provider module already exists at {stub_path.relative_to(ROOT)}; left untouched.")
+        else:
+            stub = (
+                f"//! {args.title} data provider (app-independent, MIT OR Apache-2.0).\n"
+                f"use super::{{Acquired, FeedError, acquired, snapshot}};\n"
+                f"use crate::model::now;\n\n"
+                f"pub const CHANNEL_KEY: &str = \"{escape_toml(args.key)}\";\n\n"
+                f"pub fn fetch(_agent: &ureq::Agent) -> Result<Acquired, FeedError> {{\n"
+                f"    let mut snap = snapshot(CHANNEL_KEY, \"{escape_toml(args.title)}\", now());\n"
+                f"    snap.lines.push(\"{escape_toml(args.description)}\".into());\n"
+                f"    Ok(acquired(snap))\n"
+                f"}}\n\n"
+                f"#[cfg(test)]\n"
+                f"mod tests {{\n"
+                f"    use super::*;\n\n"
+                f"    #[test]\n"
+                f"    fn catalog_entry_exists() {{\n"
+                f"        assert!(worlddata_catalog::channel_by_key(CHANNEL_KEY).is_some());\n"
+                f"    }}\n"
+                f"}}\n"
+            )
+            stub_path.write_text(stub, encoding="utf-8")
+            print(
+                f"Scaffolded provider stub at {stub_path.relative_to(ROOT)} "
+                f"(add `pub mod {args.key};` to crates/worlddata-sources/src/providers/mod.rs)."
+            )
     return 0
 
 
