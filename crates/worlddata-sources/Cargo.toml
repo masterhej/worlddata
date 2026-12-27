@@ -1,0 +1,19 @@
+[package]
+name = "worlddata-sources"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+homepage.workspace = true
+description = "Application-independent data acquisition, bounded HTTP providers, and declarative archive loaders"
+
+[dependencies]
+worlddata-catalog = { path = "../worlddata-catalog" }
+worlddata-model = { path = "../worlddata-model" }
+serde.workspace = true
+serde_json.workspace = true
+flate2.workspace = true
+ureq.workspace = true
+roxmltree.workspace = true
+sgp4.workspace = true

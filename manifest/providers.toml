@@ -1,0 +1,241 @@
+# Authoritative upstream data providers, licenses, and commercial-use guidance.
+
+[[providers]]
+id = "multi_global"
+name = "Composite Global Feeds (CelesTrak, ADS-B, NetAPI, Natural Earth)"
+url = "https://cyberfracture.com"
+license = "Public Domain / CC BY 4.0 / Provider Terms"
+attribution = "Combines orbital TLEs, ADS-B tracks, NetAPI threat intel (CC BY 4.0) and Natural Earth vectors"
+commercial_ok = false
+commercial_tier = "commercial_api_plan"
+commercial_note = "Composite includes ADS-B/CelesTrak feeds; substitute commercial ADS-B/orbital agreements before commercial distribution"
+
+[[providers]]
+id = "open_meteo"
+name = "Open-Meteo & CAMS ENSEMBLE"
+url = "https://open-meteo.com/"
+license = "CC BY 4.0 (Data) / Non-Commercial Free API"
+attribution = "Weather forecasts and CAMS air quality model data via Open-Meteo (CC BY 4.0)"
+commercial_ok = false
+commercial_tier = "commercial_api_plan"
+commercial_note = "Data is CC BY 4.0, but Open-Meteo's free hosted API is non-commercial; purchase an Open-Meteo Commercial API plan or self-host for commercial builds"
+
+[[providers]]
+id = "rainviewer_nhc"
+name = "RainViewer & NOAA National Hurricane Center"
+url = "https://www.rainviewer.com/"
+license = "Provider Terms / NOAA Public Domain"
+attribution = "Doppler radar mosaic via RainViewer; tropical cyclone tracks via NOAA NHC"
+commercial_ok = false
+commercial_tier = "commercial_api_plan"
+commercial_note = "NOAA NHC tracks are Public Domain, but RainViewer's free radar tile API restricts commercial use; purchase a commercial radar API or use direct NOAA NEXRAD"
+
+[[providers]]
+id = "noaa_swpc"
+name = "NOAA Space Weather Prediction Center"
+url = "https://www.swpc.noaa.gov/"
+license = "U.S. Government Public Domain"
+attribution = "Solar imagery, X-ray flux, geomagnetic Kp, DRAP and auroral oval via NOAA SWPC"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "U.S. Federal Public Domain data; commercial use permitted with attribution"
+
+[[providers]]
+id = "celestrak"
+name = "CelesTrak NORAD GP Orbital Elements"
+url = "https://celestrak.org/"
+license = "Public Orbital Elements / Provider Terms"
+attribution = "Orbital elements via CelesTrak propagated locally with SGP4"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Public GP orbital elements; cache aggressively and respect CelesTrak query-rate policies or Space-Track credentials"
+
+[[providers]]
+id = "adsb_opensky"
+name = "adsb.lol & OpenSky Network"
+url = "https://api.adsb.lol/"
+license = "ODbL / OpenSky Non-Commercial Terms"
+attribution = "Live ADS-B transponder state vectors via adsb.lol and optional OpenSky Network"
+commercial_ok = false
+commercial_tier = "commercial_api_plan"
+commercial_note = "OpenSky free API is strictly non-commercial/research; adsb.lol uses ODbL — use a commercial ADS-B feed or commercial agreement for paid builds"
+
+[[providers]]
+id = "yahoo_finnhub"
+name = "Yahoo Finance & Finnhub"
+url = "https://finnhub.io/"
+license = "Non-Commercial Free Tier / Provider Terms"
+attribution = "Delayed market quotes via Yahoo Finance and optional Finnhub API token"
+commercial_ok = false
+commercial_tier = "non_commercial_free_api"
+commercial_note = "Unofficial Yahoo Finance endpoints and Finnhub free tier are non-commercial; require a paid market-data license or user-supplied commercial API key"
+
+[[providers]]
+id = "us_treasury"
+name = "U.S. Department of the Treasury"
+url = "https://home.treasury.gov/"
+license = "U.S. Government Public Domain"
+attribution = "Daily Treasury par yield curve rates XML feed"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "U.S. Federal Public Domain data; commercial use permitted"
+
+[[providers]]
+id = "usgs_smithsonian"
+name = "USGS Earthquake Hazards, INTERMAGNET, NOAA & PB2002"
+url = "https://earthquake.usgs.gov/"
+license = "U.S. Government Public Domain / Academic"
+attribution = "Real-time earthquakes via USGS, geomagnetic observatories, volcanic advisories and PB2002 plate boundaries"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "USGS public domain feeds and open scientific data; retain attribution"
+
+[[providers]]
+id = "noaa_coops_ndbc"
+name = "NOAA CO-OPS, NDBC & USGS Water Services"
+url = "https://tidesandcurrents.noaa.gov/"
+license = "U.S. Government Public Domain"
+attribution = "Coastal tide datums, ocean wave buoys, DART tsunameters and USGS river streamgages"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "U.S. Federal Public Domain data; commercial use permitted"
+
+[[providers]]
+id = "nasa_jpl_gsfc"
+name = "NASA / JPL / GSFC / PDS Open Science Archives"
+url = "https://api.nasa.gov/"
+license = "U.S. Government Public Domain / Open Science"
+attribution = "NASA EPIC, CNEOS/SBDB, Exoplanet Archive, DSN, MOLA, PDS, Wind/WAVES, AERONET and GSFC"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "U.S. Federal Public Domain open science feeds and archives"
+
+[[providers]]
+id = "netapi_sans"
+name = "NetAPI, SANS ISC, abuse.ch, CISA KEV & FIRST EPSS"
+url = "https://netapi.com/compromised-ips/"
+license = "CC BY 4.0 / Public Domain / Open Feeds"
+attribution = "NetAPI Compromised IPs (CC BY 4.0), SANS ISC, abuse.ch, CISA KEV and FIRST EPSS"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "CC BY 4.0 and U.S. CISA Public Domain feeds; preserve NetAPI attribution"
+
+[[providers]]
+id = "ripe_ioda_ooni"
+name = "RIPE NCC RIPEstat, Georgia Tech IODA, Tor & OONI"
+url = "https://stat.ripe.net/"
+license = "Open Internet Measurement Data"
+attribution = "BGP routing via RIPEstat, outage telemetry via IODA, Tor metrics and OONI censorship probes"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Open internet measurement APIs; respect fair-use polling intervals and cite providers"
+
+[[providers]]
+id = "rdap_dns_ct"
+name = "RDAP Registries, DNS, NTP & Certificate Transparency Logs"
+url = "https://crt.sh/"
+license = "Public Protocol Data"
+attribution = "RDAP/DNS/TLS/NTP/CT log lookups, path recon and WHODIS domain intelligence"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Public internet protocol lookups (RDAP, DNS, NTP, CT logs)"
+
+[[providers]]
+id = "mempool_space"
+name = "mempool.space Bitcoin Network Telemetry"
+url = "https://mempool.space/"
+license = "Open API / Provider Terms"
+attribution = "Real-time Bitcoin mempool and fee telemetry via mempool.space"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Public mempool.space REST API; respect rate limits or point at a self-hosted mempool instance at commercial scale"
+
+[[providers]]
+id = "fintraffic_kystverket"
+name = "Fintraffic Digitraffic, Kystverket & NOAA MarineCadastre"
+url = "https://www.digitraffic.fi/"
+license = "CC BY 4.0 / Public Domain"
+attribution = "Maritime AIS vessel tracking via Fintraffic (CC BY 4.0), Kystverket and NOAA MarineCadastre"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "CC BY 4.0 (Fintraffic) and Public Domain (NOAA); retain attribution"
+
+[[providers]]
+id = "neso_eia_grid"
+name = "NESO Carbon Intensity, Energinet & U.S. EIA"
+url = "https://carbonintensity.org.uk/"
+license = "CC BY 4.0 / Public Domain"
+attribution = "Regional power grid generation mix and intensity via NESO, Energinet and U.S. EIA"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "CC BY 4.0 and Public Domain regional grid datasets; retain attribution"
+
+[[providers]]
+id = "world_bank_wdi"
+name = "World Bank World Development Indicators & Pink Sheet"
+url = "https://data.worldbank.org/"
+license = "CC BY 4.0"
+attribution = "World Bank WDI indicators and commodity price benchmarks (CC BY 4.0) with Natural Earth 1:50m"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "CC BY 4.0 open economic indicators; retain World Bank attribution"
+
+[[providers]]
+id = "eurostat"
+name = "Eurostat Official European Statistics"
+url = "https://ec.europa.eu/eurostat"
+license = "CC BY 4.0 / Eurostat Reuse Notice"
+attribution = "European economic, demographic, energy, housing and transport statistics via Eurostat"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "CC BY 4.0 official EU statistics; retain Eurostat attribution"
+
+[[providers]]
+id = "status_releases"
+name = "Public Service Status Pages & GitHub Releases"
+url = "https://www.githubstatus.com/"
+license = "Public Status / Atom Feeds"
+attribution = "Official Statuspage JSON endpoints (GitHub, Cloudflare, npm, Docker, OpenAI) and public GitHub release Atom feeds"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Public vendor status feeds and GitHub release Atom feeds"
+
+[[providers]]
+id = "user_probe"
+name = "User-Configured Endpoint Probe"
+url = "https://cyberfracture.com"
+license = "MIT OR Apache-2.0 (User Target)"
+attribution = "User-configured HTTP/TCP/TLS health probes targeting endpoints chosen by the operator"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Operator-supplied endpoints; no third-party data redistribution"
+
+[[providers]]
+id = "scientific_archives"
+name = "NOAA NCEI, WGMS, USGS, FAOSTAT, GWOSC, NIST & Open Science Archives"
+url = "https://www.ncei.noaa.gov/"
+license = "Public Domain / CC BY 4.0 / Open Science"
+attribution = "Peer-reviewed public geophysical, oceanographic, climate, paleoclimate and physics archives"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "Open scientific datasets; retain per-dataset citations in DATA_NOTICE.md"
+
+[[providers]]
+id = "local_system"
+name = "Local Host OS, Audio, Network & Ephemeris Computation"
+url = "https://cyberfracture.com"
+license = "MIT OR Apache-2.0 (Local Computation)"
+attribution = "Local OS telemetry, PipeWire/PulseAudio scope, LAN sockets, Docker/fleet and SunCalc ephemeris"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "100% local host computation; zero external provider restrictions"
+
+[[providers]]
+id = "builtin_visual"
+name = "WorldData / Procedural Built-In Visualizers & Reference"
+url = "https://cyberfracture.com"
+license = "MIT OR Apache-2.0"
+attribution = "Built-in procedural visualizers, terminal tools and offline reference documentation"
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "First-party MIT OR Apache-2.0 procedural visuals and documentation"
