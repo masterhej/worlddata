@@ -1,14 +1,206 @@
 use super::{Acquired, FeedError, acquired, get, indexed_locations, snapshot};
 use crate::{
-    config::{City, Config},
-    model::{CityWeather, ForecastDay, ForecastHour, Point, Snapshot, sanitize},
+    config::{City, Config, valid_custom_endpoint},
+    model::{CityWeather, ForecastDay, ForecastHour, Point, SkyHour, Snapshot, sanitize},
 };
 use serde_json::Value;
+use std::collections::BTreeMap;
 
 const FORECAST: &str = "https://api.open-meteo.com/v1/forecast";
+const MET_NO_ENDPOINT: &str = "https://api.met.no/weatherapi/locationforecast/2.0/compact";
 
 pub fn fetch(agent: &ureq::Agent, config: &Config) -> Result<Acquired, FeedError> {
+    if let Some(custom) = config
+        .endpoints
+        .weather
+        .as_deref()
+        .filter(|u| valid_custom_endpoint(u))
+    {
+        if custom.contains("api.met.no") {
+            return fetch_met_no_from(agent, custom, config);
+        }
+        return fetch_from(agent, custom, config);
+    }
+    if config.profile.is_commercial() {
+        return fetch_met_no_from(agent, MET_NO_ENDPOINT, config);
+    }
     fetch_from(agent, FORECAST, config)
+}
+
+pub fn fetch_met_no(agent: &ureq::Agent, config: &Config) -> Result<Acquired, FeedError> {
+    fetch_met_no_from(agent, MET_NO_ENDPOINT, config)
+}
+
+fn fetch_met_no_from(
+    agent: &ureq::Agent,
+    endpoint: &str,
+    config: &Config,
+) -> Result<Acquired, FeedError> {
+    let cities = &config.cities[..config.cities.len().min(6)];
+    if cities.is_empty() {
+        return Ok(acquired(snapshot("weather", "MET Norway (CC BY 4.0)", 0)));
+    }
+    let mut snap = snapshot("weather", "MET Norway (CC BY 4.0)", 0);
+    let mut last_err = None;
+    for city in cities {
+        let sep = if endpoint.contains('?') { '&' } else { '?' };
+        let url = format!("{endpoint}{sep}lat={:.4}&lon={:.4}", city.lat, city.lon);
+        match get(agent, &url, 512 * 1024).and_then(|(raw, _, _)| parse_met_no(&raw, &city.name)) {
+            Ok((weather, observed)) => add_city(&mut snap, city, weather, observed),
+            Err(err) => {
+                if err.retry_after.is_some() {
+                    return Err(err);
+                }
+                last_err = Some(err);
+            }
+        }
+    }
+    if snap.weather.is_empty() {
+        return Err(
+            last_err.unwrap_or_else(|| FeedError::new("MET Norway weather forecast unavailable"))
+        );
+    }
+    Ok(acquired(snap))
+}
+
+fn met_no_symbol_wmo(code: &str) -> u64 {
+    let base = code.split('_').next().unwrap_or(code);
+    if base.contains("thunder") {
+        95
+    } else if base.contains("snow") || base.contains("sleet") {
+        if base.contains("heavy") { 75 } else { 71 }
+    } else if base.contains("rainshowers") {
+        if base.contains("heavy") { 82 } else { 80 }
+    } else if base.contains("rain") {
+        if base.contains("heavy") {
+            65
+        } else if base.contains("light") {
+            61
+        } else {
+            63
+        }
+    } else if base == "fog" {
+        45
+    } else if base == "cloudy" {
+        3
+    } else if base == "partlycloudy" || base == "fair" {
+        2
+    } else {
+        0
+    }
+}
+
+fn parse_met_no(raw: &str, name: &str) -> Result<(CityWeather, u64), FeedError> {
+    let json: Value = serde_json::from_str(raw)
+        .map_err(|_| FeedError::new("Invalid MET Norway forecast response"))?;
+    let series = json["properties"]["timeseries"]
+        .as_array()
+        .filter(|arr| !arr.is_empty())
+        .ok_or_else(|| FeedError::new("MET Norway timeseries missing"))?;
+    let first = &series[0];
+    let first_time = first["time"].as_str().unwrap_or("");
+    let observed = sgp4::chrono::DateTime::parse_from_rfc3339(first_time)
+        .map(|dt| dt.timestamp().max(0) as u64)
+        .unwrap_or(0);
+    let inst = &first["data"]["instant"]["details"];
+    let temperature = inst["air_temperature"]
+        .as_f64()
+        .ok_or_else(|| FeedError::new("MET Norway missing air_temperature"))?;
+    let symbol = first["data"]["next_1_hours"]["summary"]["symbol_code"]
+        .as_str()
+        .or_else(|| first["data"]["next_6_hours"]["summary"]["symbol_code"].as_str());
+    let local_time = first_time.get(..16).unwrap_or(first_time);
+    let mut hours = Vec::new();
+    let mut daily: BTreeMap<String, (f64, f64, f64, f64, Option<u64>)> = BTreeMap::new();
+    for entry in series {
+        let Some(stamp) = entry["time"].as_str() else {
+            continue;
+        };
+        let d = &entry["data"]["instant"]["details"];
+        let temp = d["air_temperature"].as_f64();
+        let wind = d["wind_speed"].as_f64().filter(|&v| v >= 0.0);
+        let next1 = &entry["data"]["next_1_hours"];
+        let next6 = &entry["data"]["next_6_hours"];
+        let precip = next1["details"]["precipitation_amount"]
+            .as_f64()
+            .or_else(|| next6["details"]["precipitation_amount"].as_f64())
+            .filter(|&v| v >= 0.0);
+        let rain_pct = next1["details"]["probability_of_precipitation"]
+            .as_f64()
+            .or_else(|| next6["details"]["probability_of_precipitation"].as_f64())
+            .filter(|&v| (0.0..=100.0).contains(&v));
+        let sym = next1["summary"]["symbol_code"]
+            .as_str()
+            .or_else(|| next6["summary"]["symbol_code"].as_str())
+            .map(met_no_symbol_wmo);
+        if hours.len() < 48 {
+            let pct = |k: &str| d[k].as_f64().filter(|&v| (0.0..=100.0).contains(&v));
+            hours.push(ForecastHour {
+                local_time: stamp.get(..16).unwrap_or(stamp).to_owned(),
+                temperature: temp,
+                rain_pct,
+                precipitation_mm: precip,
+                wind_ms: wind,
+                gust_ms: d["wind_speed_of_gust"].as_f64().filter(|&v| v >= 0.0),
+                uv: d["ultraviolet_index_clear_sky"]
+                    .as_f64()
+                    .filter(|&v| v >= 0.0),
+                sky: SkyHour {
+                    clouds: [
+                        pct("cloud_area_fraction_low"),
+                        pct("cloud_area_fraction_medium"),
+                        pct("cloud_area_fraction_high"),
+                    ],
+                    cover: pct("cloud_area_fraction"),
+                    visibility_km: None,
+                    humidity: pct("relative_humidity"),
+                    dew_c: d["dew_point_temperature"].as_f64(),
+                    pressure: d["air_pressure_at_sea_level"].as_f64().filter(|&v| v > 0.0),
+                },
+            });
+        }
+        if let (Some(date), Some(t)) = (stamp.get(..10), temp) {
+            let slot = daily
+                .entry(date.to_owned())
+                .or_insert((t, t, 0.0, 0.0, sym));
+            slot.0 = slot.0.max(t);
+            slot.1 = slot.1.min(t);
+            if let Some(p) = rain_pct {
+                slot.2 = slot.2.max(p);
+            }
+            if let Some(w) = wind {
+                slot.3 = slot.3.max(w);
+            }
+            if stamp.get(11..13) == Some("12") && sym.is_some() {
+                slot.4 = sym;
+            }
+        }
+    }
+    let days = daily
+        .into_iter()
+        .take(7)
+        .map(|(date, (high, low, rain_pct, wind_ms, code))| ForecastDay {
+            date,
+            code,
+            high: Some(high),
+            low: Some(low),
+            rain_pct: (rain_pct > 0.0).then_some(rain_pct),
+            wind_ms: (wind_ms > 0.0).then_some(wind_ms),
+        })
+        .collect();
+    let weather = CityWeather {
+        city: sanitize(name),
+        temperature,
+        code: symbol.map(met_no_symbol_wmo),
+        feels: None,
+        humidity: inst["relative_humidity"].as_f64(),
+        wind_ms: inst["wind_speed"].as_f64(),
+        wind_deg: inst["wind_from_direction"].as_f64(),
+        local_time: sanitize(local_time),
+        days,
+        hours,
+    };
+    Ok((weather, observed))
 }
 
 fn fetch_from(agent: &ureq::Agent, endpoint: &str, config: &Config) -> Result<Acquired, FeedError> {
@@ -337,5 +529,61 @@ mod tests {
         ] {
             assert!(parse_batch(bad, &cities).is_err(), "{bad}");
         }
+    }
+
+    #[test]
+    fn met_norway_commercial_forecast_parses_hourly_and_daily_series() {
+        let raw = r#"{
+            "properties": {
+                "timeseries": [
+                    {
+                        "time": "2026-10-01T12:00:00Z",
+                        "data": {
+                            "instant": {
+                                "details": {
+                                    "air_temperature": 16.4,
+                                    "relative_humidity": 61.0,
+                                    "wind_speed": 4.8,
+                                    "wind_from_direction": 240.0,
+                                    "cloud_area_fraction": 45.0,
+                                    "air_pressure_at_sea_level": 1014.2
+                                }
+                            },
+                            "next_1_hours": {
+                                "summary": {"symbol_code": "partlycloudy_day"},
+                                "details": {"precipitation_amount": 0.2, "probability_of_precipitation": 25.0}
+                            }
+                        }
+                    },
+                    {
+                        "time": "2026-10-01T18:00:00Z",
+                        "data": {
+                            "instant": {"details": {"air_temperature": 12.1, "wind_speed": 6.2}},
+                            "next_6_hours": {
+                                "summary": {"symbol_code": "rain"},
+                                "details": {"precipitation_amount": 3.1}
+                            }
+                        }
+                    },
+                    {
+                        "time": "2026-10-02T12:00:00Z",
+                        "data": {
+                            "instant": {"details": {"air_temperature": 19.0, "wind_speed": 3.0}},
+                            "next_1_hours": {"summary": {"symbol_code": "clearsky_day"}}
+                        }
+                    }
+                ]
+            }
+        }"#;
+        let (weather, observed) = parse_met_no(raw, "Oslo").expect("MET Norway parse");
+        assert_eq!(weather.city, "Oslo");
+        assert_eq!(weather.temperature, 16.4);
+        assert_eq!(weather.code, Some(2));
+        assert!(observed > 1_700_000_000);
+        assert_eq!(weather.hours.len(), 3);
+        assert_eq!(weather.days.len(), 2);
+        assert_eq!(weather.days[0].high, Some(16.4));
+        assert_eq!(weather.days[0].low, Some(12.1));
+        assert_eq!(weather.days[1].code, Some(0));
     }
 }

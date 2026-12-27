@@ -967,6 +967,16 @@
       "commercial_note": "Public mempool.space REST API; respect rate limits or point at a self-hosted mempool instance at commercial scale"
     },
     {
+      "id": "met_norway",
+      "name": "MET Norway Locationforecast 2.0",
+      "url": "https://api.met.no/weatherapi/locationforecast/2.0/documentation",
+      "license": "CC BY 4.0 / NLOD 2.0",
+      "attribution": "Global hourly and seven-day weather forecasts from The Norwegian Meteorological Institute (CC BY 4.0 / NLOD 2.0)",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "Commercial use explicitly permitted under CC BY 4.0 / NLOD 2.0 with attribution and identifying User-Agent"
+    },
+    {
       "id": "multi_global",
       "name": "Composite Global Feeds (CelesTrak, ADS-B, NetAPI, Natural Earth)",
       "url": "https://cyberfracture.com",
@@ -1017,6 +1027,16 @@
       "commercial_note": "U.S. Federal Public Domain data; commercial use permitted"
     },
     {
+      "id": "noaa_nexrad_iem",
+      "name": "NOAA NHC, NASA EONET, GDACS & IEM NEXRAD",
+      "url": "https://mesonet.agron.iastate.edu/ogc/",
+      "license": "U.S. Government Public Domain / Open",
+      "attribution": "Tropical cyclones from NOAA NHC, NASA EONET and GDACS with Public Domain NOAA NEXRAD mosaic via Iowa Environmental Mesonet",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "Public Domain U.S. NEXRAD radar mosaic and open storm tracks; commercial use permitted with attribution"
+    },
+    {
       "id": "noaa_swpc",
       "name": "NOAA Space Weather Prediction Center",
       "url": "https://www.swpc.noaa.gov/",
@@ -1034,17 +1054,17 @@
       "attribution": "Weather forecasts and CAMS air quality model data via Open-Meteo (CC BY 4.0)",
       "commercial_ok": false,
       "commercial_tier": "commercial_api_plan",
-      "commercial_note": "Data is CC BY 4.0, but Open-Meteo's free hosted API is non-commercial; purchase an Open-Meteo Commercial API plan or self-host for commercial builds"
+      "commercial_note": "Data is CC BY 4.0, but Open-Meteo's free hosted API is non-commercial; commercial builds default weather to MET Norway (CC BY 4.0) and accept a commercial or self-hosted Open-Meteo URL in Settings"
     },
     {
       "id": "rainviewer_nhc",
       "name": "RainViewer & NOAA National Hurricane Center",
       "url": "https://www.rainviewer.com/",
       "license": "Provider Terms / NOAA Public Domain",
-      "attribution": "Doppler radar mosaic via RainViewer; tropical cyclone tracks via NOAA NHC",
+      "attribution": "Doppler radar mosaic via RainViewer; tropical cyclone tracks via NOAA NHC, NASA EONET and GDACS",
       "commercial_ok": false,
       "commercial_tier": "commercial_api_plan",
-      "commercial_note": "NOAA NHC tracks are Public Domain, but RainViewer's free radar tile API restricts commercial use; purchase a commercial radar API or use direct NOAA NEXRAD"
+      "commercial_note": "NOAA NHC tracks are Public Domain, but RainViewer's free radar tile API restricts commercial use; commercial builds default to NOAA/IEM NEXRAD + NHC/EONET/GDACS"
     },
     {
       "id": "rdap_dns_ct",
@@ -4017,6 +4037,7 @@
       "mapped": true,
       "requires_key": false,
       "provider": "rainviewer_nhc",
+      "commercial_provider": "noaa_nexrad_iem",
       "aliases": "doppler radar hurricane rain storm cyclone",
       "description": "Live Doppler weather radar and tropical cyclone PIP tracker"
     },
@@ -4172,6 +4193,7 @@
       "mapped": true,
       "requires_key": false,
       "provider": "open_meteo",
+      "commercial_provider": "met_norway",
       "aliases": "hourly precipitation uv index gusts current temperature rain wind forecast",
       "description": "Current conditions, 48 hourly forecasts and the seven-day outlook"
     },

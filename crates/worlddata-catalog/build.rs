@@ -82,6 +82,8 @@ struct ChannelRow {
     mapped: bool,
     requires_key: bool,
     provider: String,
+    #[serde(default)]
+    commercial_provider: Option<String>,
     aliases: String,
     description: String,
 }
@@ -196,6 +198,16 @@ fn main() {
             "unknown provider {}",
             c.provider
         );
+        if let Some(cp) = &c.commercial_provider {
+            let idx = *prov_idx
+                .get(cp.as_str())
+                .unwrap_or_else(|| panic!("unknown commercial_provider {cp}"));
+            assert!(
+                providers[idx].commercial_ok,
+                "commercial_provider {cp} on {} must have commercial_ok=true",
+                c.key
+            );
+        }
         for col in &c.collections {
             assert!(
                 coll_idx.contains_key(col.as_str()),
@@ -258,9 +270,10 @@ fn main() {
     for c in &channels {
         let di = domain_idx[c.domain.as_str()];
         let pi = prov_idx[c.provider.as_str()];
+        let cpi = c.commercial_provider.as_deref().map(|cp| prov_idx[cp]);
         let colls: Vec<String> = c.collections.iter().map(|x| format!("{:?}", x)).collect();
         out.push_str(&format!(
-            "    ChannelMeta {{ key: {:?}, rust_ident: {:?}, title: {:?}, short: {:?}, domain: {:?}, domain_index: {}, collections: &[{}], source: {}, tier: {}, rank: {}, cadence: {}, mapped: {}, requires_key: {}, provider: {:?}, provider_index: {}, aliases: {:?}, description: {:?} }},\n",
+            "    ChannelMeta {{ key: {:?}, rust_ident: {:?}, title: {:?}, short: {:?}, domain: {:?}, domain_index: {}, collections: &[{}], source: {}, tier: {}, rank: {}, cadence: {}, mapped: {}, requires_key: {}, provider: {:?}, provider_index: {}, commercial_provider: {:?}, commercial_provider_index: {:?}, aliases: {:?}, description: {:?} }},\n",
             c.key,
             c.rust_ident,
             c.title,
@@ -276,6 +289,8 @@ fn main() {
             c.requires_key,
             c.provider,
             pi,
+            c.commercial_provider.as_deref(),
+            cpi,
             c.aliases,
             c.description
         ));

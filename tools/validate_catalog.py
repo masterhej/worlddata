@@ -71,6 +71,7 @@ def validate(data: dict) -> list[str]:
         if p["commercial_ok"] and p.get("commercial_tier") != "open":
             errors.append(f"Provider {p['id']} cannot be commercial_ok=true with tier {p.get('commercial_tier')}")
 
+    prov_map = {p["id"]: p for p in data["providers"]}
     chan_keys: set[str] = set()
     chan_idents: set[str] = set()
     coll_members: Counter[str] = Counter()
@@ -95,6 +96,14 @@ def validate(data: dict) -> list[str]:
             errors.append(f"Channel {key} unknown provider {ch['provider']}")
         else:
             prov_members[ch["provider"]] += 1
+        cprov = ch.get("commercial_provider")
+        if cprov is not None:
+            if cprov not in prov_ids:
+                errors.append(f"Channel {key} unknown commercial_provider {cprov}")
+            elif not prov_map[cprov]["commercial_ok"]:
+                errors.append(f"Channel {key} commercial_provider {cprov} must have commercial_ok=true")
+            else:
+                prov_members[cprov] += 1
         if not ch["collections"]:
             errors.append(f"Channel {key} has no collections")
         for cid in ch["collections"]:
@@ -121,7 +130,11 @@ def validate(data: dict) -> list[str]:
 
 
 def build_notice(data: dict) -> str:
-    prov_counts = Counter(c["provider"] for c in data["channels"])
+    prov_counts = Counter()
+    for c in data["channels"]:
+        prov_counts[c["provider"]] += 1
+        if c.get("commercial_provider"):
+            prov_counts[c["commercial_provider"]] += 1
     lines = [
         "# WorldData Third-Party Data Sources & Attribution Notice\n",
         "WorldData source code and catalog manifests are dual-licensed under **MIT OR Apache-2.0**.",
@@ -180,7 +193,10 @@ def print_report(data: dict) -> None:
     by_src = Counter(c["source"] for c in data["channels"])
     by_tier = Counter(c["tier"] for c in data["channels"])
     prov_ok = {p["id"]: p["commercial_ok"] for p in data["providers"]}
-    comm_ok = sum(1 for c in data["channels"] if prov_ok[c["provider"]])
+    comm_ok = sum(
+        1 for c in data["channels"]
+        if prov_ok[c.get("commercial_provider") or c["provider"]]
+    )
     print(f"WorldData Catalog v{data['schema_version']}: "
           f"{len(data['domains'])} domains, {len(data['topics'])} topics, "
           f"{len(data['collections'])} collections, {len(data['providers'])} providers, "

@@ -14,11 +14,13 @@ licenses and attributions listed below. This file is generated automatically fro
 | Fintraffic Digitraffic, Kystverket & NOAA MarineCadastre | 2 | CC BY 4.0 / Public Domain | Open (Commercial OK) | https://www.digitraffic.fi/ |
 | Local Host OS, Audio, Network & Ephemeris Computation | 16 | MIT OR Apache-2.0 (Local Computation) | Open (Commercial OK) | https://cyberfracture.com |
 | mempool.space Bitcoin Network Telemetry | 1 | Open API / Provider Terms | Open (Commercial OK) | https://mempool.space/ |
+| MET Norway Locationforecast 2.0 | 1 | CC BY 4.0 / NLOD 2.0 | Open (Commercial OK) | https://api.met.no/weatherapi/locationforecast/2.0/documentation |
 | Composite Global Feeds (CelesTrak, ADS-B, NetAPI, Natural Earth) | 1 | Public Domain / CC BY 4.0 / Provider Terms | **Commercial API Plan Required** | https://cyberfracture.com |
 | NASA / JPL / GSFC / PDS Open Science Archives | 20 | U.S. Government Public Domain / Open Science | Open (Commercial OK) | https://api.nasa.gov/ |
 | NESO Carbon Intensity, Energinet & U.S. EIA | 5 | CC BY 4.0 / Public Domain | Open (Commercial OK) | https://carbonintensity.org.uk/ |
 | NetAPI, SANS ISC, abuse.ch, CISA KEV & FIRST EPSS | 3 | CC BY 4.0 / Public Domain / Open Feeds | Open (Commercial OK) | https://netapi.com/compromised-ips/ |
 | NOAA CO-OPS, NDBC & USGS Water Services | 6 | U.S. Government Public Domain | Open (Commercial OK) | https://tidesandcurrents.noaa.gov/ |
+| NOAA NHC, NASA EONET, GDACS & IEM NEXRAD | 1 | U.S. Government Public Domain / Open | Open (Commercial OK) | https://mesonet.agron.iastate.edu/ogc/ |
 | NOAA Space Weather Prediction Center | 5 | U.S. Government Public Domain | Open (Commercial OK) | https://www.swpc.noaa.gov/ |
 | Open-Meteo & CAMS ENSEMBLE | 2 | CC BY 4.0 (Data) / Non-Commercial Free API | **Commercial API Plan Required** | https://open-meteo.com/ |
 | RainViewer & NOAA National Hurricane Center | 1 | Provider Terms / NOAA Public Domain | **Commercial API Plan Required** | https://www.rainviewer.com/ |
@@ -48,6 +50,8 @@ licenses and attributions listed below. This file is generated automatically fro
   - Commercial guidance (`open`): 100% local host computation; zero external provider restrictions
 - **mempool.space Bitcoin Network Telemetry** (`mempool_space`): Real-time Bitcoin mempool and fee telemetry via mempool.space — *Open API / Provider Terms* (https://mempool.space/)
   - Commercial guidance (`open`): Public mempool.space REST API; respect rate limits or point at a self-hosted mempool instance at commercial scale
+- **MET Norway Locationforecast 2.0** (`met_norway`): Global hourly and seven-day weather forecasts from The Norwegian Meteorological Institute (CC BY 4.0 / NLOD 2.0) — *CC BY 4.0 / NLOD 2.0* (https://api.met.no/weatherapi/locationforecast/2.0/documentation)
+  - Commercial guidance (`open`): Commercial use explicitly permitted under CC BY 4.0 / NLOD 2.0 with attribution and identifying User-Agent
 - **Composite Global Feeds (CelesTrak, ADS-B, NetAPI, Natural Earth)** (`multi_global`): Combines orbital TLEs, ADS-B tracks, NetAPI threat intel (CC BY 4.0) and Natural Earth vectors — *Public Domain / CC BY 4.0 / Provider Terms* (https://cyberfracture.com)
   - Commercial guidance (`commercial_api_plan`): Composite includes ADS-B/CelesTrak feeds; substitute commercial ADS-B/orbital agreements before commercial distribution
 - **NASA / JPL / GSFC / PDS Open Science Archives** (`nasa_jpl_gsfc`): NASA EPIC, CNEOS/SBDB, Exoplanet Archive, DSN, MOLA, PDS, Wind/WAVES, AERONET and GSFC — *U.S. Government Public Domain / Open Science* (https://api.nasa.gov/)
@@ -58,12 +62,14 @@ licenses and attributions listed below. This file is generated automatically fro
   - Commercial guidance (`open`): CC BY 4.0 and U.S. CISA Public Domain feeds; preserve NetAPI attribution
 - **NOAA CO-OPS, NDBC & USGS Water Services** (`noaa_coops_ndbc`): Coastal tide datums, ocean wave buoys, DART tsunameters and USGS river streamgages — *U.S. Government Public Domain* (https://tidesandcurrents.noaa.gov/)
   - Commercial guidance (`open`): U.S. Federal Public Domain data; commercial use permitted
+- **NOAA NHC, NASA EONET, GDACS & IEM NEXRAD** (`noaa_nexrad_iem`): Tropical cyclones from NOAA NHC, NASA EONET and GDACS with Public Domain NOAA NEXRAD mosaic via Iowa Environmental Mesonet — *U.S. Government Public Domain / Open* (https://mesonet.agron.iastate.edu/ogc/)
+  - Commercial guidance (`open`): Public Domain U.S. NEXRAD radar mosaic and open storm tracks; commercial use permitted with attribution
 - **NOAA Space Weather Prediction Center** (`noaa_swpc`): Solar imagery, X-ray flux, geomagnetic Kp, DRAP and auroral oval via NOAA SWPC — *U.S. Government Public Domain* (https://www.swpc.noaa.gov/)
   - Commercial guidance (`open`): U.S. Federal Public Domain data; commercial use permitted with attribution
 - **Open-Meteo & CAMS ENSEMBLE** (`open_meteo`): Weather forecasts and CAMS air quality model data via Open-Meteo (CC BY 4.0) — *CC BY 4.0 (Data) / Non-Commercial Free API* (https://open-meteo.com/)
-  - Commercial guidance (`commercial_api_plan`): Data is CC BY 4.0, but Open-Meteo's free hosted API is non-commercial; purchase an Open-Meteo Commercial API plan or self-host for commercial builds
-- **RainViewer & NOAA National Hurricane Center** (`rainviewer_nhc`): Doppler radar mosaic via RainViewer; tropical cyclone tracks via NOAA NHC — *Provider Terms / NOAA Public Domain* (https://www.rainviewer.com/)
-  - Commercial guidance (`commercial_api_plan`): NOAA NHC tracks are Public Domain, but RainViewer's free radar tile API restricts commercial use; purchase a commercial radar API or use direct NOAA NEXRAD
+  - Commercial guidance (`commercial_api_plan`): Data is CC BY 4.0, but Open-Meteo's free hosted API is non-commercial; commercial builds default weather to MET Norway (CC BY 4.0) and accept a commercial or self-hosted Open-Meteo URL in Settings
+- **RainViewer & NOAA National Hurricane Center** (`rainviewer_nhc`): Doppler radar mosaic via RainViewer; tropical cyclone tracks via NOAA NHC, NASA EONET and GDACS — *Provider Terms / NOAA Public Domain* (https://www.rainviewer.com/)
+  - Commercial guidance (`commercial_api_plan`): NOAA NHC tracks are Public Domain, but RainViewer's free radar tile API restricts commercial use; commercial builds default to NOAA/IEM NEXRAD + NHC/EONET/GDACS
 - **RDAP Registries, DNS, NTP & Certificate Transparency Logs** (`rdap_dns_ct`): RDAP/DNS/TLS/NTP/CT log lookups, path recon and WHODIS domain intelligence — *Public Protocol Data* (https://crt.sh/)
   - Commercial guidance (`open`): Public internet protocol lookups (RDAP, DNS, NTP, CT logs)
 - **RIPE NCC RIPEstat, Georgia Tech IODA, Tor & OONI** (`ripe_ioda_ooni`): BGP routing via RIPEstat, outage telemetry via IODA, Tor metrics and OONI censorship probes — *Open Internet Measurement Data* (https://stat.ripe.net/)

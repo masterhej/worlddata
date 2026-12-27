@@ -86,26 +86,48 @@ fn run_gamma(agent: &ureq::Agent, ctx: &FetchContext) -> Result<Acquired, FeedEr
     ))
 }
 
+fn effective_config(ctx: &FetchContext) -> crate::config::Config {
+    let mut cfg = ctx.config.clone();
+    if ctx.commercial_only {
+        cfg.profile = crate::config::FeedProfile::Commercial;
+    }
+    cfg
+}
+
 fn run_flights(agent: &ureq::Agent, ctx: &FetchContext) -> Result<Acquired, FeedError> {
+    let cfg = effective_config(ctx);
     let creds = ctx
         .opensky_credentials
         .as_ref()
         .map(|(id, secret)| (id.as_str(), secret.as_str()));
-    let observer = ctx.config.cities.first().map(|c| (c.lat, c.lon));
-    providers::flights::fetch(agent, creds, observer)
+    let observer = cfg.cities.first().map(|c| (c.lat, c.lon));
+    providers::flights::fetch_for(
+        agent,
+        creds,
+        observer,
+        cfg.profile,
+        cfg.endpoints.flights.as_deref(),
+    )
 }
 
 const BUILTIN_TABLE: &[(&str, FetchFn)] = &[
     // Flagship & live network feeds
     ("stocks", |a, c| {
-        providers::stocks::fetch(a, &c.config, c.finnhub_token.as_deref())
+        let cfg = effective_config(c);
+        providers::stocks::fetch(a, &cfg, c.finnhub_token.as_deref())
     }),
     ("satellites", |a, c| {
         providers::satellites::fetch(a, &c.config)
     }),
     ("flights", run_flights),
-    ("weather", |a, c| providers::weather::fetch(a, &c.config)),
-    ("weather_radar", |a, _| providers::radar::fetch(a)),
+    ("weather", |a, c| {
+        let cfg = effective_config(c);
+        providers::weather::fetch(a, &cfg)
+    }),
+    ("weather_radar", |a, c| {
+        let cfg = effective_config(c);
+        providers::radar::fetch_for(a, cfg.profile)
+    }),
     ("threats", |a, _| providers::threats::fetch(a)),
     ("global_threats", |a, _| providers::threats::fetch(a)),
     ("seismology", |a, _| providers::seismology::fetch(a)),
@@ -151,12 +173,13 @@ const BUILTIN_TABLE: &[(&str, FetchFn)] = &[
         providers::river::fetch(a, providers::river::station(&c.config))
     }),
     ("air_quality", |a, c| {
-        let cities = if c.config.air_cities.is_empty() {
-            &c.config.cities
+        let cfg = effective_config(c);
+        let cities = if cfg.air_cities.is_empty() {
+            &cfg.cities
         } else {
-            &c.config.air_cities
+            &cfg.air_cities
         };
-        providers::air::fetch(a, cities)
+        providers::air::fetch_for(a, cities, cfg.profile, cfg.endpoints.air_quality.as_deref())
     }),
     ("status_deck", |a, c| {
         providers::service_status::fetch(a, &c.config)
@@ -365,18 +388,21 @@ impl SourceRegistry {
         self.sources.keys().copied().collect()
     }
 
-    /// Filter registered standalone sources down to commercial-safe open providers.
+    /// Filter registered standalone sources down to commercial-ready open providers.
     pub fn commercial_keys(&self) -> Vec<&'static str> {
         self.sources
             .values()
-            .filter(|s| s.meta().is_some_and(|m| m.provider_meta().commercial_ok))
+            .filter(|s| s.meta().is_some_and(|m| m.is_commercial_ready()))
             .map(|s| s.key())
             .collect()
     }
 
     /// Resolve and execute a registered source by canonical catalog key.
-    /// When `ctx.commercial_only` is set, non-open commercial-restricted sources
-    /// fail closed before any network request is made.
+    /// When `ctx.commercial_only` (or `FeedProfile::Commercial`) is active,
+    /// `weather` and `weather_radar` route to MET Norway / NOAA IEM NEXRAD,
+    /// while key/endpoint-gated feeds (`air_quality`, `flights`, `stocks`)
+    /// require operator credentials or a custom endpoint URL and fail closed
+    /// before any network I/O.
     pub fn poll(
         &self,
         key: &str,
@@ -386,16 +412,39 @@ impl SourceRegistry {
         let source = self
             .get(key)
             .ok_or_else(|| SourceError::new(format!("unregistered data source '{key}'")))?;
-        if ctx.commercial_only
-            && let Some(meta) = source.meta()
-        {
-            let prov = meta.provider_meta();
-            if !prov.commercial_ok {
-                return Err(SourceError::new(format!(
-                    "source '{key}' blocked in commercial_only mode ({}): {}",
-                    prov.commercial_tier, prov.commercial_note
-                )));
+        let commercial = ctx.commercial_only || ctx.config.profile.is_commercial();
+        let has_override = match key {
+            "air_quality" => ctx
+                .config
+                .endpoints
+                .air_quality
+                .as_deref()
+                .is_some_and(crate::config::valid_custom_endpoint),
+            "flights" => {
+                ctx.opensky_credentials.is_some()
+                    || ctx
+                        .config
+                        .endpoints
+                        .flights
+                        .as_deref()
+                        .is_some_and(crate::config::valid_custom_endpoint)
             }
+            "stocks" => ctx
+                .finnhub_token
+                .as_deref()
+                .is_some_and(|t| !t.trim().is_empty()),
+            _ => false,
+        };
+        if commercial
+            && !has_override
+            && let Some(meta) = source.meta()
+            && !meta.is_commercial_ready()
+        {
+            let prov = meta.provider_for(true);
+            return Err(SourceError::new(format!(
+                "source '{key}' blocked in commercial_only mode ({}): {}",
+                prov.commercial_tier, prov.commercial_note
+            )));
         }
         source.fetch_with(agent, ctx)
     }
@@ -433,22 +482,18 @@ mod tests {
     fn commercial_only_mode_blocks_restricted_feeds_before_network_io() {
         let reg = SourceRegistry::builtin();
         let comm = reg.commercial_keys();
-        assert_eq!(comm.len(), 45);
+        assert_eq!(comm.len(), 47);
         assert!(comm.contains(&"yield_curve"));
         assert!(comm.contains(&"solar"));
         assert!(comm.contains(&"seismology"));
+        assert!(comm.contains(&"weather"));
+        assert!(comm.contains(&"weather_radar"));
         let agent = crate::providers::http::shared_agent();
         let ctx = FetchContext {
             commercial_only: true,
             ..FetchContext::default()
         };
-        for restricted in [
-            "weather_radar",
-            "flights",
-            "stocks",
-            "weather",
-            "air_quality",
-        ] {
+        for restricted in ["flights", "stocks", "air_quality"] {
             assert!(!comm.contains(&restricted));
             let err = reg
                 .poll(restricted, agent, &ctx)

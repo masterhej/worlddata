@@ -1,7 +1,7 @@
 //! Modeled air quality from Open-Meteo / CAMS ENSEMBLE (app-independent).
 use super::{Acquired, FeedError, acquired, get, indexed_locations, snapshot};
 use crate::{
-    config::City,
+    config::{City, FeedProfile, valid_custom_endpoint},
     model::{AirCity, AirSample, sanitize},
 };
 use serde::Deserialize;
@@ -11,6 +11,25 @@ pub const URL: &str = "https://air-quality-api.open-meteo.com/v1/air-quality";
 pub const MAX_CITIES: usize = 3;
 
 pub fn fetch(agent: &ureq::Agent, cities: &[City]) -> Result<Acquired, FeedError> {
+    fetch_for(agent, cities, FeedProfile::Community, None)
+}
+
+pub fn fetch_for(
+    agent: &ureq::Agent,
+    cities: &[City],
+    profile: FeedProfile,
+    custom_endpoint: Option<&str>,
+) -> Result<Acquired, FeedError> {
+    let custom = custom_endpoint.filter(|u| valid_custom_endpoint(u));
+    let (base, label) = match (custom, profile.is_commercial()) {
+        (Some(url), _) => (url, "Air Quality (Custom Endpoint)"),
+        (None, true) => {
+            return Err(FeedError::new(
+                "Commercial mode: configure an Air Quality endpoint URL in Settings",
+            ));
+        }
+        (None, false) => (URL, "Open-Meteo / CAMS ENSEMBLE (model)"),
+    };
     let cities = &cities[..cities.len().min(MAX_CITIES)];
     if cities.is_empty() {
         return Err(FeedError::new("No air quality cities configured"));
@@ -25,17 +44,18 @@ pub fn fetch(agent: &ureq::Agent, cities: &[City]) -> Result<Acquired, FeedError
         .map(|c| c.lon.to_string())
         .collect::<Vec<_>>()
         .join(",");
+    let sep = if base.contains('?') { '&' } else { '?' };
     let query = format!(
         "latitude={lat}&longitude={lon}&current=us_aqi,pm2_5,pm10&hourly=us_aqi,pm2_5,pm10&forecast_days=2&timezone=GMT&timeformat=unixtime"
     );
-    let (raw, _, _) = get(agent, &format!("{URL}?{query}"), 128 * 1024)?;
+    let (raw, _, _) = get(agent, &format!("{base}{sep}{query}"), 128 * 1024)?;
     let air = normalize(&raw, cities)?;
     let observed = air
         .iter()
         .filter_map(|city| city.current.map(|p| p.time))
         .max()
         .unwrap_or(0);
-    let mut snap = snapshot("air", "Open-Meteo / CAMS ENSEMBLE (model)", observed);
+    let mut snap = snapshot("air", label, observed);
     snap.lines.push(format!("{} model locations", air.len()));
     snap.air = Some(Arc::new(air));
     Ok(acquired(snap))
@@ -186,5 +206,14 @@ mod tests {
     fn mismatched_location_counts_and_duplicate_ids_are_rejected() {
         assert!(normalize(r#"{"current":{"time":1800000000,"us_aqi":22}}"#, &cities()).is_err());
         assert!(normalize(r#"[{"current":{"time":1800000000,"us_aqi":22}},{"location_id":0,"current":{"time":1800000000,"us_aqi":12}}]"#,&cities()).is_err());
+    }
+
+    #[test]
+    fn commercial_profile_requires_custom_endpoint_and_fails_closed() {
+        let agent = crate::providers::http::shared_agent();
+        let err = fetch_for(agent, &cities(), FeedProfile::Commercial, None)
+            .err()
+            .expect("commercial mode without endpoint must fail closed");
+        assert!(err.message.contains("Commercial mode"));
     }
 }

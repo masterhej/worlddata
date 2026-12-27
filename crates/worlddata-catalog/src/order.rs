@@ -107,7 +107,7 @@ pub fn ordered_channels(
     };
     base.iter()
         .copied()
-        .filter(|ch| facet.matches(ch) && (!commercial_only || ch.provider_meta().commercial_ok))
+        .filter(|ch| facet.matches(ch) && (!commercial_only || ch.is_commercial_ready()))
         .collect()
 }
 
@@ -134,9 +134,7 @@ pub fn flagship_channels(commercial_only: bool) -> Vec<&'static ChannelMeta> {
     LOGICAL_ORDER
         .iter()
         .copied()
-        .filter(|ch| {
-            ch.tier == Tier::Flagship && (!commercial_only || ch.provider_meta().commercial_ok)
-        })
+        .filter(|ch| ch.tier == Tier::Flagship && (!commercial_only || ch.is_commercial_ready()))
         .collect()
 }
 
@@ -176,9 +174,22 @@ mod tests {
             }
         }
         assert_eq!(seen.len(), DOMAINS.len());
-        // Commercial-only filter excludes free-tier-restricted APIs cleanly
+        // Commercial-only filter keeps commercial-ready channels (including MET Norway weather
+        // and NOAA/IEM NEXRAD radar) while excluding paid/key-gated feeds without open defaults.
         let comm = ordered_channels(SortMode::Logical, Facet::All, true);
-        assert!(!comm.iter().any(|c| c.key == "stocks" || c.key == "weather"));
+        assert!(
+            !comm
+                .iter()
+                .any(|c| c.key == "stocks" || c.key == "air_quality")
+        );
+        assert!(
+            comm.iter()
+                .any(|c| c.key == "weather" && c.is_commercial_ready())
+        );
+        assert!(
+            comm.iter()
+                .any(|c| c.key == "weather_radar" && c.is_commercial_ready())
+        );
         assert!(
             comm.iter()
                 .any(|c| c.key == "yield_curve" && c.provider == "us_treasury")

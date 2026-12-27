@@ -25,6 +25,34 @@ pub fn fetch(
     credentials: Option<(&str, &str)>,
     observer: Option<(f64, f64)>,
 ) -> Result<Acquired, FeedError> {
+    fetch_for(
+        agent,
+        credentials,
+        observer,
+        crate::config::FeedProfile::Community,
+        None,
+    )
+}
+
+pub fn fetch_for(
+    agent: &ureq::Agent,
+    credentials: Option<(&str, &str)>,
+    observer: Option<(f64, f64)>,
+    profile: crate::config::FeedProfile,
+    custom_endpoint: Option<&str>,
+) -> Result<Acquired, FeedError> {
+    if let Some(url) = custom_endpoint.filter(|u| crate::config::valid_custom_endpoint(u)) {
+        return fetch_custom_endpoint(agent, url, observer);
+    }
+    if profile.is_commercial() {
+        if credentials.is_none() {
+            return Err(FeedError::new(
+                "Commercial mode: add an ADS-B endpoint URL or OpenSky credentials in Settings",
+            ));
+        }
+        let (raw, remaining, retry) = opensky(agent, credentials)?;
+        return opensky_acquired(&raw, remaining, retry, true, observer);
+    }
     let error = match opensky(agent, credentials) {
         Ok((raw, remaining, retry)) => {
             match opensky_acquired(&raw, remaining, retry, credentials.is_some(), observer) {
@@ -35,6 +63,35 @@ pub fn fetch(
         Err(error) => error,
     };
     adsb_fallback(agent, observer, error)
+}
+
+fn fetch_custom_endpoint(
+    agent: &ureq::Agent,
+    url: &str,
+    observer: Option<(f64, f64)>,
+) -> Result<Acquired, FeedError> {
+    let (raw, _, retry) = get(agent, url, 4 * 1024 * 1024)?;
+    if let Ok(mut snap) = parse_with_observer(&raw, observer) {
+        snap.source = "ADS-B (Custom Endpoint)".into();
+        snap.fetched = crate::model::now();
+        return Ok(Acquired {
+            snapshot: snap,
+            satellite_json: None,
+            min_delay: Some(retry.unwrap_or(15)),
+            retry_after: retry,
+        });
+    }
+    let (points, observed) = parse_adsb(&raw)?;
+    let mut snap = snapshot("flights", "ADS-B (Custom Endpoint)", observed);
+    snap.lines
+        .push(format!("TRACKING {:>5} AIRCRAFT", points.len()));
+    snap.points = points;
+    Ok(Acquired {
+        snapshot: snap,
+        satellite_json: None,
+        min_delay: Some(retry.unwrap_or(15)),
+        retry_after: retry,
+    })
 }
 
 fn opensky(

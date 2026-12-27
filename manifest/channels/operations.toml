@@ -31,6 +31,7 @@ cadence = "realtime"
 mapped = true
 requires_key = false
 provider = "rainviewer_nhc"
+commercial_provider = "noaa_nexrad_iem"
 aliases = "doppler radar hurricane rain storm cyclone"
 description = "Live Doppler weather radar and tropical cyclone PIP tracker"
 
@@ -167,6 +168,7 @@ cadence = "hourly"
 mapped = true
 requires_key = false
 provider = "open_meteo"
+commercial_provider = "met_norway"
 aliases = "hourly precipitation uv index gusts current temperature rain wind forecast"
 description = "Current conditions, 48 hourly forecasts and the seven-day outlook"
 

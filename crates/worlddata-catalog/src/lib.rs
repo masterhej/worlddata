@@ -144,6 +144,8 @@ pub struct ChannelMeta {
     pub requires_key: bool,
     pub provider: &'static str,
     pub provider_index: usize,
+    pub commercial_provider: Option<&'static str>,
+    pub commercial_provider_index: Option<usize>,
     pub aliases: &'static str,
     pub description: &'static str,
 }
@@ -155,6 +157,26 @@ impl ChannelMeta {
 
     pub fn provider_meta(&self) -> &'static ProviderMeta {
         &PROVIDERS[self.provider_index]
+    }
+
+    pub fn commercial_provider_meta(&self) -> Option<&'static ProviderMeta> {
+        self.commercial_provider_index.map(|i| &PROVIDERS[i])
+    }
+
+    /// Returns the active provider metadata for either Community (`false`) or
+    /// Commercial (`true`) distribution profiles.
+    pub fn provider_for(&self, commercial: bool) -> &'static ProviderMeta {
+        if commercial {
+            self.commercial_provider_meta()
+                .unwrap_or_else(|| self.provider_meta())
+        } else {
+            self.provider_meta()
+        }
+    }
+
+    /// True when the channel has a keyless/open commercial-ready provider out of the box.
+    pub fn is_commercial_ready(&self) -> bool {
+        self.provider_for(true).commercial_ok
     }
 }
 
@@ -207,6 +229,17 @@ mod tests {
         assert_eq!(radar.source, SourceKind::Feed);
         assert!(!radar.provider_meta().commercial_ok);
         assert_eq!(radar.provider_meta().commercial_tier, "commercial_api_plan");
+        assert!(radar.is_commercial_ready());
+        assert_eq!(radar.provider_for(true).id, "noaa_nexrad_iem");
+
+        let weather = channel_by_key("weather").expect("weather");
+        assert!(!weather.provider_meta().commercial_ok);
+        assert!(weather.is_commercial_ready());
+        assert_eq!(weather.provider_for(true).id, "met_norway");
+
+        let stocks = channel_by_key("stocks").expect("stocks");
+        assert!(!stocks.is_commercial_ready());
+
         let yc = channel_by_key("yield_curve").expect("yield_curve");
         assert!(yc.provider_meta().commercial_ok);
         assert_eq!(yc.provider_meta().commercial_tier, "open");

@@ -10,6 +10,8 @@ const NHC_URL: &str = "https://www.nhc.noaa.gov/CurrentStorms.json";
 const GDACS_URL: &str =
     "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=TC";
 const RAINVIEWER_URL: &str = "https://api.rainviewer.com/public/weather-maps.json";
+const IEM_NEXRAD_BASE: &str =
+    "https://mesonet.agron.iastate.edu/cache/tile.py/1.0.0/nexrad-n0q-900913";
 const JSON_LIMIT: usize = 2 * 1024 * 1024;
 const TILE_LIMIT: usize = 512 * 1024;
 const GLOBAL_W: usize = 64;
@@ -62,6 +64,14 @@ struct PngImage {
 }
 
 pub fn fetch(agent: &ureq::Agent) -> Result<Acquired, FeedError> {
+    fetch_for(agent, crate::config::FeedProfile::Community)
+}
+
+pub fn fetch_for(
+    agent: &ureq::Agent,
+    profile: crate::config::FeedProfile,
+) -> Result<Acquired, FeedError> {
+    let commercial = profile.is_commercial();
     let eonet = fetch_json(agent, EONET_URL).and_then(|raw| parse_eonet(&raw));
     let nhc = fetch_json(agent, NHC_URL).and_then(|raw| parse_nhc(&raw));
     let gdacs = fetch_json(agent, GDACS_URL).and_then(|raw| parse_gdacs(&raw));
@@ -78,19 +88,32 @@ pub fn fetch(agent: &ureq::Agent) -> Result<Acquired, FeedError> {
         gdacs.as_ref().ok().map(Vec::as_slice),
     );
     sort_cyclones(&mut cyclones);
-    enrich_pressure(agent, &mut cyclones);
+    // Open-Meteo pressure enrichment is non-commercial; skip it in Commercial mode.
+    if !commercial {
+        enrich_pressure(agent, &mut cyclones);
+    }
     let top_active = cyclones
         .iter()
         .find(|storm| storm.status == "ACTIVE")
         .cloned();
-    let radar = load_rainviewer(agent, top_active.as_ref()).ok();
+    let radar = if commercial {
+        load_iem_nexrad(agent, top_active.as_ref()).ok()
+    } else {
+        load_rainviewer(agent, top_active.as_ref()).ok()
+    };
     if feeds_unavailable(sources_ok, radar.as_ref()) {
         return Err(FeedError::new(
             failure.unwrap_or_else(|| "cyclone and radar feeds unavailable".into()),
         ));
     }
     attach_storm_grid(&mut cyclones, radar.as_ref());
-    let label = source_label(eonet.is_ok(), nhc.is_ok(), gdacs.is_ok(), radar.is_some());
+    let label = source_label(
+        eonet.is_ok(),
+        nhc.is_ok(),
+        gdacs.is_ok(),
+        radar.is_some(),
+        commercial,
+    );
     let report = build_report(cyclones, radar);
     let observed = latest_observed(&report).max(report.radar_stamp).max(1);
     Ok(acquired(build_snapshot(report, &label, observed)))
@@ -637,6 +660,38 @@ fn apply_meteo(storm: &mut Cyclone, json: &Value) {
         &mut storm.updated,
         &sanitize(current["time"].as_str().unwrap_or_default()),
     );
+}
+
+fn iem_tile_url(z: u8, x: u32, y: u32) -> String {
+    format!("{IEM_NEXRAD_BASE}/{z}/{x}/{y}.png")
+}
+
+fn load_iem_nexrad(agent: &ureq::Agent, storm: Option<&Cyclone>) -> Result<RadarData, FeedError> {
+    let mut grid = vec![0; GLOBAL_W * GLOBAL_H];
+    let mut loaded = false;
+    // IEM NEXRAD covers CONUS / North America (z=2 tiles x=0..1, y=1).
+    for index in [4usize, 5] {
+        let url = iem_tile_url(2, (index % 4) as u32, (index / 4) as u32);
+        if let Ok(img) = load_tile(agent, &url) {
+            sample_global_tile(&mut grid, index, &img);
+            loaded = true;
+        }
+    }
+    if !loaded {
+        return Err(FeedError::new("NOAA/IEM NEXRAD tiles unavailable"));
+    }
+    let storm_grid = storm.and_then(|s| {
+        let (x, y) = tile_coordinate(s.lat, s.lon, 4);
+        let tx = (x.floor() as u32).min(15);
+        let ty = (y.floor() as u32).min(15);
+        let tile = load_tile(agent, &iem_tile_url(4, tx, ty)).ok()?;
+        Some(crop_storm_tile(&tile, x - x.floor(), y - y.floor()))
+    });
+    Ok(RadarData {
+        global_grid: grid,
+        stamp: now(),
+        storm_grid,
+    })
 }
 
 fn load_rainviewer(agent: &ureq::Agent, storm: Option<&Cyclone>) -> Result<RadarData, FeedError> {
@@ -1355,7 +1410,7 @@ fn storm_observed(storm: &Cyclone) -> Option<u64> {
         .map(|epoch| epoch.max(0) as u64)
 }
 
-fn source_label(eonet: bool, nhc: bool, gdacs: bool, radar: bool) -> String {
+fn source_label(eonet: bool, nhc: bool, gdacs: bool, radar: bool, commercial: bool) -> String {
     let mut parts = Vec::new();
     if eonet {
         parts.push("NASA EONET");
@@ -1367,7 +1422,11 @@ fn source_label(eonet: bool, nhc: bool, gdacs: bool, radar: bool) -> String {
         parts.push("GDACS");
     }
     if radar {
-        parts.push("RainViewer");
+        parts.push(if commercial {
+            "NOAA/IEM NEXRAD"
+        } else {
+            "RainViewer"
+        });
     }
     if parts.is_empty() {
         "unavailable".into()
@@ -1762,7 +1821,15 @@ mod tests {
         assert_eq!(ordered[0].name, "Epsilon");
         assert_eq!(ordered[1].name, "Delta");
         cyclone.pressure_mb = None;
-        assert_eq!(source_label(true, false, true, false), "NASA EONET / GDACS");
+        assert_eq!(
+            source_label(true, false, true, false, false),
+            "NASA EONET / GDACS"
+        );
+        assert_eq!(
+            source_label(false, true, false, true, true),
+            "NOAA NHC / NOAA/IEM NEXRAD"
+        );
+        assert!(iem_tile_url(2, 1, 1).contains("nexrad-n0q-900913/2/1/1.png"));
     }
 
     fn plain_scanlines(width: usize, height: usize, channels: usize, pixels: &[u8]) -> Vec<u8> {

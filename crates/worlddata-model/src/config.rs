@@ -23,6 +23,63 @@ pub struct City {
 
 pub type GeoCity = City;
 
+/// Upstream provider selection policy shared across open-source and commercial builds.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum FeedProfile {
+    /// Open-source / personal dashboard defaults (best free community endpoints).
+    #[default]
+    Community,
+    /// Commercial distribution defaults (strictly open/commercial-cleared backends;
+    /// paid/non-commercial feeds require operator-supplied API keys or custom endpoints).
+    Commercial,
+}
+
+impl FeedProfile {
+    pub const fn is_commercial(self) -> bool {
+        matches!(self, Self::Commercial)
+    }
+
+    pub const fn label(self) -> &'static str {
+        match self {
+            Self::Community => "Community",
+            Self::Commercial => "Commercial",
+        }
+    }
+}
+
+/// Optional operator-configured endpoint overrides (e.g., commercial API plans
+/// or self-hosted Open-Meteo / ADS-B / market data instances).
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct CustomEndpoints {
+    pub weather: Option<String>,
+    pub air_quality: Option<String>,
+    pub flights: Option<String>,
+    pub stocks: Option<String>,
+}
+
+/// Validates an operator-supplied endpoint URL. Accepts HTTPS URLs anywhere or
+/// plain HTTP strictly on localhost loopback for self-hosted services.
+pub fn valid_custom_endpoint(url: &str) -> bool {
+    let trimmed = url.trim();
+    if trimmed.is_empty() || trimmed.len() > 512 || trimmed.bytes().any(|b| b <= 32 || b == 127) {
+        return false;
+    }
+    if let Some(rest) = trimmed.strip_prefix("https://") {
+        return !rest.is_empty() && !rest.starts_with('/') && !rest.starts_with('@');
+    }
+    if let Some(rest) = trimmed.strip_prefix("http://") {
+        let host = rest.split(['/', '?']).next().unwrap_or("");
+        let bare = host
+            .strip_prefix('[')
+            .and_then(|s| s.split(']').next())
+            .unwrap_or_else(|| host.split(':').next().unwrap_or(""));
+        return matches!(bare, "localhost" | "127.0.0.1" | "::1");
+    }
+    false
+}
+
 /// Minimal app-independent configuration slice passed into live providers.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct SourceConfig {
@@ -36,6 +93,10 @@ pub struct SourceConfig {
     pub river_station: Option<String>,
     pub air_cities: Vec<City>,
     pub provider_place: usize,
+    #[serde(default)]
+    pub profile: FeedProfile,
+    #[serde(default)]
+    pub endpoints: CustomEndpoints,
 }
 
 pub fn valid_release_repo(value: &str) -> bool {
@@ -150,4 +211,28 @@ pub fn status_targets(configured: &[String]) -> Vec<ServiceId> {
 pub fn valid_wave_station(id: &str) -> bool {
     let id = id.trim();
     id.len() == 5 && id.bytes().all(|b| b.is_ascii_digit())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn custom_endpoint_validator_accepts_https_and_loopback_http_only() {
+        assert!(valid_custom_endpoint(
+            "https://api.met.no/weatherapi/locationforecast/2.0/compact"
+        ));
+        assert!(valid_custom_endpoint(
+            "https://customer-api.open-meteo.com/v1/forecast"
+        ));
+        assert!(valid_custom_endpoint(
+            "http://localhost:8080/v1/air-quality"
+        ));
+        assert!(valid_custom_endpoint("http://127.0.0.1:9000/v2/all"));
+        assert!(valid_custom_endpoint("http://[::1]:8080/api"));
+        assert!(!valid_custom_endpoint("http://example.com/v1/forecast"));
+        assert!(!valid_custom_endpoint("file:///etc/passwd"));
+        assert!(!valid_custom_endpoint("https://bad host/v1"));
+        assert!(!valid_custom_endpoint(""));
+    }
 }

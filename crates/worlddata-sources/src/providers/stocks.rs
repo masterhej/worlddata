@@ -16,6 +16,23 @@ pub fn fetch(
     config: &Config,
     token: Option<&str>,
 ) -> Result<Acquired, FeedError> {
+    if config.profile.is_commercial() {
+        let Some(token) = token.filter(|t| !t.trim().is_empty()) else {
+            return Err(FeedError::new(
+                "Commercial mode: add your Finnhub / market-data API key in Settings",
+            ));
+        };
+        let mut snap = collect(&config.symbols, |symbol| {
+            fetch_finnhub(agent, symbol, token).map(|(price, change, timestamp)| Quote {
+                price,
+                change,
+                timestamp,
+                history: vec![price],
+            })
+        })?;
+        snap.source = "Finnhub API".into();
+        return Ok(acquired(snap));
+    }
     collect(&config.symbols, |symbol| fetch_symbol(agent, symbol, token)).map(acquired)
 }
 
