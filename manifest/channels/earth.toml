@@ -1541,3 +1541,24 @@ measurement_note = "Bottle-sampled surface seawater carbonate chemistry at Stati
 reference_period = "1988-2024 (days since 1988-10-01)"
 source_edition = "HOT Station ALOHA Surface CO2 (UH / NSF)"
 atlas_ids = ["hot:aloha_surface_co2"]
+
+[[channels]]
+key = "methane_nitrous"
+rust_ident = "MethaneNitrous"
+title = "METHANE & NITROUS OXIDE"
+short = "CH4/N2O"
+domain = "earth"
+collections = ["planetary_pulse"]
+source = "archive"
+tier = "archive_deep"
+rank = 1070
+cadence = "static_archive"
+mapped = false
+requires_key = false
+provider = "noaa_gml"
+aliases = "noaa gml methane nitrous oxide ch4 n2o global marine boundary layer mole fraction ppb greenhouse gas atmosphere"
+description = "Global monthly methane and nitrous oxide dry-air mole fractions from marine boundary layer sampling"
+measurement_note = "Global marine boundary layer monthly mean dry-air mole fractions in ppb for methane (CH4) and nitrous oxide (N2O). Mean, deseasonalized trend and 1-sigma uncertainty use independent scales; atmospheric mole fractions are distinct from radiative forcing (W/m2) and annual emissions, and sentinel values <= -9.0 remain gaps."
+reference_period = "1983-07 to 2025-12 monthly (CH4) / 2001-01 to 2025-12 monthly (N2O)"
+source_edition = "NOAA GML Global Marine Boundary Layer Monthly Means"
+atlas_ids = ["noaa_gml:ch4_mm_gl", "noaa_gml:n2o_mm_gl"]

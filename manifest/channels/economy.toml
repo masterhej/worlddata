@@ -1074,3 +1074,66 @@ measurement_note = "UN WPP via WDI (1990-2025). Young (<15) and old-age (65+) de
 reference_period = "1990-2025 annual"
 source_edition = "World Bank WDI / UN WPP (Dec 2026)"
 atlas_ids = ["wdi:SP.POP.DPND.YG", "wdi:SP.POP.DPND.OL", "wdi:SP.DYN.TO65.FE.ZS", "wdi:SP.DYN.TO65.MA.ZS", "wdi:SP.ADO.TFRT"]
+
+[[channels]]
+key = "energy_prices"
+rust_ident = "EnergyPrices"
+title = "RETAIL ENERGY PRICES"
+short = "NRG PRICE"
+domain = "economy"
+collections = ["clean_transition"]
+source = "archive"
+tier = "archive_deep"
+rank = 800
+cadence = "static_archive"
+mapped = false
+requires_key = false
+provider = "eurostat"
+aliases = "eurostat retail energy prices household electricity gas non-household taxes levies eur kwh nrg_pc_204 nrg_pc_202 nrg_pc_205"
+description = "Compare European household and non-household electricity and household gas retail price components"
+measurement_note = "Half-yearly nominal retail energy prices in EUR/kWh on a shared scale, comparing all taxes and levies included (I_TAX) with prices excluding taxes and levies (X_TAX). Household electricity uses consumption band DC (2,500-4,999 kWh/yr, nrg_pc_204), household natural gas uses band D2 (20-199 GJ/yr, nrg_pc_202), and non-household electricity uses band IC (500-1,999 MWh/yr, nrg_pc_205). Prices are not inflation-adjusted or PPP-converted, and selected bands represent consumer groups rather than economy-wide averages."
+reference_period = "1985-S1 to 2025-S2 half-yearly (completed semesters)"
+source_edition = "Eurostat nrg_pc_204, nrg_pc_202, nrg_pc_205 (CC BY 4.0)"
+atlas_ids = ["eurostat:nrg_pc_204", "eurostat:nrg_pc_202", "eurostat:nrg_pc_205"]
+
+[[channels]]
+key = "air_transport"
+rust_ident = "AirTransport"
+title = "AIR PASSENGER VOLUME"
+short = "AIR PAX"
+domain = "economy"
+collections = ["aviation"]
+source = "archive"
+tier = "archive_deep"
+rank = 810
+cadence = "static_archive"
+mapped = false
+requires_key = false
+provider = "eurostat"
+aliases = "eurostat air transport passengers carried aviation scheduled non-scheduled quarterly reporting country avia_paoc"
+description = "Quarterly commercial air passengers carried by reporting European country and service type"
+measurement_note = "Quarterly commercial air passengers carried in thousands (k pax) on a shared scale across total, scheduled and non-scheduled services for reporting countries and Eurostat aggregates. Counts are passenger movements at reporting-country airports rather than unique travelers; domestic flights can be counted at both ends, and scheduled plus non-scheduled need not equal total where schedule type is unknown."
+reference_period = "1993-Q1 to 2025-Q4 quarterly"
+source_edition = "Eurostat avia_paoc (CC BY 4.0)"
+atlas_ids = ["eurostat:avia_paoc"]
+
+[[channels]]
+key = "gender_parity"
+rust_ident = "GenderParity"
+title = "GENDER PARITY ATLAS"
+short = "GENDER"
+domain = "economy"
+collections = ["human_pulse"]
+source = "archive"
+tier = "archive_deep"
+rank = 820
+cadence = "static_archive"
+mapped = true
+requires_key = false
+provider = "world_bank_wdi"
+aliases = "world bank wdi gender parity labor force participation female male schooling enrollment gpi women parliament ipu"
+description = "Compare labor-force, schooling and parliamentary gender parity indicators by economy"
+measurement_note = "Annual gender parity indicators use independent scales and source methods. Female and male labor-force participation rates and their female-to-male ratio are modeled ILO estimates (% of population ages 15+), distinct from administrative and survey schooling records: primary and secondary enrollment is the UNESCO UIS Gender Parity Index (GPI=1.0 parity, below 1.0 favors boys, above 1.0 favors girls). Women in national parliaments is the IPU seat share in single or lower houses, reflecting legislative representation rather than executive or local office."
+reference_period = "1990-2025 annual"
+source_edition = "World Bank WDI / ILO / UNESCO UIS / IPU (Dec 2026)"
+atlas_ids = ["wdi:SL.TLF.CACT.FE.ZS", "wdi:SL.TLF.CACT.MA.ZS", "wdi:SL.TLF.CACT.FM.ZS", "wdi:SE.ENR.PRSC.FM.ZS", "wdi:SG.GEN.PARL.ZS"]

@@ -30,7 +30,7 @@ class TestTriageAtlas(unittest.TestCase):
         self.assertEqual(len(triage_atlas.WAVE4_ANCHORS), 10)
         errors = triage_atlas.verify_wave4_anchors()
         self.assertEqual(errors, [])
-        self.assertEqual(len(self.governance["channels"]), 220)
+        self.assertEqual(len(self.governance["channels"]), 224)
 
     def test_governance_holds_and_exclusions_loaded(self) -> None:
         holds = self.governance["holds"]
@@ -113,20 +113,20 @@ class TestTriageAtlas(unittest.TestCase):
         self.assertEqual(excl["status"], "excluded")
         self.assertEqual(excl["matched_exclusion"], "nasa_ozonewatch")
 
-        queued_r1 = triage_atlas.triage_record(
+        queued_r2 = triage_atlas.triage_record(
             {
-                "id": "eurostat:avia_paoc",
-                "title": "Air Passenger Transport",
-                "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/avia_paoc",
+                "id": "unhcr:population_annual",
+                "title": "UNHCR Refugee & Forcibly Displaced Population Time Series",
+                "url": "https://api.unhcr.org/population/v1/population/",
                 "license": "CC BY 4.0",
-                "frequency": "monthly",
+                "frequency": "annual",
             },
             self.governance,
         )
-        self.assertEqual(queued_r1["status"], "queued")
-        self.assertEqual(queued_r1["grade"], "R1")
-        self.assertTrue(queued_r1["commercial_ok"])
-        self.assertEqual(queued_r1["matched_family"], "queue_eurostat_air_transport")
+        self.assertEqual(queued_r2["status"], "queued")
+        self.assertEqual(queued_r2["grade"], "R2")
+        self.assertTrue(queued_r2["commercial_ok"])
+        self.assertEqual(queued_r2["matched_family"], "queue_unhcr_displacement")
 
         ready = triage_atlas.triage_record(
             {
@@ -267,7 +267,7 @@ class TestTriageAtlas(unittest.TestCase):
             self.assertEqual(rc, 0)
             payload = json.loads(buf.getvalue())
             self.assertEqual(payload["wave4_anchors_verified"], 10)
-            self.assertEqual(payload["total_channels"], 220)
+            self.assertEqual(payload["total_channels"], 224)
 
     def test_precedence_holds_exclusions_queued_and_non_commercial_before_keywords(self) -> None:
         # Non-commercial license (CC BY-NC) must NOT match an implemented channel via keywords.
@@ -983,14 +983,14 @@ class TestTriageAtlas(unittest.TestCase):
             self.assertFalse(res["commercial_ok"], f"{rec}: {res}")
             self.assertIsNone(res["matched_channel"], f"{rec}: {res}")
 
-        # Queued R1 family with a contradictory custom/ND license + commercial_ok=True must fail closed.
+        # Queued R2 family with a contradictory custom/ND license + commercial_ok=True must fail closed.
         for bad_lic, comm_flag in (
             ("Custom Vendor License", True),
             ("CC BY-ND 4.0", "yes"),
         ):
             queued_bad = triage_atlas.triage_record(
                 {
-                    "id": "eurostat:avia_paoc",
+                    "id": "unhcr:population_annual",
                     "license": bad_lic,
                     "commercial_ok": comm_flag,
                 },
@@ -999,7 +999,7 @@ class TestTriageAtlas(unittest.TestCase):
             self.assertEqual(queued_bad["status"], "queued", f"{bad_lic}: {queued_bad}")
             self.assertEqual(queued_bad["grade"], "R3", f"{bad_lic}: {queued_bad}")
             self.assertFalse(queued_bad["commercial_ok"], f"{bad_lic}: {queued_bad}")
-            self.assertEqual(queued_bad["matched_family"], "queue_eurostat_air_transport")
+            self.assertEqual(queued_bad["matched_family"], "queue_unhcr_displacement")
 
     def test_suffix_negation_requires_passive_predicate_not_active_verb(self) -> None:
         # Active verb 'CMIP6 omitted ...' must NOT suppress the CMIP6 exclusion or promote to ghg_forcing.
@@ -1151,7 +1151,7 @@ class TestTriageAtlas(unittest.TestCase):
             self.assertFalse(res["commercial_ok"], f"{bad_lic!r}: {res}")
             self.assertIsNone(res["matched_channel"], f"{bad_lic!r}: {res}")
 
-        # Queued eurostat:avia_paoc with contradictory custom/negated-open license + commercial_ok=True.
+        # Queued unhcr:population_annual with contradictory custom/negated-open license + commercial_ok=True.
         for bad_lic in (
             "Eurostat - Custom Vendor License",
             "Not public domain",
@@ -1160,7 +1160,7 @@ class TestTriageAtlas(unittest.TestCase):
         ):
             queued = triage_atlas.triage_record(
                 {
-                    "id": "eurostat:avia_paoc",
+                    "id": "unhcr:population_annual",
                     "license": bad_lic,
                     "commercial_ok": True,
                 },
@@ -1169,7 +1169,7 @@ class TestTriageAtlas(unittest.TestCase):
             self.assertEqual(queued["status"], "queued", f"{bad_lic!r}: {queued}")
             self.assertEqual(queued["grade"], "R3", f"{bad_lic!r}: {queued}")
             self.assertFalse(queued["commercial_ok"], f"{bad_lic!r}: {queued}")
-            self.assertEqual(queued["matched_family"], "queue_eurostat_air_transport")
+            self.assertEqual(queued["matched_family"], "queue_unhcr_displacement")
 
     def test_narrow_prefix_negation_and_double_negation_rejection(self) -> None:
         # Past-tense 'omitted'/'excluded' and double-negation forms must return excluded.
@@ -1292,7 +1292,7 @@ class TestTriageAtlas(unittest.TestCase):
         ):
             queued = triage_atlas.triage_record(
                 {
-                    "id": "eurostat:avia_paoc",
+                    "id": "unhcr:population_annual",
                     "license": bad_lic,
                     "commercial_ok": True,
                 },
@@ -1301,7 +1301,7 @@ class TestTriageAtlas(unittest.TestCase):
             self.assertEqual(queued["status"], "queued", f"{bad_lic!r}: {queued}")
             self.assertEqual(queued["grade"], "R3", f"{bad_lic!r}: {queued}")
             self.assertFalse(queued["commercial_ok"], f"{bad_lic!r}: {queued}")
-            self.assertEqual(queued["matched_family"], "queue_eurostat_air_transport")
+            self.assertEqual(queued["matched_family"], "queue_unhcr_displacement")
 
         # Legally recognized open commercial tokens and standalone Eurostat/World Bank clauses pass.
         for good_lic in (
@@ -1626,7 +1626,7 @@ class TestTriageAtlas(unittest.TestCase):
 
             queued_res = triage_atlas.triage_record(
                 {
-                    "id": "eurostat:avia_paoc",
+                    "id": "unhcr:population_annual",
                     "license": bad_lic,
                     "commercial_ok": True,
                 },
@@ -1635,7 +1635,7 @@ class TestTriageAtlas(unittest.TestCase):
             self.assertEqual(queued_res["status"], "queued", f"{bad_lic!r}: {queued_res}")
             self.assertEqual(queued_res["grade"], "R3", f"{bad_lic!r}: {queued_res}")
             self.assertFalse(queued_res["commercial_ok"], f"{bad_lic!r}: {queued_res}")
-            self.assertEqual(queued_res["matched_family"], "queue_eurostat_air_transport")
+            self.assertEqual(queued_res["matched_family"], "queue_unhcr_displacement")
 
     def test_full_governance_schema_validation_before_lookup_construction(self) -> None:
         # In-memory queued entry with string "false" must still fail closed in triage_record.
@@ -2503,13 +2503,13 @@ class TestTriageAtlas(unittest.TestCase):
         conflict_cases = [
             {
                 "id": "imf:weo_historical",
-                "atlas_id": "eurostat:avia_paoc",
+                "atlas_id": "unhcr:population_annual",
                 "title": "Conflicting Queued Pair",
                 "url": "https://example.org/data.csv",
                 "license": "CC BY 4.0",
             },
             {
-                "id": "eurostat:avia_paoc",
+                "id": "unhcr:population_annual",
                 "atlas_id": "imf:weo_historical",
                 "title": "Conflicting Queued Pair Reversed",
                 "url": "https://example.org/data.csv",
@@ -2524,7 +2524,7 @@ class TestTriageAtlas(unittest.TestCase):
             },
             {
                 "id": "noaa_gml:aggi",
-                "atlas_id": "eurostat:avia_paoc",
+                "atlas_id": "unhcr:population_annual",
                 "title": "Conflicting Implemented vs Queued",
                 "url": "https://example.org/data.csv",
                 "license": "CC BY 4.0",
@@ -2556,14 +2556,14 @@ class TestTriageAtlas(unittest.TestCase):
         local_plus_atlas = triage_atlas.triage_record(
             {
                 "id": "local:row_42",
-                "atlas_id": "eurostat:avia_paoc",
-                "title": "Air Passenger Transport",
+                "atlas_id": "unhcr:population_annual",
+                "title": "UNHCR Displaced Population",
                 "license": "CC BY 4.0",
             },
             self.governance,
         )
         self.assertEqual(local_plus_atlas["status"], "queued")
-        self.assertEqual(local_plus_atlas["matched_family"], "queue_eurostat_air_transport")
+        self.assertEqual(local_plus_atlas["matched_family"], "queue_unhcr_displacement")
         self.assertTrue(local_plus_atlas["commercial_ok"])
 
     def test_impl_family_id_conflicts_channel_all_scoping_and_negative_suffixes_fix38(self) -> None:
@@ -2571,13 +2571,13 @@ class TestTriageAtlas(unittest.TestCase):
         for rec in (
             {
                 "id": "pulse_ghg_forcing",
-                "atlas_id": "eurostat:avia_paoc",
+                "atlas_id": "unhcr:population_annual",
                 "title": "Conflicting Implemented Family ID vs Queued",
                 "url": "https://example.org/conflict.csv",
                 "license": "CC BY 4.0",
             },
             {
-                "id": "eurostat:avia_paoc",
+                "id": "unhcr:population_annual",
                 "atlas_id": "pulse_ghg_forcing",
                 "title": "Conflicting Queued vs Implemented Family ID",
                 "url": "https://example.org/conflict2.csv",
@@ -3117,7 +3117,7 @@ class TestTriageAtlas(unittest.TestCase):
         base_buf = io.StringIO()
         with redirect_stdout(base_buf):
             validate_catalog.print_report(data, atlas)
-        self.assertIn("216/220 commercial_ok", base_buf.getvalue())
+        self.assertIn("220/224 commercial_ok", base_buf.getvalue())
 
         with tempfile.TemporaryDirectory() as tmp:
             tmp_manifest = Path(tmp) / "manifest"
@@ -3156,7 +3156,7 @@ class TestTriageAtlas(unittest.TestCase):
             rep_buf = io.StringIO()
             with redirect_stdout(rep_buf):
                 validate_catalog.print_report(data, vc_atlas)
-            self.assertIn("215/220 commercial_ok", rep_buf.getvalue())
+            self.assertIn("219/224 commercial_ok", rep_buf.getvalue())
 
             gov_nc = triage_atlas.load_governance(tmp_manifest)
             res_nc = triage_atlas.triage_record(
@@ -3192,7 +3192,7 @@ class TestTriageAtlas(unittest.TestCase):
             rep_buf = io.StringIO()
             with redirect_stdout(rep_buf):
                 validate_catalog.print_report(data, vc_atlas)
-            self.assertIn("215/220 commercial_ok", rep_buf.getvalue())
+            self.assertIn("219/224 commercial_ok", rep_buf.getvalue())
 
         # (d) Support '&' alongside 'and'/'or' in coordinated chemistry suffix and prefix negation.
         for idx, title in enumerate(
@@ -3786,7 +3786,7 @@ class TestTriageAtlas(unittest.TestCase):
                 self.assertFalse(res["commercial_ok"], f"{label}: {res}")
 
                 if pid == "eurostat":
-                    q_res = triage_atlas.triage_record(
+                    impl_res = triage_atlas.triage_record(
                         {
                             "id": "eurostat:avia_paoc",
                             "title": "Air Passenger Transport",
@@ -3794,9 +3794,43 @@ class TestTriageAtlas(unittest.TestCase):
                         },
                         gov_raw,
                     )
-                    self.assertEqual(q_res["status"], "queued")
-                    self.assertFalse(q_res["commercial_ok"])
-                    self.assertIn("provider_not_commercial_ok", q_res["reasons"])
+                    self.assertEqual(impl_res["status"], "implemented")
+                    self.assertFalse(impl_res["commercial_ok"])
+                    self.assertIn("provider_not_commercial_ok", impl_res["reasons"])
+
+        # Verify a still-queued readiness family fails closed when its provider license is restricted.
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_manifest = Path(tmp) / "manifest"
+            shutil.copytree(triage_atlas.DEFAULT_MANIFEST, tmp_manifest)
+            ppath = tmp_manifest / "providers.toml"
+            orig_p = ppath.read_text(encoding="utf-8")
+            mut_p = orig_p.replace(
+                'id = "scientific_archives"\n'
+                'name = "Multi-Agency Open Science Archives (EHT, CERN, IERS, GFZ, ZTF & Partners)"\n'
+                'url = "https://www.ncei.noaa.gov/"\n'
+                'license = "Public Domain / CC BY 4.0"',
+                'id = "scientific_archives"\n'
+                'name = "Multi-Agency Open Science Archives (EHT, CERN, IERS, GFZ, ZTF & Partners)"\n'
+                'url = "https://www.ncei.noaa.gov/"\n'
+                'license = "CC BY\u2013NC 4.0"',
+                1,
+            )
+            self.assertNotEqual(mut_p, orig_p)
+            ppath.write_text(mut_p, encoding="utf-8")
+            gov_raw = triage_atlas._build_governance(
+                triage_atlas._load_raw_governance(tmp_manifest)
+            )
+            q_res = triage_atlas.triage_record(
+                {
+                    "id": "unhcr:population_annual",
+                    "title": "UNHCR Refugee & Forcibly Displaced Population Time Series",
+                    "license": "CC BY 4.0",
+                },
+                gov_raw,
+            )
+            self.assertEqual(q_res["status"], "queued")
+            self.assertFalse(q_res["commercial_ok"])
+            self.assertIn("provider_not_commercial_ok", q_res["reasons"])
 
         # (a)(ii) Strict literal isinstance(prov["commercial_ok"], bool) in validate_catalog.py
         # and non-empty readiness["families"] in BOTH validate_catalog.py and triage_atlas.py.

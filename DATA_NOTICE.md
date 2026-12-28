@@ -13,7 +13,7 @@ licenses and attributions listed below. This file is generated automatically fro
 | CelesTrak NORAD GP Orbital Elements | 1 | Public Orbital Elements / Provider Terms | Open (Commercial OK) | https://celestrak.org/ |
 | Climatic Research Unit, University of East Anglia (CRU) | 1 | ODbL 1.0 / DbCL 1.0 | Open (Commercial OK) | https://crudata.uea.ac.uk/ |
 | ECCC, UK Environment Agency, Greater Wellington & USDA | 6 | OGL-Canada / OGL v3.0 / CC BY 4.0 / Public Domain | Open (Commercial OK) | https://open.canada.ca/ |
-| Eurostat Official European Statistics | 15 | CC BY 4.0 / Eurostat Reuse Notice | Open (Commercial OK) | https://ec.europa.eu/eurostat |
+| Eurostat Official European Statistics | 17 | CC BY 4.0 / Eurostat Reuse Notice | Open (Commercial OK) | https://ec.europa.eu/eurostat |
 | Food and Agriculture Organization of the United Nations (FAOSTAT) | 1 | CC BY 4.0 | Open (Commercial OK) | https://www.fao.org/faostat/ |
 | Fintraffic Digitraffic, Kystverket & NOAA MarineCadastre | 4 | CC BY 4.0 / Public Domain | Open (Commercial OK) | https://www.digitraffic.fi/ |
 | GWOSC, NIST Atomic Spectra & Spitzer/STScI Spectral Archives | 4 | Public Domain / CC BY 4.0 | Open (Commercial OK) | https://gwosc.org/ |
@@ -28,7 +28,7 @@ licenses and attributions listed below. This file is generated automatically fro
 | NESO Carbon Intensity, Energinet & U.S. EIA | 5 | CC BY 4.0 / Public Domain | Open (Commercial OK) | https://carbonintensity.org.uk/ |
 | NetAPI, SANS ISC, abuse.ch, CISA KEV & FIRST EPSS | 3 | CC BY 4.0 / Public Domain / Open Feeds | Open (Commercial OK) | https://netapi.com/compromised-ips/ |
 | NOAA CO-OPS, NDBC & USGS Water Services | 12 | U.S. Government Public Domain | Open (Commercial OK) | https://tidesandcurrents.noaa.gov/ |
-| NOAA Global Monitoring Laboratory (GML) | 4 | U.S. Government Public Domain | Open (Commercial OK) | https://gml.noaa.gov/ |
+| NOAA Global Monitoring Laboratory (GML) | 5 | U.S. Government Public Domain | Open (Commercial OK) | https://gml.noaa.gov/ |
 | NOAA National Centers for Environmental Information (NCEI) | 15 | U.S. Government Public Domain | Open (Commercial OK) | https://www.ncei.noaa.gov/ |
 | NOAA NHC, NASA EONET, GDACS & IEM NEXRAD | 1 | U.S. Government Public Domain / Open | Open (Commercial OK) | https://mesonet.agron.iastate.edu/ogc/ |
 | NOAA National Geodetic Survey / Digital Coast | 1 | U.S. Government Public Domain | Open (Commercial OK) | https://coast.noaa.gov/digitalcoast/ |
@@ -48,7 +48,7 @@ licenses and attributions listed below. This file is generated automatically fro
 | USGS Earthquake Hazards, INTERMAGNET, NOAA & PB2002 | 4 | U.S. Government Public Domain / Academic | Open (Commercial OK) | https://earthquake.usgs.gov/ |
 | USGS Water, Volcano, Fault & Nevada Geodetic Laboratory | 10 | U.S. Government Public Domain / CC BY 4.0 | Open (Commercial OK) | https://www.usgs.gov/ |
 | World Glacier Monitoring Service (WGMS) | 2 | CC BY 4.0 | Open (Commercial OK) | https://wgms.ch/ |
-| World Bank World Development Indicators & Pink Sheet | 32 | CC BY 4.0 | Open (Commercial OK) | https://data.worldbank.org/ |
+| World Bank World Development Indicators & Pink Sheet | 33 | CC BY 4.0 | Open (Commercial OK) | https://data.worldbank.org/ |
 | Yahoo Finance & Finnhub | 1 | Non-Commercial Free Tier / Provider Terms | **Non-Commercial Free API** | https://finnhub.io/ |
 
 ## Detailed Attributions & Commercial Guidance

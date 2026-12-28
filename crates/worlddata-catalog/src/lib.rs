@@ -234,7 +234,7 @@ mod tests {
         assert_eq!(DOMAINS.len(), 7);
         assert_eq!(TOPICS.len(), 15);
         assert_eq!(COLLECTIONS.len(), 70);
-        assert_eq!(CHANNELS.len(), 220);
+        assert_eq!(CHANNELS.len(), 224);
         assert_eq!(PROVIDERS.len(), 43);
 
         let radar = channel_by_key("weather_radar").expect("weather_radar");
@@ -384,6 +384,70 @@ mod tests {
     }
 
     #[test]
+    fn wave5_currents_channels_and_measurement_guardrails() {
+        let wave5 = [
+            ("energy_prices", "EnergyPrices", "eurostat", false),
+            ("air_transport", "AirTransport", "eurostat", false),
+            ("gender_parity", "GenderParity", "world_bank_wdi", true),
+            ("methane_nitrous", "MethaneNitrous", "noaa_gml", false),
+        ];
+
+        for (key, ident, provider, mapped) in wave5 {
+            let ch = channel_by_key(key).expect(key);
+            assert_eq!(ch.rust_ident, ident);
+            assert_eq!(ch.provider, provider);
+            assert_eq!(ch.mapped, mapped);
+            assert_eq!(ch.source, SourceKind::Archive);
+            assert_eq!(ch.tier, Tier::ArchiveDeep);
+            assert_eq!(ch.cadence, Cadence::StaticArchive);
+            assert!(!ch.requires_key);
+            assert!(ch.is_commercial_ready());
+            assert!(
+                !ch.measurement_note.is_empty(),
+                "{key} missing measurement_note"
+            );
+            assert!(
+                !ch.reference_period.is_empty(),
+                "{key} missing reference_period"
+            );
+            assert!(
+                !ch.source_edition.is_empty(),
+                "{key} missing source_edition"
+            );
+            assert!(!ch.atlas_ids.is_empty(), "{key} missing atlas_ids");
+
+            let (expected_collections, expected_atlas_ids): (&[&str], &[&str]) = match key {
+                "energy_prices" => (
+                    &["clean_transition"],
+                    &[
+                        "eurostat:nrg_pc_204",
+                        "eurostat:nrg_pc_202",
+                        "eurostat:nrg_pc_205",
+                    ],
+                ),
+                "air_transport" => (&["aviation"], &["eurostat:avia_paoc"]),
+                "gender_parity" => (
+                    &["human_pulse"],
+                    &[
+                        "wdi:SL.TLF.CACT.FE.ZS",
+                        "wdi:SL.TLF.CACT.MA.ZS",
+                        "wdi:SL.TLF.CACT.FM.ZS",
+                        "wdi:SE.ENR.PRSC.FM.ZS",
+                        "wdi:SG.GEN.PARL.ZS",
+                    ],
+                ),
+                "methane_nitrous" => (
+                    &["planetary_pulse"],
+                    &["noaa_gml:ch4_mm_gl", "noaa_gml:n2o_mm_gl"],
+                ),
+                other => panic!("unexpected wave5 channel {other}"),
+            };
+            assert_eq!(ch.collections, expected_collections, "{key} collections");
+            assert_eq!(ch.atlas_ids, expected_atlas_ids, "{key} atlas_ids");
+        }
+    }
+
+    #[test]
     fn commercial_ok_respects_readiness_restrictions() {
         let mut total_comm = 0;
         for ch in CHANNELS {
@@ -392,7 +456,7 @@ mod tests {
                 total_comm += 1;
             }
         }
-        assert_eq!(total_comm, 216);
+        assert_eq!(total_comm, 220);
 
         let ghg = *channel_by_key("ghg_forcing").expect("ghg_forcing");
         assert!(ghg.readiness_commercial_ok);

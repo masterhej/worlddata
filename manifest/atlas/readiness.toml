@@ -265,55 +265,61 @@ commercial_ok = true
 atlas_ids = ["wdi:PA.NUS.GDP.PLI", "wdi:PA.NUS.PRVT.PLI", "wdi:NY.GDP.PCAP.PP.KD", "wdi:NY.GNP.PCAP.PP.KD", "wdi:NY.GDP.DEFL.KD.ZG"]
 notes = "1990-2025 WDI bulk edition (CC BY 4.0) with constant 2021 international dollars"
 
-# --- Queued Candidate Families (R1 / R2) ---
+# --- Wave 5: Currents (Implemented) ---
 
 [[families]]
 id = "queue_eurostat_energy_prices"
-title = "Eurostat Household Electricity & Gas Prices (nrg_pc_204, nrg_pc_205)"
+title = "Eurostat Household & Non-Household Electricity and Gas Prices (nrg_pc_204, nrg_pc_202, nrg_pc_205)"
+channel = "energy_prices"
 provider = "eurostat"
 domain = "economy"
-wave = "wave5_candidate"
-status = "queued"
+wave = "currents"
+status = "implemented"
 grade = "R1"
 commercial_ok = true
-atlas_ids = ["eurostat:nrg_pc_204", "eurostat:nrg_pc_205"]
-notes = "Bi-annual taxes-included vs ex-tax tariffs in EUR/kWh; keep consumption bands separate"
+atlas_ids = ["eurostat:nrg_pc_204", "eurostat:nrg_pc_202", "eurostat:nrg_pc_205"]
+notes = "Half-yearly taxes-included vs ex-tax tariffs in nominal EUR/kWh; consumption bands remain separate"
 
 [[families]]
 id = "queue_eurostat_air_transport"
 title = "Eurostat Air Passenger Transport by Reporting Country (avia_paoc)"
+channel = "air_transport"
 provider = "eurostat"
 domain = "economy"
-wave = "wave5_candidate"
-status = "queued"
+wave = "currents"
+status = "implemented"
 grade = "R1"
 commercial_ok = true
 atlas_ids = ["eurostat:avia_paoc"]
-notes = "Monthly/quarterly passenger carriage with clean CC BY 4.0 Eurostat JSON-stat API"
+notes = "Quarterly passenger carriage in thousands across total, scheduled and non-scheduled services"
 
 [[families]]
 id = "queue_wdi_gender_labor"
-title = "World Bank WDI Gender Labor Participation & Schooling Parity"
+title = "World Bank WDI Gender Labor Participation, Schooling & Parliamentary Parity"
+channel = "gender_parity"
 provider = "world_bank_wdi"
 domain = "economy"
-wave = "wave5_candidate"
-status = "queued"
+wave = "currents"
+status = "implemented"
 grade = "R1"
 commercial_ok = true
-atlas_ids = ["wdi:SL.TLF.CACT.FE.ZS", "wdi:SL.TLF.CACT.MA.ZS", "wdi:SE.ENR.PRSC.FM.ZS"]
-notes = "Available inside pinned WDI bulk ZIP under CC BY 4.0; distinguish modeled ILO estimates from national surveys"
+atlas_ids = ["wdi:SL.TLF.CACT.FE.ZS", "wdi:SL.TLF.CACT.MA.ZS", "wdi:SL.TLF.CACT.FM.ZS", "wdi:SE.ENR.PRSC.FM.ZS", "wdi:SG.GEN.PARL.ZS"]
+notes = "Pinned WDI bulk ZIP under CC BY 4.0; modeled ILO labor estimates remain distinct from UIS schooling GPI and IPU parliament seats"
 
 [[families]]
 id = "queue_noaa_gml_ch4_n2o_global"
 title = "NOAA GML Global Mean Methane & Nitrous Oxide Mole Fractions"
+channel = "methane_nitrous"
 provider = "noaa_gml"
 domain = "earth"
-wave = "wave5_candidate"
-status = "queued"
+wave = "currents"
+status = "implemented"
 grade = "R1"
 commercial_ok = true
 atlas_ids = ["noaa_gml:ch4_mm_gl", "noaa_gml:n2o_mm_gl"]
 notes = "Public Domain global marine boundary layer monthly means via primary gml.noaa.gov HTTPS mirrors"
+
+# --- Queued Candidate Families (R2) ---
 
 [[families]]
 id = "queue_unhcr_displacement"

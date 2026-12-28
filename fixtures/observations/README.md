@@ -155,3 +155,31 @@ Append `--write` only when intentionally updating the checked-in edition outputs
 ```sh
 python3 tools/builders/observations/rebuild.py --edition pulse --write
 ```
+
+## Atlas Wave 5 — Currents
+
+The fifth observation edition (`currents`) adds four commercial-safe offline channels across European retail energy prices, European air passenger volume, global atmospheric methane and nitrous oxide, and global gender parity. The [input manifest](currents-inputs.sha256) hashes all seven consumed files, and existing `records.*`, `atlas.*`, `horizon.*`, `pulse.*`, `economic.*`, `flags.z`, `indicators.*`, and `prices.*` archives remain untouched.
+
+### Energy prices, aviation and atmospheric composition
+
+- **Retail Energy Prices (`energy_prices`).** Eurostat [`nrg_pc_204`](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=en), [`nrg_pc_202`](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=en) and [`nrg_pc_205`](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table?lang=en) (CC BY 4.0 / Eurostat Reuse Notice, completed semesters through 2025-S2, `EUR/kWh` on a shared scale). Household electricity uses band DC (2,500–4,999 kWh/year), household natural gas uses band D2 (20–199 GJ/year), and non-household electricity uses band IC (500–1,999 MWh/year), each with all taxes and levies included (`I_TAX`) and excluding taxes and levies (`X_TAX`). Prices are nominal rather than inflation-adjusted or PPP-converted, and selected bands represent consumer groups rather than economy-wide averages. Partial 2026-S1 data are excluded; breaks and withheld values stay blank while `e`, `p` and `i` qualifiers are preserved.
+- **Air Passenger Volume (`air_transport`).** Eurostat [`avia_paoc`](https://ec.europa.eu/eurostat/databrowser/view/avia_paoc/default/table?lang=en) (CC BY 4.0 / Eurostat Reuse Notice, completed quarters through 2025-Q4) reports commercial passengers carried in thousands (`k pax`) on a shared scale for total, scheduled and non-scheduled services by reporting country and EU aggregate. Counts are passenger movements rather than unique travelers; domestic flights can be counted at both ends, and scheduled plus non-scheduled need not equal total when schedule type is unknown. Breaks and withheld values stay blank while qualifiers are preserved.
+- **Methane & Nitrous Oxide (`methane_nitrous`).** NOAA Global Monitoring Laboratory global marine boundary layer monthly means for [methane](https://gml.noaa.gov/ccgg/trends_ch4/) and [nitrous oxide](https://gml.noaa.gov/ccgg/trends_n2o/) (Public Domain, CH4 1983-07 through 2025-12 and N2O 2001-01 through 2025-12, dry-air mole fraction `ppb`). Mean, deseasonalized trend and 1-sigma uncertainty use independent scales. Atmospheric mole fractions are distinct from radiative forcing (`W/m2`) and annual emissions; incomplete 2026 months are excluded and sentinel values at or below `-9.0` remain gaps.
+
+### Gender parity
+
+- **Gender Parity Atlas (`gender_parity`).** Five CC BY 4.0 [Currents WDI indicators](currents-series.md) (`SL.TLF.CACT.FE.ZS`, `SL.TLF.CACT.MA.ZS`, `SL.TLF.CACT.FM.ZS`, `SE.ENR.PRSC.FM.ZS` and `SG.GEN.PARL.ZS`, December 2026 WDI bulk edition, 1990–2025, packed into `currents-world.inc`, `currents-world.z` and `currents-world-flags.z`). Female and male labor-force participation and their ratio are modeled ILO estimates for ages 15+, distinct from UNESCO UIS primary/secondary school enrollment GPI (`1.0` is parity, below `1.0` favors boys and above `1.0` favors girls) and IPU women's seat share in single or lower parliamentary houses. Missing economy observations stay blank.
+
+### Rebuilding Currents
+
+Verify all seven input hashes in `currents-inputs.sha256` and all seven checked-in Currents archive outputs (`currents.inc`, `currents.z`, `currents-world.inc`, `currents-world.z`, `currents-world-flags.z`, `currents-series.md`, `currents-inputs.sha256`) without modifying files:
+
+```sh
+python3 tools/builders/observations/rebuild.py --edition currents
+```
+
+Append `--write` only when intentionally updating the checked-in edition outputs:
+
+```sh
+python3 tools/builders/observations/rebuild.py --edition currents --write
+```

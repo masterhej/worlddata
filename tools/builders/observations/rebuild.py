@@ -96,10 +96,28 @@ def edition_spec(edition):
             "pulse",
             "pulse-inputs.sha256",
         )
+    if edition == "currents":
+        from currents_books import CURRENTS
+
+        return (
+            ("currents_records", "currents_world"),
+            (
+                "currents.inc",
+                "currents.z",
+                "currents-world.inc",
+                "currents-world.z",
+                "currents-world-flags.z",
+                "currents-series.md",
+                "currents-inputs.sha256",
+            ),
+            CURRENTS,
+            "currents",
+            "currents-inputs.sha256",
+        )
     raise ValueError(f"Unknown edition {edition!r}")
 
 
-EDITIONS = ("records", "atlas", "horizon", "pulse")
+EDITIONS = ("records", "atlas", "horizon", "pulse", "currents")
 
 
 def main():
