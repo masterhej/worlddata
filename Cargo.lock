@@ -634,6 +634,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "worlddata-capi"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "serde",
+ "serde_json",
+ "sgp4",
+ "ureq",
+ "worlddata-assets",
+ "worlddata-catalog",
+ "worlddata-model",
+ "worlddata-sources",
+]
+
+[[package]]
 name = "worlddata-catalog"
 version = "0.1.0"
 dependencies = [

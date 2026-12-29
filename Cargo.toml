@@ -2,6 +2,7 @@
 resolver = "3"
 members = [
     "crates/worlddata-assets",
+    "crates/worlddata-capi",
     "crates/worlddata-catalog",
     "crates/worlddata-model",
     "crates/worlddata-sources",
