@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Normalized snapshot model (`wd_snapshot_t`) and presentation archetype routing
-//! shared across all 224 WorldData channels.
+//! shared across all WorldData channels.
 
 use crate::fixtures::CachedGrid;
 use crate::types::*;
@@ -317,6 +317,9 @@ pub fn default_archetype_and_shape(channel_key: &str) -> (u32, &'static str) {
         | "cosmic_impact"
         | "starfield" => (WD_ARCHETYPE_SCATTER_ASTRO, "Prism"),
         // 6: Market / Finance
+        "fiscal_balance" | "tax_receipts" | "treasury_debt" | "euro_exchange" => {
+            (WD_ARCHETYPE_MARKET_FINANCE, "Signal")
+        }
         "stocks"
         | "yield_curve"
         | "mempool_quarry"

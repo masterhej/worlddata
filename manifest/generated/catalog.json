@@ -933,6 +933,17 @@
       "lead": "health_spending",
       "order": 70,
       "aliases": "health spending out of pocket dependency ratio aging demography fertility r&d innovation startups business dynamics"
+    },
+    {
+      "id": "public_accounts",
+      "rust_ident": "PublicAccounts",
+      "label": "Public finance & exchange rates",
+      "parents": [
+        "transition"
+      ],
+      "lead": "fiscal_balance",
+      "order": 71,
+      "aliases": "public finance government budget deficit surplus tax receipts debt treasury euro exchange rates currency eurostat ecb"
     }
   ],
   "providers": [
@@ -987,6 +998,16 @@
       "commercial_note": "Commercial use permitted under Open Database License 1.0 / Database Contents License 1.0 with CRU UEA attribution and share-alike obligations for adapted databases"
     },
     {
+      "id": "ecb",
+      "name": "European Central Bank (ECB)",
+      "url": "https://data.ecb.europa.eu/data/datasets/EXR",
+      "license": "ESCB public statistics reuse policy",
+      "attribution": "Source: ECB statistics. Euro foreign exchange reference rates and effective exchange rate indices from EXR, accessed 2026-12-31.",
+      "commercial_ok": true,
+      "commercial_tier": "open",
+      "commercial_note": "The ESCB permits free commercial reuse of official ECB statistics. Retain the source credit, original series identifiers and titles. Keep statistics and metadata unmodified and exclude third-party data. See https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html"
+    },
+    {
       "id": "eccc_ukea_usda",
       "name": "ECCC, UK Environment Agency, Greater Wellington & USDA",
       "url": "https://open.canada.ca/",
@@ -1001,10 +1022,10 @@
       "name": "Eurostat Official European Statistics",
       "url": "https://ec.europa.eu/eurostat",
       "license": "CC BY 4.0 / Eurostat Reuse Notice",
-      "attribution": "European economic, demographic, energy, housing and transport statistics via Eurostat",
+      "attribution": "Eurostat / European Union. European economic, demographic, energy, housing and transport statistics. General government selections (S13, PC_GDP, 1995-2025) accessed 2026-12-31 from gov_10dd_edpt1 (https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=en) and gov_10a_taxag (https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en). Eurostat bears no responsibility for these selections or adaptations.",
       "commercial_ok": true,
       "commercial_tier": "open",
-      "commercial_note": "CC BY 4.0 official EU statistics; retain Eurostat attribution"
+      "commercial_note": "Retain Eurostat attribution, dataset links and access dates. Identify adaptations under CC BY 4.0 and the Eurostat reuse notice at https://ec.europa.eu/eurostat/help/copyright-notice"
     },
     {
       "id": "faostat",
@@ -1301,10 +1322,10 @@
       "name": "U.S. Department of the Treasury",
       "url": "https://home.treasury.gov/",
       "license": "U.S. Government Public Domain",
-      "attribution": "Daily Treasury par yield curve rates XML feed",
+      "attribution": "Daily Treasury par yield curve rates XML feed and Bureau of the Fiscal Service, Debt to the Penny (monthly selections in USD billions, accessed 2026-12-31)",
       "commercial_ok": true,
       "commercial_tier": "open",
-      "commercial_note": "U.S. Federal Public Domain data; commercial use permitted"
+      "commercial_note": "U.S. federal public domain data. Treasury Fiscal Data permits commercial reuse and redistribution under https://fiscaldata.treasury.gov/api-documentation/"
     },
     {
       "id": "user_probe",
@@ -2340,8 +2361,11 @@
       "mapped": true,
       "requires_key": false,
       "provider": "noaa_coops_ndbc",
-      "aliases": "river water stage network potomac dc usgs nwps little falls flood flow discharge",
-      "description": "Follow nine gauges from Williamsport through Washington into the tidal Potomac"
+      "aliases": "river water stage network potomac dc usgs nwps little falls flood flow discharge NOAA Williamsport",
+      "description": "Follow nine gauges from Williamsport through Washington into the tidal Potomac",
+      "measurement_note": "Stage in feet (ft) refers to each gauge's local zero. Flow is in thousands of cubic feet per second (kcfs). The archive contains observations only and excludes forecasts.",
+      "reference_period": "2026-11-24 through 2026-12-22 hourly UTC, except Williamsport at 11 UTC daily",
+      "source_edition": "NOAA National Water Prediction Service (NWPS) observed stage and flow"
     },
     {
       "key": "waterway_levels",
@@ -2624,8 +2648,11 @@
       "mapped": true,
       "requires_key": false,
       "provider": "noaa_ncei",
-      "aliases": "coral heat great barrier reef bleaching warning hot spot degree heating week DHW SST Hawaii Puerto Rico",
-      "description": "Read observed heat stress and alert codes for six Pacific, Caribbean and Atlantic reef regions"
+      "aliases": "coral heat great barrier reef bleaching warning hot spot degree heating week DHW SST Hawaii Puerto Rico NOAA Coral Reef Watch CRW",
+      "description": "Read observed heat stress and alert codes for six Pacific, Caribbean and Atlantic reef regions",
+      "measurement_note": "Satellite degree heating weeks (deg C wk) measure accumulated heat stress. Temperatures use deg C. The seven-day maximum alert code indicates bleaching risk. These data contain no coral counts or mortality measurements.",
+      "reference_period": "2020-2025 daily",
+      "source_edition": "NOAA Coral Reef Watch regional virtual stations"
     },
     {
       "key": "lake_seasons",
@@ -3766,8 +3793,11 @@
       "mapped": true,
       "requires_key": false,
       "provider": "neso_eia_grid",
-      "aliases": "energy grid electricity solar wind germany britain france regional storage battery carbon generation gas",
-      "description": "Trace the same week of output and storage in Britain, Germany and twelve French regions"
+      "aliases": "energy grid electricity solar wind germany britain france regional storage battery carbon generation gas SMARD Bundesnetzagentur RTE NESO",
+      "description": "Trace the same week of output and storage in Britain, Germany and twelve French regions",
+      "measurement_note": "Germany's SMARD series measure energy in MWh per quarter-hour. British and French series in MW measure power. British mix percentages show each source's share of generation.",
+      "reference_period": "14-20 July 2025 UTC",
+      "source_edition": "Bundesnetzagentur / SMARD, NESO, Carbon Intensity and RTE / ODRÉ (July 2025)"
     },
     {
       "key": "crop_harvest",
@@ -3813,8 +3843,11 @@
       "mapped": true,
       "requires_key": false,
       "provider": "world_bank_wdi",
-      "aliases": "world bank wdi travel tourism visitors historical arrivals departures receipts traveler",
-      "description": "Compare historical UN Tourism visits and spending through 2020"
+      "aliases": "world bank wdi travel tourism visitors historical arrivals departures receipts traveler UN Tourism trips",
+      "description": "Compare historical UN Tourism visits and spending through 2020",
+      "measurement_note": "Arrivals count visits and departures count trips. Repeat trips can raise counts above the number of unique people. Receipts and spending use USD. The percentage series show receipts as a share of exports and spending as a share of imports. National methods vary and missing years stay blank.",
+      "reference_period": "1995-2020 annual where reported",
+      "source_edition": "UN Tourism / World Bank World Development Indicators (2026-12-16)"
     },
     {
       "key": "daylight",
@@ -3975,7 +4008,10 @@
       "requires_key": false,
       "provider": "eurostat",
       "aliases": "eurostat material reuse waste circular recovery recycling environment municipal resources europe",
-      "description": "Trace circular material use alongside municipal recycling with each denominator kept separate"
+      "description": "Trace circular material use alongside municipal recycling with each denominator kept separate",
+      "measurement_note": "Circular material use measures recovered materials as a share of total material inputs. The municipal waste recycling rate measures the share of municipal waste generated that is recycled. The two percentages have different denominators.",
+      "reference_period": "2010-2025 circular material use and 2000-2024 municipal recycling, annual where reported",
+      "source_edition": "Eurostat sdg_12_41 and sdg_11_60"
     },
     {
       "key": "population_flows",
@@ -4112,7 +4148,10 @@
       "requires_key": false,
       "provider": "world_bank_wdi",
       "aliases": "world bank wdi government budget spending debt expense revenue tax fiscal deficit surplus net lending",
-      "description": "Read central government finances as shares of output or revenue"
+      "description": "Read central government finances as shares of output or revenue",
+      "measurement_note": "WDI central government coverage varies by economy and differs from Eurostat general government (S13). Net lending (+) or borrowing (-) is an annual flow. Debt is a stock at period end. Tax revenue excludes social contributions. Interest payments use revenue as the denominator and the other indicators use GDP.",
+      "reference_period": "1990-2025 annual where reported",
+      "source_edition": "World Bank WDI (Dec 2026)"
     },
     {
       "key": "income_finance",
@@ -4132,7 +4171,10 @@
       "requires_key": false,
       "provider": "world_bank_wdi",
       "aliases": "world bank wdi national income GNI reserve imports gold official development assistance aid external debt service",
-      "description": "Compare national income, reserve cover, external debt service and development assistance"
+      "description": "Compare national income, reserve cover, external debt service and development assistance",
+      "measurement_note": "External debt service measures the annual flow of principal and interest payments as a percentage of GNI. The outstanding debt stock measures the amount still owed at a point in time.",
+      "reference_period": "1990-2025 annual where reported",
+      "source_edition": "World Bank WDI (Dec 2026)"
     },
     {
       "key": "goods_trade",
@@ -4608,6 +4650,113 @@
       ]
     },
     {
+      "key": "fiscal_balance",
+      "rust_ident": "FiscalBalance",
+      "title": "FISCAL BALANCE & DEBT",
+      "short": "FISCAL",
+      "domain": "economy",
+      "collections": [
+        "public_accounts"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 830,
+      "cadence": "static_archive",
+      "mapped": false,
+      "requires_key": false,
+      "provider": "eurostat",
+      "aliases": "eurostat eu general government budget deficit surplus net lending borrowing consolidated gross debt gdp edp s13 b9 gd gov_10dd_edpt1",
+      "description": "Compare annual general government balances and year-end debt as shares of GDP for the EU and reporting countries",
+      "measurement_note": "General government (S13) covers more than the WDI central government series. The balance (B9) is an annual flow of net lending (+) or borrowing (-). Consolidated gross debt (GD) is a year-end stock. Both use % of GDP (PC_GDP) on separate scales. EU denotes EU27_2020. Breaks and withheld values leave gaps. Flags mark estimated (e), provisional (p) and imputed (i) values.",
+      "reference_period": "1995-2025 annual",
+      "source_edition": "Eurostat gov_10dd_edpt1 (2026-10-21), accessed 2026-12-31",
+      "atlas_ids": [
+        "eurostat:gov_10dd_edpt1"
+      ]
+    },
+    {
+      "key": "tax_receipts",
+      "rust_ident": "TaxReceipts",
+      "title": "TAX RECEIPTS",
+      "short": "TAX",
+      "domain": "economy",
+      "collections": [
+        "public_accounts"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 840,
+      "cadence": "static_archive",
+      "mapped": false,
+      "requires_key": false,
+      "provider": "eurostat",
+      "aliases": "eurostat eu esa general government taxes revenue compulsory social contributions production imports income wealth capital gdp s13 d2 d5 d91 gov_10a_taxag",
+      "description": "Compare annual tax receipts with and without compulsory social contributions for the EU and reporting countries",
+      "measurement_note": "Eurostat ESA general government (S13) receipts use % of GDP (PC_GDP). Total taxes (D2_D5_D91) include production and import taxes (D2), current taxes on income and wealth (D5) and capital taxes (D91). The broader total includes compulsory social contributions net of uncollectible amounts. These aggregates overlap. Avoid adding them or interpreting GDP ratios as composition shares or statutory tax rates. EU denotes EU27_2020. Breaks and withheld values leave gaps. Flags mark estimated (e), provisional (p) and imputed (i) values.",
+      "reference_period": "1995-2025 annual",
+      "source_edition": "Eurostat gov_10a_taxag (2026-11-05), accessed 2026-12-31",
+      "atlas_ids": [
+        "eurostat:gov_10a_taxag"
+      ]
+    },
+    {
+      "key": "treasury_debt",
+      "rust_ident": "TreasuryDebt",
+      "title": "US TREASURY DEBT",
+      "short": "US DEBT",
+      "domain": "economy",
+      "collections": [
+        "public_accounts"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 850,
+      "cadence": "static_archive",
+      "mapped": false,
+      "requires_key": false,
+      "provider": "us_treasury",
+      "aliases": "us treasury fiscal service debt to the penny federal national public outstanding intragovernmental holdings usd debt_to_penny",
+      "description": "Track monthly US public debt outstanding, debt held by the public and intragovernmental holdings",
+      "measurement_note": "Debt stocks in nominal USD billions use the last reported day of each calendar month. Total public debt outstanding includes debt held by the public and intragovernmental holdings. Unavailable components remain missing. These balances are distinct from annual borrowing flows and Treasury yield curve rates.",
+      "reference_period": "2000-01 to 2025-12 monthly",
+      "source_edition": "US Treasury Bureau of the Fiscal Service, Debt to the Penny, accessed 2026-12-31",
+      "atlas_ids": [
+        "treasury:debt_to_penny"
+      ]
+    },
+    {
+      "key": "euro_exchange",
+      "rust_ident": "EuroExchange",
+      "title": "EURO EXCHANGE RATES",
+      "short": "EUR FX",
+      "domain": "economy",
+      "collections": [
+        "public_accounts"
+      ],
+      "source": "archive",
+      "tier": "archive_deep",
+      "rank": 860,
+      "cadence": "static_archive",
+      "mapped": false,
+      "requires_key": false,
+      "provider": "ecb",
+      "aliases": "ecb exr euro eur foreign currency fx exchange rates nominal real effective eer-40 neer reer cpi bilateral usd gbp jpy chf cad aud",
+      "description": "Explore monthly average euro effective exchange rate indices and bilateral quotes for six currencies",
+      "measurement_note": "The ECB publishes monthly average levels. EER-40 shows nominal and CPI-deflated real effective exchange rate indices (1999 Q1=100). Each bilateral series quotes units of USD, GBP, JPY, CHF, CAD or AUD per EUR. Keep the published direction and base unchanged. Monthly averages differ from percentage changes, end-of-month prices and purchasing power parities (PPP).",
+      "reference_period": "1999-01 to 2025-12 monthly averages",
+      "source_edition": "Source: ECB statistics, EXR, accessed 2026-12-31",
+      "atlas_ids": [
+        "ecb:EXR.M.E03.EUR.EN00.A",
+        "ecb:EXR.M.E03.EUR.ERC0.A",
+        "ecb:EXR.M.USD.EUR.SP00.A",
+        "ecb:EXR.M.GBP.EUR.SP00.A",
+        "ecb:EXR.M.JPY.EUR.SP00.A",
+        "ecb:EXR.M.CHF.EUR.SP00.A",
+        "ecb:EXR.M.CAD.EUR.SP00.A",
+        "ecb:EXR.M.AUD.EUR.SP00.A"
+      ]
+    },
+    {
       "key": "socket_matrix",
       "rust_ident": "SocketMatrix",
       "title": "SOCKET MATRIX",
@@ -4896,8 +5045,11 @@
       "mapped": true,
       "requires_key": false,
       "provider": "usgs_smithsonian",
-      "aliases": "quake earthquakes seismic tectonic plate fault",
-      "description": "Earthquakes, active & subsea volcanoes, tectonic plate shifts"
+      "aliases": "quake earthquakes seismic tectonic plate fault USGS HANS volcano",
+      "description": "Earthquakes, active & subsea volcanoes, tectonic plate shifts",
+      "measurement_note": "Earthquake magnitude describes event size on the reported scale. Local shaking intensity and damage vary by site. USGS HANS alert levels and aviation color codes describe elevated volcanic activity separately.",
+      "reference_period": "Past day (M2.5+) and past week (M4.5+) for earthquakes, current volcano reports",
+      "source_edition": "USGS earthquake summaries and HANS / NASA EONET / GDACS / PB2002"
     },
     {
       "key": "global_threats",
@@ -5089,9 +5241,9 @@
       "mapped": true,
       "requires_key": false,
       "provider": "open_meteo",
-      "aliases": "air quality smog aqi particles pm25",
+      "aliases": "air quality smog aqi particles pm25 pm10 CAMS",
       "description": "Modeled air pollution: US AQI and particles",
-      "measurement_note": "CAMS ENSEMBLE modeled gridded particulate concentrations (PM2.5 and PM10 in ug/m3) and derived US AQI differ from local regulatory ground monitors; Open-Meteo hosted API is non-commercial.",
+      "measurement_note": "CAMS ENSEMBLE modeled gridded particulate mass concentrations (PM2.5 and PM10 in ug/m3) and the derived dimensionless US AQI differ from local regulatory ground monitor readings. The Open-Meteo hosted API is non-commercial.",
       "reference_period": "Hourly live model forecast",
       "source_edition": "Open-Meteo / CAMS ENSEMBLE",
       "atlas_ids": [

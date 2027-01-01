@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Comprehensive C-ABI integration test suite verifying catalog metadata,
 //! vector maps, global places + Haversine search, MOLA & Saturn UVIS binary
-//! fixtures, 2D grid fixtures, host telemetry, and 100% 224/224 channel
-//! snapshot coverage in `WD_MODE_DEMO`.
+//! fixtures, 2D grid fixtures, host telemetry, and snapshot coverage for
+//! every channel in `WD_MODE_DEMO`.
 
 use std::ffi::{CStr, CString};
 use worlddata_capi::types::*;
@@ -21,9 +21,9 @@ fn catalog_counts_search_and_metadata_match_manifest() {
     assert_eq!(wd_abi_version(), 1);
     assert_eq!(wd_domain_count(), 7);
     assert_eq!(wd_topic_count(), 15);
-    assert_eq!(wd_collection_count(), 70);
-    assert_eq!(wd_provider_count(), 43);
-    assert_eq!(wd_channel_count(), 224);
+    assert_eq!(wd_collection_count(), 71);
+    assert_eq!(wd_provider_count(), 44);
+    assert_eq!(wd_channel_count(), 228);
 
     unsafe {
         let mut dom = std::mem::zeroed::<WdDomain>();
@@ -54,7 +54,7 @@ fn catalog_counts_search_and_metadata_match_manifest() {
         assert_eq!(ch.tier, WD_TIER_FLAGSHIP);
         assert_eq!(ch.commercial_ok, 1);
 
-        // Search all 224 in Logical order
+        // Search the full catalog in logical order
         let mut indices = vec![0u32; 256];
         let empty = CString::new("").unwrap();
         let count = wd_channel_search(
@@ -64,13 +64,13 @@ fn catalog_counts_search_and_metadata_match_manifest() {
             indices.as_mut_ptr(),
             indices.len() as u32,
         );
-        assert_eq!(count, 224);
+        assert_eq!(count, 228);
 
         // First logical channel must be `globe`
         assert_eq!(wd_channel_get(indices[0], &mut ch), WD_OK);
         assert_eq!(cstr_to_string(ch.key), "globe");
 
-        // Commercial-only filter must yield 220 channels
+        // Commercial-only filter
         let comm_count = wd_channel_search_ex(
             empty.as_ptr(),
             WD_FACET_ALL,
@@ -79,7 +79,34 @@ fn catalog_counts_search_and_metadata_match_manifest() {
             indices.as_mut_ptr(),
             indices.len() as u32,
         );
-        assert_eq!(comm_count, 220);
+        assert_eq!(comm_count, 224);
+
+        let exchange_ids = concat!(
+            "ecb:EXR.M.E03.EUR.EN00.A,ecb:EXR.M.E03.EUR.ERC0.A,",
+            "ecb:EXR.M.USD.EUR.SP00.A,ecb:EXR.M.GBP.EUR.SP00.A,",
+            "ecb:EXR.M.JPY.EUR.SP00.A,ecb:EXR.M.CHF.EUR.SP00.A,",
+            "ecb:EXR.M.CAD.EUR.SP00.A,ecb:EXR.M.AUD.EUR.SP00.A"
+        );
+        for (key, provider, ids) in [
+            ("fiscal_balance", "eurostat", "eurostat:gov_10dd_edpt1"),
+            ("tax_receipts", "eurostat", "eurostat:gov_10a_taxag"),
+            ("treasury_debt", "us_treasury", "treasury:debt_to_penny"),
+            ("euro_exchange", "ecb", exchange_ids),
+        ] {
+            let key = CString::new(key).unwrap();
+            let idx = u32::try_from(wd_channel_find(key.as_ptr())).unwrap();
+            assert!(indices[..comm_count as usize].contains(&idx));
+            assert_eq!(wd_channel_get(idx, &mut ch), WD_OK);
+            assert_eq!(cstr_to_string(ch.primary_collection), "public_accounts");
+            assert_eq!(ch.source_kind, WD_SOURCE_ARCHIVE);
+            assert_eq!(cstr_to_string(ch.source_badge), "ARCH");
+            assert_eq!(ch.tier, WD_TIER_ARCHIVE_DEEP);
+            assert_eq!((ch.mapped, ch.requires_key, ch.commercial_ok), (0, 0, 1));
+            assert_eq!(cstr_to_string(ch.provider_id), provider);
+            assert_eq!(cstr_to_string(ch.atlas_ids_csv), ids);
+            assert!(cstr_to_string(ch.provider_attribution).contains("2026-12-31"));
+            assert!(!cstr_to_string(ch.measurement_note).is_empty());
+        }
 
         // Keyword search
         let q_mola = CString::new("mola").unwrap();
@@ -239,7 +266,311 @@ fn flagship_mola_saturn_uvis_and_2d_grid_fixtures_decode_cleanly() {
 }
 
 #[test]
-fn all_224_channels_return_rich_valid_snapshots_and_host_metrics_in_demo_mode() {
+fn missing_observation_book_returns_error_without_demo_data() {
+    // Isolate both the fixture directory override and the process-wide book cache.
+    if std::env::var("WORLDDATA_FIXTURES_DIR").as_deref() != Ok(".") {
+        let status = std::process::Command::new(std::env::current_exe().unwrap())
+            .args([
+                "--exact",
+                "missing_observation_book_returns_error_without_demo_data",
+            ])
+            .env("WORLDDATA_FIXTURES_DIR", ".")
+            .status()
+            .unwrap();
+        assert!(status.success());
+        return;
+    }
+
+    unsafe {
+        let engine = wd_engine_create(std::ptr::null());
+        assert!(!engine.is_null());
+        for key in [c"tax_receipts", c"argo_profiles"] {
+            let snap = wd_channel_snapshot_acquire(engine, key.as_ptr(), 0, 0);
+            assert!(!snap.is_null());
+            let mut meta = std::mem::zeroed::<WdSnapshotMeta>();
+            assert_eq!(wd_snapshot_meta(snap, &mut meta), WD_OK);
+            assert_eq!(cstr_to_string(meta.status_badge), "ERR");
+            let message = cstr_to_string(meta.error_msg);
+            assert!(message.contains("observation archive"));
+            assert!(message.contains(key.to_str().unwrap()));
+            assert_eq!(cstr_to_string(wd_snapshot_line(snap, 0)), message);
+            assert_eq!(meta.series_count, 0);
+            assert_eq!(meta.marker_count, 0);
+            assert!(meta.grid_vals.is_null());
+            wd_snapshot_release(snap);
+        }
+        wd_engine_destroy(engine);
+    }
+}
+
+#[test]
+fn balances_archive_preserves_source_values_dates_and_places() {
+    unsafe {
+        let engine = wd_engine_create(std::ptr::null());
+        assert!(!engine.is_null());
+        wd_engine_set_commercial_only(engine, 1);
+
+        // Check each series against its own dates, including gaps in the reporting period.
+        let check_page = |key: &CStr,
+                          query: &CStr,
+                          id: &str,
+                          credit: &str,
+                          axis: &str,
+                          unit: &str,
+                          expected: &[(&str, &[f64], f64, f64)]| {
+            let mut hit = 0;
+            assert_eq!(
+                wd_place_search(key.as_ptr(), query.as_ptr(), &mut hit, 1),
+                1
+            );
+            let mut place = std::mem::zeroed::<WdPlace>();
+            assert_eq!(wd_place_get(hit, &mut place), WD_OK);
+            assert_eq!(cstr_to_string(place.channel_key), key.to_str().unwrap());
+            assert_eq!(cstr_to_string(place.id), id);
+            let idx = if query.is_empty() {
+                assert_eq!(place.channel_place_index, 0);
+                0
+            } else {
+                assert!(place.channel_place_index > 0);
+                i32::try_from(hit).unwrap()
+            };
+            let snap = wd_channel_snapshot_acquire(engine, key.as_ptr(), idx, 0);
+            assert!(!snap.is_null(), "{key:?} {id}");
+            let mut meta = std::mem::zeroed::<WdSnapshotMeta>();
+            assert_eq!(wd_snapshot_meta(snap, &mut meta), WD_OK);
+            assert_eq!(cstr_to_string(meta.channel_key), key.to_str().unwrap());
+            assert_eq!(cstr_to_string(meta.status_badge), "ARCHIVE");
+            assert!(cstr_to_string(meta.error_msg).is_empty());
+            assert_eq!(meta.archetype, WD_ARCHETYPE_MARKET_FINANCE);
+            assert_eq!(cstr_to_string(meta.shape), "Signal");
+            assert_eq!(meta.marker_count, 0);
+            assert_eq!(meta.series_count as usize, expected.len());
+            let label = cstr_to_string(meta.source_label);
+            assert!(label.ends_with(&format!(" // {}", cstr_to_string(place.name))));
+            let lines: Vec<_> = (0..meta.line_count)
+                .map(|i| cstr_to_string(wd_snapshot_line(snap, i)))
+                .collect();
+            assert!(lines[0].ends_with(&format!("({id})")));
+            assert!(lines[1].starts_with(credit));
+            assert!(lines.iter().any(|line| line == axis));
+            if unit.ends_with("/EUR") {
+                assert!(lines[2].contains(&format!("EXR.M.{id}.EUR.SP00.A")));
+            }
+
+            let mut view = std::mem::zeroed::<WdSeriesView>();
+            for (i, &(name, dates, first, last)) in expected.iter().enumerate() {
+                assert_eq!(wd_snapshot_series(snap, i as u32, &mut view), WD_OK);
+                assert_eq!(cstr_to_string(view.name), name);
+                assert_eq!(cstr_to_string(view.unit), unit);
+                assert_eq!(view.count as usize, dates.len());
+                assert!(!view.x.is_null() && !view.y.is_null());
+                let xs = std::slice::from_raw_parts(view.x, dates.len());
+                let ys = std::slice::from_raw_parts(view.y, dates.len());
+                assert_eq!(xs, dates, "{name} ({id})");
+                assert!((ys[0] - first).abs() < 1e-10, "{name} ({id})");
+                assert!((ys[ys.len() - 1] - last).abs() < 1e-10, "{name} ({id})");
+                assert_eq!(view.latest_y, ys[ys.len() - 1]);
+                let date = if unit == "% GDP" { "2025" } else { "2025-12" };
+                let value = format!(
+                    "{name}: {last:.3} {unit} ({date}, {} valid readings)",
+                    dates.len()
+                );
+                assert!(lines.contains(&value), "{id} missing {value}");
+                if id == "DE" && i == 0 {
+                    assert!(view.min_y < 0.0 && view.max_y > 0.0);
+                }
+            }
+            assert_eq!(
+                wd_snapshot_series(snap, meta.series_count, &mut view),
+                WD_ERR
+            );
+            assert!(wd_snapshot_line(snap, meta.line_count).is_null());
+            wd_snapshot_release(snap);
+            lines
+        };
+
+        let years: Vec<_> = (1995..=2025).map(f64::from).collect();
+        let annual = "Axis: Year (1995 .. 2025, 31 samples)";
+        let fiscal = "Eurostat / European Union / gov_10dd_edpt1";
+        let balance = "Net lending (+) / borrowing (-)";
+        let debt = "Consolidated gross debt";
+        check_page(
+            c"fiscal_balance",
+            c"",
+            "EU",
+            fiscal,
+            annual,
+            "% GDP",
+            &[
+                (balance, &years[2..], -3.0, -3.1),
+                (debt, &years[5..], 66.6, 81.5),
+            ],
+        );
+        check_page(
+            c"fiscal_balance",
+            c"Germany",
+            "DE",
+            fiscal,
+            annual,
+            "% GDP",
+            &[(balance, &years, -9.4, -2.9), (debt, &years, 54.9, 62.8)],
+        );
+        check_page(
+            c"tax_receipts",
+            c"",
+            "EU",
+            "Eurostat / European Union / gov_10a_taxag",
+            annual,
+            "% GDP",
+            &[
+                ("Total tax receipts", &years, 24.6, 26.3),
+                ("Taxes + compulsory contributions (net)", &years, 38.8, 39.6),
+                ("Production and import taxes", &years, 12.5, 12.8),
+                ("Current income, wealth and other taxes", &years, 11.8, 13.2),
+                ("Capital taxes", &years, 0.2, 0.3),
+            ],
+        );
+
+        // Monthly coordinates count from January of year zero. September 2000
+        // is the only component reading before September 2001. January 2003 is missing.
+        let months: Vec<_> = (1999 * 12..2026 * 12).map(f64::from).collect();
+        let components: Vec<_> = (2000 * 12..2026 * 12)
+            .filter(|&m| (m == 2000 * 12 + 8 || m >= 2001 * 12 + 8) && m != 2003 * 12)
+            .map(f64::from)
+            .collect();
+        assert_eq!(components.len(), 292);
+        check_page(
+            c"treasury_debt",
+            c"",
+            "US",
+            "US Treasury / Bureau of the Fiscal Service, Debt to the Penny",
+            "Axis: Month (2000-01 .. 2025-12, 312 samples)",
+            "USD bn",
+            &[
+                (
+                    "Total Public Debt Outstanding",
+                    &months[12..],
+                    5_711_285_168_951.46 / 1e9,
+                    38_514_009_184_232.72 / 1e9,
+                ),
+                (
+                    "Debt Held by the Public",
+                    &components,
+                    3405.3034902212,
+                    30846.71653621326,
+                ),
+                (
+                    "Intragovernmental Holdings",
+                    &components,
+                    2268.87471966566,
+                    7667.29264801946,
+                ),
+            ],
+        );
+
+        let ecb = "Source: ECB statistics";
+        let monthly = "Axis: Month (1999-01 .. 2025-12, 324 samples)";
+        let lines = check_page(
+            c"euro_exchange",
+            c"",
+            "EER-40",
+            ecb,
+            monthly,
+            "1999 Q1=100",
+            &[
+                ("Nominal EER-40", &months, 101.6389, 131.1365),
+                ("Real EER-40 (CPI)", &months, 101.7203, 98.0703),
+            ],
+        );
+        let provisional: Vec<_> = lines
+            .iter()
+            .filter(|l| l.contains("provisional (p)"))
+            .collect();
+        assert_eq!(provisional, ["Real EER-40 (CPI) — provisional (p) 2025-10"]);
+        for (currency, first, last) in [
+            ("USD", 1.16078, 1.1708714285714283),
+            ("GBP", 0.7029125, 0.875),
+            ("JPY", 131.3485, 182.49714285714285),
+            ("CHF", 1.605495, 0.9331619047619047),
+            ("CAD", 1.76461, 1.6168333333333336),
+            ("AUD", 1.83873, 1.7633619047619047),
+        ] {
+            let query = CString::new(currency).unwrap();
+            check_page(
+                c"euro_exchange",
+                &query,
+                currency,
+                ecb,
+                monthly,
+                &format!("{currency}/EUR"),
+                &[(currency, &months, first, last)],
+            );
+        }
+        wd_engine_destroy(engine);
+    }
+}
+
+#[test]
+fn tax_receipts_date_qualifiers_and_values_across_gaps() {
+    unsafe {
+        let engine = wd_engine_create(std::ptr::null());
+        assert!(!engine.is_null());
+        let key = c"tax_receipts";
+        for (country, dates) in [
+            (c"Belgium", "2025"),
+            (c"Germany", "2023, 2024, 2025"),
+            (c"Sweden", ""),
+        ] {
+            let mut hit = 0;
+            assert_eq!(
+                wd_place_search(key.as_ptr(), country.as_ptr(), &mut hit, 1),
+                1
+            );
+            let snap =
+                wd_channel_snapshot_acquire(engine, key.as_ptr(), i32::try_from(hit).unwrap(), 0);
+            assert!(!snap.is_null());
+            let mut meta = std::mem::zeroed::<WdSnapshotMeta>();
+            assert_eq!(wd_snapshot_meta(snap, &mut meta), WD_OK);
+            assert_eq!(cstr_to_string(meta.status_badge), "ARCHIVE");
+            assert_eq!(meta.series_count, 5);
+            let lines: Vec<_> = (0..meta.line_count)
+                .map(|i| cstr_to_string(wd_snapshot_line(snap, i)))
+                .collect();
+            assert!(lines[0].starts_with(country.to_str().unwrap()));
+            let mut provisional = lines.iter().filter(|l| l.contains("provisional (p)"));
+            if country == c"Sweden" {
+                let mut view = std::mem::zeroed::<WdSeriesView>();
+                assert_eq!(wd_snapshot_series(snap, 4, &mut view), WD_OK);
+                assert_eq!(cstr_to_string(view.name), "Capital taxes");
+                assert_eq!(view.count, 20);
+                assert!(!view.x.is_null());
+                assert_eq!(*view.x.add(19), 2014.0);
+                assert_eq!(view.latest_y, 0.0);
+                assert!(
+                    lines
+                        .iter()
+                        .any(|l| l == "Capital taxes: 0.000 % GDP (2014, 20 valid readings)")
+                );
+            } else {
+                for i in 0..meta.series_count {
+                    let mut view = std::mem::zeroed::<WdSeriesView>();
+                    assert_eq!(wd_snapshot_series(snap, i, &mut view), WD_OK);
+                    let name = cstr_to_string(view.name);
+                    assert_eq!(
+                        provisional.next().unwrap(),
+                        &format!("{name} — provisional (p) {dates}")
+                    );
+                }
+            }
+            assert!(provisional.next().is_none());
+            wd_snapshot_release(snap);
+        }
+        wd_engine_destroy(engine);
+    }
+}
+
+#[test]
+fn all_channels_return_rich_valid_snapshots_and_host_metrics_in_demo_mode() {
     unsafe {
         let cfg = WdConfig {
             mode: WD_MODE_DEMO,
@@ -262,7 +593,7 @@ fn all_224_channels_return_rich_valid_snapshots_and_host_metrics_in_demo_mode() 
         assert!(!cstr_to_string(hm.hostname.as_ptr()).is_empty());
 
         let total = wd_channel_count();
-        assert_eq!(total, 224);
+        assert_eq!(total, 228);
 
         for idx in 0..total {
             let mut ch = std::mem::zeroed::<WdChannel>();

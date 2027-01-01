@@ -95,10 +95,10 @@ id = "us_treasury"
 name = "U.S. Department of the Treasury"
 url = "https://home.treasury.gov/"
 license = "U.S. Government Public Domain"
-attribution = "Daily Treasury par yield curve rates XML feed"
+attribution = "Daily Treasury par yield curve rates XML feed and Bureau of the Fiscal Service, Debt to the Penny (monthly selections in USD billions, accessed 2026-12-31)"
 commercial_ok = true
 commercial_tier = "open"
-commercial_note = "U.S. Federal Public Domain data; commercial use permitted"
+commercial_note = "U.S. federal public domain data. Treasury Fiscal Data permits commercial reuse and redistribution under https://fiscaldata.treasury.gov/api-documentation/"
 
 [[providers]]
 id = "usgs_smithsonian"
@@ -205,10 +205,20 @@ id = "eurostat"
 name = "Eurostat Official European Statistics"
 url = "https://ec.europa.eu/eurostat"
 license = "CC BY 4.0 / Eurostat Reuse Notice"
-attribution = "European economic, demographic, energy, housing and transport statistics via Eurostat"
+attribution = "Eurostat / European Union. European economic, demographic, energy, housing and transport statistics. General government selections (S13, PC_GDP, 1995-2025) accessed 2026-12-31 from gov_10dd_edpt1 (https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=en) and gov_10a_taxag (https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en). Eurostat bears no responsibility for these selections or adaptations."
 commercial_ok = true
 commercial_tier = "open"
-commercial_note = "CC BY 4.0 official EU statistics; retain Eurostat attribution"
+commercial_note = "Retain Eurostat attribution, dataset links and access dates. Identify adaptations under CC BY 4.0 and the Eurostat reuse notice at https://ec.europa.eu/eurostat/help/copyright-notice"
+
+[[providers]]
+id = "ecb"
+name = "European Central Bank (ECB)"
+url = "https://data.ecb.europa.eu/data/datasets/EXR"
+license = "ESCB public statistics reuse policy"
+attribution = "Source: ECB statistics. Euro foreign exchange reference rates and effective exchange rate indices from EXR, accessed 2026-12-31."
+commercial_ok = true
+commercial_tier = "open"
+commercial_note = "The ESCB permits free commercial reuse of official ECB statistics. Retain the source credit, original series identifiers and titles. Keep statistics and metadata unmodified and exclude third-party data. See https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html"
 
 [[providers]]
 id = "faostat"

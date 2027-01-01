@@ -30,7 +30,89 @@ class TestTriageAtlas(unittest.TestCase):
         self.assertEqual(len(triage_atlas.WAVE4_ANCHORS), 10)
         errors = triage_atlas.verify_wave4_anchors()
         self.assertEqual(errors, [])
-        self.assertEqual(len(self.governance["channels"]), 224)
+        self.assertEqual(len(self.governance["channels"]), 228)
+
+    def test_balances_readiness_and_exact_atlas_matches(self) -> None:
+        expected = {
+            "fiscal_balance": ["eurostat:gov_10dd_edpt1"],
+            "tax_receipts": ["eurostat:gov_10a_taxag"],
+            "treasury_debt": ["treasury:debt_to_penny"],
+            "euro_exchange": [
+                "ecb:EXR.M.E03.EUR.EN00.A",
+                "ecb:EXR.M.E03.EUR.ERC0.A",
+                "ecb:EXR.M.USD.EUR.SP00.A",
+                "ecb:EXR.M.GBP.EUR.SP00.A",
+                "ecb:EXR.M.JPY.EUR.SP00.A",
+                "ecb:EXR.M.CHF.EUR.SP00.A",
+                "ecb:EXR.M.CAD.EUR.SP00.A",
+                "ecb:EXR.M.AUD.EUR.SP00.A",
+            ],
+        }
+        families = self.governance["families"].values()
+        self.assertEqual(sum(f["status"] == "implemented" for f in families), 28)
+        balances = [f for f in families if f["wave"] == "balances"]
+        self.assertCountEqual([f["channel"] for f in balances], expected.keys())
+        for family in balances:
+            key = family["channel"]
+            channel = self.governance["channels"][key]
+            self.assertEqual(family["domain"], "economy")
+            self.assertEqual(family["status"], "implemented")
+            self.assertEqual(family["grade"], "R1")
+            self.assertIs(family["commercial_ok"], True)
+            self.assertEqual(family["provider"], channel["provider"])
+            self.assertEqual(family["atlas_ids"], expected[key])
+            self.assertEqual(channel["atlas_ids"], expected[key])
+            for atlas_id in expected[key]:
+                with self.subTest(atlas_id=atlas_id):
+                    result = triage_atlas.triage_record({"id": atlas_id}, self.governance)
+                    self.assertEqual(result["matched_channel"], key)
+                    self.assertEqual(result["status"], "implemented")
+                    self.assertTrue(result["commercial_ok"])
+        for other in ("ecb:EXR.M.NZD.EUR.SP00.A", "ecb:EXR.M.EUR.USD.SP00.A"):
+            result = triage_atlas.triage_record({"id": other}, self.governance)
+            self.assertIsNone(result["matched_channel"])
+            self.assertFalse(result["commercial_ok"])
+
+    def test_ecb_reuse_policy_is_provider_specific(self) -> None:
+        provider = self.governance["providers"]["ecb"]
+        policy = provider["license"]
+        self.assertEqual(policy, "ESCB public statistics reuse policy")
+        self.assertEqual(
+            validate_catalog.PROVIDER_OPEN_LICENSE_ALLOWLIST["ecb"], {policy.lower()}
+        )
+        self.assertEqual(
+            validate_catalog.classify_provider_license(policy, provider_id="ecb"),
+            (True, "provider_allowlist_commercial_ok"),
+        )
+        for pid in (None, "ecb ", "eurostat", "scientific_archives"):
+            self.assertFalse(validate_catalog.validate_provider_license(policy, provider_id=pid))
+        for license_text in (None, "ESCB", policy + " with exceptions", policy + " / CC BY-NC"):
+            self.assertFalse(
+                validate_catalog.provider_is_commercial_ok({**provider, "license": license_text})
+            )
+        self.assertFalse(triage_atlas.classify_license(policy)[0])
+        record = {"id": "ecb:EXR.M.USD.EUR.SP00.A", "license": policy, "commercial_ok": True}
+        self.assertFalse(triage_atlas.triage_record(record, self.governance)["commercial_ok"])
+
+        data = validate_catalog.load_all(validate_catalog.MANIFEST)
+        atlas = validate_catalog.load_atlas(validate_catalog.MANIFEST)
+        notice = validate_catalog.build_notice(data, atlas)
+        self.assertIn("Source: ECB statistics", notice)
+        self.assertIn(
+            "https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/"
+            "html/usage_policy.en.html",
+            notice,
+        )
+        self.assertIn("original series identifiers and titles", notice)
+        self.assertIn("statistics and metadata unmodified", notice)
+        self.assertIn("exclude third-party data", notice)
+        self.assertIn("https://ec.europa.eu/eurostat/help/copyright-notice", notice)
+        self.assertIn("https://fiscaldata.treasury.gov/api-documentation/", notice)
+
+        ecb = next(p for p in data["providers"] if p["id"] == "ecb")
+        ecb["license"] = policy + " / third-party terms"
+        self.assertTrue(any("Provider ecb cannot" in e for e in validate_catalog.validate(data)))
+        self.assertFalse(validate_catalog.effective_channel_commercial_map(data, atlas)["euro_exchange"])
 
     def test_governance_holds_and_exclusions_loaded(self) -> None:
         holds = self.governance["holds"]
@@ -267,7 +349,7 @@ class TestTriageAtlas(unittest.TestCase):
             self.assertEqual(rc, 0)
             payload = json.loads(buf.getvalue())
             self.assertEqual(payload["wave4_anchors_verified"], 10)
-            self.assertEqual(payload["total_channels"], 224)
+            self.assertEqual(payload["total_channels"], 228)
 
     def test_precedence_holds_exclusions_queued_and_non_commercial_before_keywords(self) -> None:
         # Non-commercial license (CC BY-NC) must NOT match an implemented channel via keywords.
@@ -3117,7 +3199,7 @@ class TestTriageAtlas(unittest.TestCase):
         base_buf = io.StringIO()
         with redirect_stdout(base_buf):
             validate_catalog.print_report(data, atlas)
-        self.assertIn("220/224 commercial_ok", base_buf.getvalue())
+        self.assertIn("224/228 commercial_ok", base_buf.getvalue())
 
         with tempfile.TemporaryDirectory() as tmp:
             tmp_manifest = Path(tmp) / "manifest"
@@ -3156,7 +3238,7 @@ class TestTriageAtlas(unittest.TestCase):
             rep_buf = io.StringIO()
             with redirect_stdout(rep_buf):
                 validate_catalog.print_report(data, vc_atlas)
-            self.assertIn("219/224 commercial_ok", rep_buf.getvalue())
+            self.assertIn("223/228 commercial_ok", rep_buf.getvalue())
 
             gov_nc = triage_atlas.load_governance(tmp_manifest)
             res_nc = triage_atlas.triage_record(
@@ -3192,7 +3274,7 @@ class TestTriageAtlas(unittest.TestCase):
             rep_buf = io.StringIO()
             with redirect_stdout(rep_buf):
                 validate_catalog.print_report(data, vc_atlas)
-            self.assertIn("219/224 commercial_ok", rep_buf.getvalue())
+            self.assertIn("223/228 commercial_ok", rep_buf.getvalue())
 
         # (d) Support '&' alongside 'and'/'or' in coordinated chemistry suffix and prefix negation.
         for idx, title in enumerate(
@@ -3550,10 +3632,10 @@ class TestTriageAtlas(unittest.TestCase):
     def test_fix42_national_open_portals_negated_keywords_and_snow_context(
         self,
     ) -> None:
-        # (a) national_open_portals provider (43 total), channel assignments, canonical licenses,
+        # (a) national_open_portals provider, channel assignments, canonical licenses,
         # and DATA_NOTICE.md contains all three national open licenses.
         providers = self.governance["providers"]
-        self.assertEqual(len(providers), 43)
+        self.assertEqual(len(providers), 44)
         portals = providers["national_open_portals"]
         self.assertTrue(portals["commercial_ok"])
         self.assertEqual(portals["commercial_tier"], "open")
@@ -3997,13 +4079,12 @@ class TestTriageAtlas(unittest.TestCase):
         self,
     ) -> None:
         # (a) Canonical fullmatch open-license classification in validate_catalog.py:
-        # - All 43 providers in providers.toml validate cleanly (38 commercial_ok=True pass,
-        #   5 commercial_ok=False fail provider_is_commercial_ok).
-        # - Non-data allowlisted provider strings remain rejected by triage_atlas.classify_license.
+        # - All providers in providers.toml validate according to their commercial_ok flag.
+        # - Provider-specific strings remain rejected by triage_atlas.classify_license.
         # - Qualified/unrecognized strings like "CC BY 4.0 - commercial use is prohibited" and
         #   "CC BY 4.0 - commercial use not permitted" fail closed in BOTH tools.
         providers = self.governance["providers"]
-        self.assertEqual(len(providers), 43)
+        self.assertEqual(len(providers), 44)
         for pid, prov in providers.items():
             if prov["commercial_ok"]:
                 self.assertTrue(

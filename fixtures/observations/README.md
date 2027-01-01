@@ -183,3 +183,27 @@ Append `--write` only when intentionally updating the checked-in edition outputs
 ```sh
 python3 tools/builders/observations/rebuild.py --edition currents --write
 ```
+
+## Atlas Wave 6 — Balances
+
+The four public finance and exchange rate channels use five files retrieved on 31 December 2026 UTC. The [input manifest](balances-inputs.sha256) identifies the exact extracts. Annual coordinates are calendar years. Monthly coordinates count months as `year * 12 + month - 1` and retain `YYYY-MM` labels.
+
+### European public accounts
+
+Source data come from Eurostat / European Union under the [Eurostat reuse notice](https://ec.europa.eu/eurostat/help/copyright-notice). Both selections cover general government (`S13`) annually from 1995 through 2025 as percentages of GDP (`PC_GDP`). The first place is the EU aggregate (`EU27_2020`, ID `EU`), followed by individual reporting countries. Missing readings, breaks and withheld observations leave gaps. Flags identify estimates (`e`), provisional values (`p`), both (`ep`) and imputations (`i`). Eurostat bears no responsibility for these selections and adaptations.
+
+- **Fiscal Balance (`fiscal_balance`)** uses [gov_10dd_edpt1](https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=en), updated 21 October 2026. The annual flow of net lending (+) or borrowing (−) (`B9`) and the year-end stock of consolidated gross debt (`GD`) have separate scales. Coverage differs from central government series in World Development Indicators. The EU balance begins in 1997 and debt begins in 2000.
+- **Tax Receipts (`tax_receipts`)** uses [gov_10a_taxag](https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en), updated 5 November 2026. Total tax receipts (`D2_D5_D91`) overlap with taxes plus compulsory social contributions after deducting amounts unlikely to be collected (`D2_D5_D91_D61_M_D611V_D612_M_M_D613V_D614_M_D995`). The other fields cover production and import taxes (`D2`), current taxes on income, wealth and related items (`D5`), and capital taxes (`D91`). Estonia has no reported `D91` series. All fields share a GDP scale. Adding the aggregates would double count receipts.
+
+### Monthly stocks and exchange rates
+
+- **Treasury Debt (`treasury_debt`)** uses the US Treasury Bureau of the Fiscal Service [Debt to the Penny](https://fiscaldata.treasury.gov/datasets/debt-to-the-penny/debt-to-the-penny) [API](https://fiscaldata.treasury.gov/api-documentation/). From 6,525 daily records, the archive selects the last reported date in each calendar month from January 2000 through December 2025. Total public debt outstanding, debt held by the public and intragovernmental holdings are stocks in nominal USD billions. All three fields use that day's report. Unavailable components remain blank, including January 2003.
+- **Euro Exchange (`euro_exchange`)** uses monthly averages from January 1999 through December 2025. Source: ECB statistics. The [nominal](https://data.ecb.europa.eu/data/datasets/EXR/EXR.M.E03.EUR.EN00.A) and [CPI-deflated real](https://data.ecb.europa.eu/data/datasets/EXR/EXR.M.E03.EUR.ERC0.A) EER-40 indices share the published 1999 Q1 = 100 base. Each [bilateral series](https://data.ecb.europa.eu/data/datasets/EXR) gives units of USD, GBP, JPY, CHF, CAD or AUD per euro (`EXR.M.<currency>.EUR.SP00.A`). Values retain the published precision, direction and base. Place notes show the original series titles and keys. Each packed series retains the ECB fields in `source_metadata` and the monthly `A` or `P` codes in `source_status`. A `p` marks ECB status `P` (provisional). See the [ESCB reuse policy](https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html).
+
+### Rebuilding Balances
+
+With the five pinned inputs in `target/atlas-dev/data/`, run the following command to compare `balances.inc`, `balances.z` and `balances-inputs.sha256` byte for byte. Append `--write` to replace those three files when updating this edition.
+
+```sh
+python3 tools/builders/observations/rebuild.py --edition balances
+```

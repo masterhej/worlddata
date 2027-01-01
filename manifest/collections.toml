@@ -629,3 +629,12 @@ parents = ["transition"]
 lead = "health_spending"
 order = 70
 aliases = "health spending out of pocket dependency ratio aging demography fertility r&d innovation startups business dynamics"
+
+[[collections]]
+id = "public_accounts"
+rust_ident = "PublicAccounts"
+label = "Public finance & exchange rates"
+parents = ["transition"]
+lead = "fiscal_balance"
+order = 71
+aliases = "public finance government budget deficit surplus tax receipts debt treasury euro exchange rates currency eurostat ecb"

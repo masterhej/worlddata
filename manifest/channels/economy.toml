@@ -446,8 +446,11 @@ cadence = "static_archive"
 mapped = true
 requires_key = false
 provider = "neso_eia_grid"
-aliases = "energy grid electricity solar wind germany britain france regional storage battery carbon generation gas"
+aliases = "energy grid electricity solar wind germany britain france regional storage battery carbon generation gas SMARD Bundesnetzagentur RTE NESO"
 description = "Trace the same week of output and storage in Britain, Germany and twelve French regions"
+measurement_note = "Germany's SMARD series measure energy in MWh per quarter-hour. British and French series in MW measure power. British mix percentages show each source's share of generation."
+reference_period = "14-20 July 2025 UTC"
+source_edition = "Bundesnetzagentur / SMARD, NESO, Carbon Intensity and RTE / ODRÉ (July 2025)"
 
 [[channels]]
 key = "crop_harvest"
@@ -484,8 +487,11 @@ cadence = "static_archive"
 mapped = true
 requires_key = false
 provider = "world_bank_wdi"
-aliases = "world bank wdi travel tourism visitors historical arrivals departures receipts traveler"
+aliases = "world bank wdi travel tourism visitors historical arrivals departures receipts traveler UN Tourism trips"
 description = "Compare historical UN Tourism visits and spending through 2020"
+measurement_note = "Arrivals count visits and departures count trips. Repeat trips can raise counts above the number of unique people. Receipts and spending use USD. The percentage series show receipts as a share of exports and spending as a share of imports. National methods vary and missing years stay blank."
+reference_period = "1995-2020 annual where reported"
+source_edition = "UN Tourism / World Bank World Development Indicators (2026-12-16)"
 
 [[channels]]
 key = "daylight"
@@ -622,6 +628,9 @@ requires_key = false
 provider = "eurostat"
 aliases = "eurostat material reuse waste circular recovery recycling environment municipal resources europe"
 description = "Trace circular material use alongside municipal recycling with each denominator kept separate"
+measurement_note = "Circular material use measures recovered materials as a share of total material inputs. The municipal waste recycling rate measures the share of municipal waste generated that is recycled. The two percentages have different denominators."
+reference_period = "2010-2025 circular material use and 2000-2024 municipal recycling, annual where reported"
+source_edition = "Eurostat sdg_12_41 and sdg_11_60"
 
 [[channels]]
 key = "population_flows"
@@ -741,6 +750,9 @@ requires_key = false
 provider = "world_bank_wdi"
 aliases = "world bank wdi government budget spending debt expense revenue tax fiscal deficit surplus net lending"
 description = "Read central government finances as shares of output or revenue"
+measurement_note = "WDI central government coverage varies by economy and differs from Eurostat general government (S13). Net lending (+) or borrowing (-) is an annual flow. Debt is a stock at period end. Tax revenue excludes social contributions. Interest payments use revenue as the denominator and the other indicators use GDP."
+reference_period = "1990-2025 annual where reported"
+source_edition = "World Bank WDI (Dec 2026)"
 
 [[channels]]
 key = "income_finance"
@@ -758,6 +770,9 @@ requires_key = false
 provider = "world_bank_wdi"
 aliases = "world bank wdi national income GNI reserve imports gold official development assistance aid external debt service"
 description = "Compare national income, reserve cover, external debt service and development assistance"
+measurement_note = "External debt service measures the annual flow of principal and interest payments as a percentage of GNI. The outstanding debt stock measures the amount still owed at a point in time."
+reference_period = "1990-2025 annual where reported"
+source_edition = "World Bank WDI (Dec 2026)"
 
 [[channels]]
 key = "goods_trade"
@@ -1137,3 +1152,96 @@ measurement_note = "Annual gender parity indicators use independent scales and s
 reference_period = "1990-2025 annual"
 source_edition = "World Bank WDI / ILO / UNESCO UIS / IPU (Dec 2026)"
 atlas_ids = ["wdi:SL.TLF.CACT.FE.ZS", "wdi:SL.TLF.CACT.MA.ZS", "wdi:SL.TLF.CACT.FM.ZS", "wdi:SE.ENR.PRSC.FM.ZS", "wdi:SG.GEN.PARL.ZS"]
+
+[[channels]]
+key = "fiscal_balance"
+rust_ident = "FiscalBalance"
+title = "FISCAL BALANCE & DEBT"
+short = "FISCAL"
+domain = "economy"
+collections = ["public_accounts"]
+source = "archive"
+tier = "archive_deep"
+rank = 830
+cadence = "static_archive"
+mapped = false
+requires_key = false
+provider = "eurostat"
+aliases = "eurostat eu general government budget deficit surplus net lending borrowing consolidated gross debt gdp edp s13 b9 gd gov_10dd_edpt1"
+description = "Compare annual general government balances and year-end debt as shares of GDP for the EU and reporting countries"
+measurement_note = "General government (S13) covers more than the WDI central government series. The balance (B9) is an annual flow of net lending (+) or borrowing (-). Consolidated gross debt (GD) is a year-end stock. Both use % of GDP (PC_GDP) on separate scales. EU denotes EU27_2020. Breaks and withheld values leave gaps. Flags mark estimated (e), provisional (p) and imputed (i) values."
+reference_period = "1995-2025 annual"
+source_edition = "Eurostat gov_10dd_edpt1 (2026-10-21), accessed 2026-12-31"
+atlas_ids = ["eurostat:gov_10dd_edpt1"]
+
+[[channels]]
+key = "tax_receipts"
+rust_ident = "TaxReceipts"
+title = "TAX RECEIPTS"
+short = "TAX"
+domain = "economy"
+collections = ["public_accounts"]
+source = "archive"
+tier = "archive_deep"
+rank = 840
+cadence = "static_archive"
+mapped = false
+requires_key = false
+provider = "eurostat"
+aliases = "eurostat eu esa general government taxes revenue compulsory social contributions production imports income wealth capital gdp s13 d2 d5 d91 gov_10a_taxag"
+description = "Compare annual tax receipts with and without compulsory social contributions for the EU and reporting countries"
+measurement_note = "Eurostat ESA general government (S13) receipts use % of GDP (PC_GDP). Total taxes (D2_D5_D91) include production and import taxes (D2), current taxes on income and wealth (D5) and capital taxes (D91). The broader total includes compulsory social contributions net of uncollectible amounts. These aggregates overlap. Avoid adding them or interpreting GDP ratios as composition shares or statutory tax rates. EU denotes EU27_2020. Breaks and withheld values leave gaps. Flags mark estimated (e), provisional (p) and imputed (i) values."
+reference_period = "1995-2025 annual"
+source_edition = "Eurostat gov_10a_taxag (2026-11-05), accessed 2026-12-31"
+atlas_ids = ["eurostat:gov_10a_taxag"]
+
+[[channels]]
+key = "treasury_debt"
+rust_ident = "TreasuryDebt"
+title = "US TREASURY DEBT"
+short = "US DEBT"
+domain = "economy"
+collections = ["public_accounts"]
+source = "archive"
+tier = "archive_deep"
+rank = 850
+cadence = "static_archive"
+mapped = false
+requires_key = false
+provider = "us_treasury"
+aliases = "us treasury fiscal service debt to the penny federal national public outstanding intragovernmental holdings usd debt_to_penny"
+description = "Track monthly US public debt outstanding, debt held by the public and intragovernmental holdings"
+measurement_note = "Debt stocks in nominal USD billions use the last reported day of each calendar month. Total public debt outstanding includes debt held by the public and intragovernmental holdings. Unavailable components remain missing. These balances are distinct from annual borrowing flows and Treasury yield curve rates."
+reference_period = "2000-01 to 2025-12 monthly"
+source_edition = "US Treasury Bureau of the Fiscal Service, Debt to the Penny, accessed 2026-12-31"
+atlas_ids = ["treasury:debt_to_penny"]
+
+[[channels]]
+key = "euro_exchange"
+rust_ident = "EuroExchange"
+title = "EURO EXCHANGE RATES"
+short = "EUR FX"
+domain = "economy"
+collections = ["public_accounts"]
+source = "archive"
+tier = "archive_deep"
+rank = 860
+cadence = "static_archive"
+mapped = false
+requires_key = false
+provider = "ecb"
+aliases = "ecb exr euro eur foreign currency fx exchange rates nominal real effective eer-40 neer reer cpi bilateral usd gbp jpy chf cad aud"
+description = "Explore monthly average euro effective exchange rate indices and bilateral quotes for six currencies"
+measurement_note = "The ECB publishes monthly average levels. EER-40 shows nominal and CPI-deflated real effective exchange rate indices (1999 Q1=100). Each bilateral series quotes units of USD, GBP, JPY, CHF, CAD or AUD per EUR. Keep the published direction and base unchanged. Monthly averages differ from percentage changes, end-of-month prices and purchasing power parities (PPP)."
+reference_period = "1999-01 to 2025-12 monthly averages"
+source_edition = "Source: ECB statistics, EXR, accessed 2026-12-31"
+atlas_ids = [
+    "ecb:EXR.M.E03.EUR.EN00.A",
+    "ecb:EXR.M.E03.EUR.ERC0.A",
+    "ecb:EXR.M.USD.EUR.SP00.A",
+    "ecb:EXR.M.GBP.EUR.SP00.A",
+    "ecb:EXR.M.JPY.EUR.SP00.A",
+    "ecb:EXR.M.CHF.EUR.SP00.A",
+    "ecb:EXR.M.CAD.EUR.SP00.A",
+    "ecb:EXR.M.AUD.EUR.SP00.A",
+]

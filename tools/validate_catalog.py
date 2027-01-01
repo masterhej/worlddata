@@ -109,11 +109,11 @@ CANONICAL_LICENSE_CLAUSE_RE = re.compile(
     r")$"
 )
 
-# Exact-fullmatch per-provider allowlist for existing commercial_ok=true operational,
-# protocol, and local computation provider licenses in manifest/providers.toml
+# Exact-fullmatch allowlist for provider-specific licenses in manifest/providers.toml
 # (never accepted by external data record triage via classify_license, and never
 # transferable to other provider IDs such as scientific data archives).
 PROVIDER_OPEN_LICENSE_ALLOWLIST: dict[str, frozenset[str]] = {
+    "ecb": frozenset({"escb public statistics reuse policy"}),
     "noaa_nexrad_iem": frozenset({"u.s. government public domain / open"}),
     "celestrak": frozenset({"public orbital elements / provider terms"}),
     "usgs_smithsonian": frozenset({"u.s. government public domain / academic"}),
@@ -184,7 +184,7 @@ def classify_provider_license(
 
     Fails closed on missing, restricted, non-commercial, unverified, or unrecognized strings
     (including any extra qualifiers appended to an otherwise open license, and any
-    operational/protocol/local allowlist string used on a non-matching provider_id).
+    provider-specific allowlist string used on a non-matching provider_id).
     """
     if provider_id is not None and (
         not isinstance(provider_id, str) or not PROVIDER_ID_RE.fullmatch(provider_id)

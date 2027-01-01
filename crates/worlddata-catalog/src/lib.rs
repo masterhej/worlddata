@@ -233,9 +233,9 @@ mod tests {
     fn registry_contains_all_domains_topics_and_channels() {
         assert_eq!(DOMAINS.len(), 7);
         assert_eq!(TOPICS.len(), 15);
-        assert_eq!(COLLECTIONS.len(), 70);
-        assert_eq!(CHANNELS.len(), 224);
-        assert_eq!(PROVIDERS.len(), 43);
+        assert_eq!(COLLECTIONS.len(), 71);
+        assert_eq!(CHANNELS.len(), 228);
+        assert_eq!(PROVIDERS.len(), 44);
 
         let radar = channel_by_key("weather_radar").expect("weather_radar");
         assert_eq!(radar.tier, Tier::Flagship);
@@ -448,6 +448,174 @@ mod tests {
     }
 
     #[test]
+    fn balances_archives_belong_to_public_accounts_and_are_searchable() {
+        let accounts = COLLECTIONS
+            .iter()
+            .find(|c| c.id == "public_accounts")
+            .expect("public_accounts");
+        assert_eq!(accounts.parents, &["transition"]);
+        assert_eq!(accounts.lead, "fiscal_balance");
+        assert_eq!(accounts.order, 71);
+
+        let balances = [
+            (
+                "fiscal_balance",
+                "FiscalBalance",
+                "eurostat",
+                "eurostat deficit",
+                "1995-2025",
+            ),
+            (
+                "tax_receipts",
+                "TaxReceipts",
+                "eurostat",
+                "compulsory contributions",
+                "1995-2025",
+            ),
+            (
+                "treasury_debt",
+                "TreasuryDebt",
+                "us_treasury",
+                "debt to the penny",
+                "2000-01 to 2025-12",
+            ),
+            (
+                "euro_exchange",
+                "EuroExchange",
+                "ecb",
+                "eer-40",
+                "1999-01 to 2025-12",
+            ),
+        ];
+        for (key, ident, provider, query, period) in balances {
+            let ch = channel_by_key(key).expect(key);
+            assert_eq!(ch.rust_ident, ident);
+            assert_eq!(ch.domain, "economy");
+            assert_eq!(ch.collections, &[accounts.id]);
+            assert_eq!(ch.provider_for(true).id, provider);
+            assert_eq!(ch.provider_meta().id, provider);
+            assert_eq!(ch.source, SourceKind::Archive);
+            assert_eq!(ch.tier, Tier::ArchiveDeep);
+            assert_eq!(ch.cadence, Cadence::StaticArchive);
+            assert!(!ch.mapped && !ch.requires_key);
+            assert!(ch.is_commercial_ready());
+            assert!(ch.reference_period.starts_with(period));
+            assert!(ch.source_edition.contains("2026-12-31"));
+            let ids: &[&str] = match key {
+                "fiscal_balance" => &["eurostat:gov_10dd_edpt1"],
+                "tax_receipts" => &["eurostat:gov_10a_taxag"],
+                "treasury_debt" => &["treasury:debt_to_penny"],
+                "euro_exchange" => &[
+                    "ecb:EXR.M.E03.EUR.EN00.A",
+                    "ecb:EXR.M.E03.EUR.ERC0.A",
+                    "ecb:EXR.M.USD.EUR.SP00.A",
+                    "ecb:EXR.M.GBP.EUR.SP00.A",
+                    "ecb:EXR.M.JPY.EUR.SP00.A",
+                    "ecb:EXR.M.CHF.EUR.SP00.A",
+                    "ecb:EXR.M.CAD.EUR.SP00.A",
+                    "ecb:EXR.M.AUD.EUR.SP00.A",
+                ],
+                _ => panic!("unexpected balances channel {key}"),
+            };
+            assert_eq!(ch.atlas_ids, ids, "{key}");
+            let hits = search_channels(query, SortMode::Logical, Facet::Archive, true);
+            assert_eq!(hits.first().copied(), Some(ch), "{query}");
+        }
+    }
+
+    #[test]
+    fn balances_measurement_guardrails() {
+        for (key, terms) in [
+            (
+                "fiscal_balance",
+                ["annual flow", "year-end stock", "PC_GDP"],
+            ),
+            (
+                "tax_receipts",
+                ["overlap", "social contributions", "PC_GDP"],
+            ),
+            (
+                "treasury_debt",
+                ["last reported day", "nominal USD billions", "missing"],
+            ),
+            ("euro_exchange", ["1999 Q1=100", "CPI-deflated", "per EUR"]),
+            (
+                "material_cycles",
+                ["material inputs", "municipal waste", "denominators"],
+            ),
+            (
+                "public_finance",
+                ["central government", "general government", "annual flow"],
+            ),
+            ("income_finance", ["annual flow", "GNI", "debt stock"]),
+        ] {
+            let note = channel_by_key(key).expect(key).measurement_note;
+            for term in terms {
+                assert!(note.contains(term), "{key} missing {term}");
+            }
+        }
+    }
+
+    #[test]
+    fn existing_channels_distinguish_measurements_and_coverage() {
+        for (key, period, source, terms) in [
+            (
+                "seismology",
+                "past week",
+                "USGS",
+                ["magnitude", "scale", "shaking intensity", "damage"],
+            ),
+            (
+                "grid_week",
+                "14-20 July 2025 UTC",
+                "Bundesnetzagentur",
+                ["MWh per quarter-hour", "MW", "power", "share"],
+            ),
+            (
+                "international_tourism",
+                "1995-2020",
+                "UN Tourism",
+                ["visits", "unique people", "USD", "share of exports"],
+            ),
+            (
+                "reef_heat",
+                "2020-2025 daily",
+                "NOAA Coral Reef Watch",
+                ["degree heating weeks", "deg C", "seven-day", "mortality"],
+            ),
+            (
+                "potomac_gauges",
+                "2026-11-24 through 2026-12-22",
+                "NWPS",
+                ["ft", "local zero", "kcfs", "observations only"],
+            ),
+        ] {
+            let ch = channel_by_key(key).expect(key);
+            assert!(ch.reference_period.contains(period), "{key}");
+            assert!(ch.source_edition.contains(source), "{key}");
+            for term in terms {
+                assert!(ch.measurement_note.contains(term), "{key} missing {term}");
+            }
+        }
+        let gauges = channel_by_key("potomac_gauges").unwrap();
+        assert!(gauges.reference_period.contains("Williamsport at 11 UTC"));
+        let quakes = channel_by_key("seismology").unwrap();
+        assert!(quakes.measurement_note.contains("HANS alert levels"));
+        assert!(quakes.measurement_note.contains("aviation color codes"));
+        for (query, key) in [
+            ("HANS volcano", "seismology"),
+            ("SMARD", "grid_week"),
+            ("RTE", "grid_week"),
+            ("UN Tourism", "international_tourism"),
+            ("CRW", "reef_heat"),
+            ("NWPS Williamsport", "potomac_gauges"),
+        ] {
+            let hits = search_channels(query, SortMode::Logical, Facet::All, false);
+            assert_eq!(hits.first().map(|ch| ch.key), Some(key), "{query}");
+        }
+    }
+
+    #[test]
     fn commercial_ok_respects_readiness_restrictions() {
         let mut total_comm = 0;
         for ch in CHANNELS {
@@ -456,7 +624,7 @@ mod tests {
                 total_comm += 1;
             }
         }
-        assert_eq!(total_comm, 220);
+        assert_eq!(total_comm, 224);
 
         let ghg = *channel_by_key("ghg_forcing").expect("ghg_forcing");
         assert!(ghg.readiness_commercial_ok);
@@ -471,7 +639,9 @@ mod tests {
         assert!(!aq.is_commercial_ok());
         assert!(aq.measurement_note.contains("PM2.5"));
         assert!(aq.measurement_note.contains("PM10"));
-        assert!(aq.measurement_note.contains("US AQI"));
+        assert!(aq.measurement_note.contains("dimensionless US AQI"));
+        assert!(aq.measurement_note.contains("ug/m3"));
+        assert!(aq.measurement_note.contains("non-commercial"));
         assert!(!aq.measurement_note.contains("O3"));
         assert!(!aq.measurement_note.contains("NO2"));
     }

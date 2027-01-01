@@ -815,8 +815,11 @@ cadence = "static_archive"
 mapped = true
 requires_key = false
 provider = "noaa_coops_ndbc"
-aliases = "river water stage network potomac dc usgs nwps little falls flood flow discharge"
+aliases = "river water stage network potomac dc usgs nwps little falls flood flow discharge NOAA Williamsport"
 description = "Follow nine gauges from Williamsport through Washington into the tidal Potomac"
+measurement_note = "Stage in feet (ft) refers to each gauge's local zero. Flow is in thousands of cubic feet per second (kcfs). The archive contains observations only and excludes forecasts."
+reference_period = "2026-11-24 through 2026-12-22 hourly UTC, except Williamsport at 11 UTC daily"
+source_edition = "NOAA National Water Prediction Service (NWPS) observed stage and flow"
 
 [[channels]]
 key = "waterway_levels"
@@ -1057,8 +1060,11 @@ cadence = "static_archive"
 mapped = true
 requires_key = false
 provider = "noaa_ncei"
-aliases = "coral heat great barrier reef bleaching warning hot spot degree heating week DHW SST Hawaii Puerto Rico"
+aliases = "coral heat great barrier reef bleaching warning hot spot degree heating week DHW SST Hawaii Puerto Rico NOAA Coral Reef Watch CRW"
 description = "Read observed heat stress and alert codes for six Pacific, Caribbean and Atlantic reef regions"
+measurement_note = "Satellite degree heating weeks (deg C wk) measure accumulated heat stress. Temperatures use deg C. The seven-day maximum alert code indicates bleaching risk. These data contain no coral counts or mortality measurements."
+reference_period = "2020-2025 daily"
+source_edition = "NOAA Coral Reef Watch regional virtual stations"
 
 [[channels]]
 key = "lake_seasons"

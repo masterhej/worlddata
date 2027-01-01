@@ -114,10 +114,20 @@ def edition_spec(edition):
             "currents",
             "currents-inputs.sha256",
         )
+    if edition == "balances":
+        from balances_books import BALANCES
+
+        return (
+            ("balances_records",),
+            ("balances.inc", "balances.z", "balances-inputs.sha256"),
+            BALANCES,
+            "balances",
+            "balances-inputs.sha256",
+        )
     raise ValueError(f"Unknown edition {edition!r}")
 
 
-EDITIONS = ("records", "atlas", "horizon", "pulse", "currents")
+EDITIONS = ("records", "atlas", "horizon", "pulse", "currents", "balances")
 
 
 def main():

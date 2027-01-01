@@ -1,5 +1,5 @@
-# Global Data Atlas family readiness ledger: Wave 3 (Horizons), Wave 4 (Planetary Pulse),
-# and queued R1/R2 candidate families. Validated by tools/validate_catalog.py.
+# Global Data Atlas family readiness ledger for implemented and queued families.
+# Validated by tools/validate_catalog.py.
 
 # --- Wave 4: Planetary Pulse (Implemented) ---
 
@@ -318,6 +318,69 @@ grade = "R1"
 commercial_ok = true
 atlas_ids = ["noaa_gml:ch4_mm_gl", "noaa_gml:n2o_mm_gl"]
 notes = "Public Domain global marine boundary layer monthly means via primary gml.noaa.gov HTTPS mirrors"
+
+# --- Wave 6: Balances (Implemented) ---
+
+[[families]]
+id = "balances_fiscal_balance"
+title = "Eurostat General Government Balance & Consolidated Gross Debt (gov_10dd_edpt1)"
+channel = "fiscal_balance"
+provider = "eurostat"
+domain = "economy"
+wave = "balances"
+status = "implemented"
+grade = "R1"
+commercial_ok = true
+atlas_ids = ["eurostat:gov_10dd_edpt1"]
+notes = "1995-2025 annual S13 net lending or borrowing (B9) and year-end debt (GD) on separate PC_GDP scales. EU27_2020 (EU) precedes reporting countries. Preserve gaps and e/p/i flags."
+
+[[families]]
+id = "balances_tax_receipts"
+title = "Eurostat General Government Taxes & Compulsory Social Contributions (gov_10a_taxag)"
+channel = "tax_receipts"
+provider = "eurostat"
+domain = "economy"
+wave = "balances"
+status = "implemented"
+grade = "R1"
+commercial_ok = true
+atlas_ids = ["eurostat:gov_10a_taxag"]
+notes = "1995-2025 annual S13 PC_GDP. D2_D5_D91 and D2_D5_D91_D61_M_D611V_D612_M_M_D613V_D614_M_D995 overlap with D2, D5 and D91. EU27_2020 (EU) precedes reporting countries. Preserve gaps and e/p/i flags."
+
+[[families]]
+id = "balances_treasury_debt"
+title = "US Treasury Fiscal Service Debt to the Penny"
+channel = "treasury_debt"
+provider = "us_treasury"
+domain = "economy"
+wave = "balances"
+status = "implemented"
+grade = "R1"
+commercial_ok = true
+atlas_ids = ["treasury:debt_to_penny"]
+notes = "2000-01 to 2025-12 debt stocks in nominal USD billions on each calendar month's last reported day. Preserve unavailable components as null."
+
+[[families]]
+id = "balances_euro_exchange"
+title = "ECB Euro Effective & Bilateral Exchange Rates (EXR)"
+channel = "euro_exchange"
+provider = "ecb"
+domain = "economy"
+wave = "balances"
+status = "implemented"
+grade = "R1"
+commercial_ok = true
+atlas_ids = [
+    "ecb:EXR.M.E03.EUR.EN00.A",
+    "ecb:EXR.M.E03.EUR.ERC0.A",
+    "ecb:EXR.M.USD.EUR.SP00.A",
+    "ecb:EXR.M.GBP.EUR.SP00.A",
+    "ecb:EXR.M.JPY.EUR.SP00.A",
+    "ecb:EXR.M.CHF.EUR.SP00.A",
+    "ecb:EXR.M.CAD.EUR.SP00.A",
+    "ecb:EXR.M.AUD.EUR.SP00.A",
+]
+notes = "1999-01 to 2025-12 published monthly averages. EER-40 nominal and CPI-deflated real indices (1999 Q1=100) precede separate bilateral series in currency units per EUR. Preserve ECB levels, series identifiers and titles without inversion, rebasing or recalculation."
 
 # --- Queued Candidate Families (R2) ---
 

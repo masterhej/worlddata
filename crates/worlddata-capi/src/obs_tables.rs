@@ -44,6 +44,10 @@ mod obs_books_raw {
         rel_path: "observations/currents.z",
         offsets: CURRENTS_OFFSETS,
     };
+    static BALANCES_BOOK: ObsBook = ObsBook {
+        rel_path: "observations/balances.z",
+        offsets: BALANCES_OFFSETS,
+    };
 
     include!(concat!(
         env!("WORLDDATA_FIXTURES_DIR"),
@@ -64,6 +68,10 @@ mod obs_books_raw {
     include!(concat!(
         env!("WORLDDATA_FIXTURES_DIR"),
         "/observations/currents.inc"
+    ));
+    include!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/observations/balances.inc"
     ));
 }
 
@@ -141,6 +149,11 @@ pub const ALL_OBS_GROUPS: &[(&str, &ObsGroup)] = &[
     ("energy_prices", &obs_books_raw::ENERGY_PRICES),
     ("air_transport", &obs_books_raw::AIR_TRANSPORT),
     ("methane_nitrous", &obs_books_raw::METHANE_NITROUS),
+    // balances.z (4)
+    ("fiscal_balance", &obs_books_raw::FISCAL_BALANCE),
+    ("tax_receipts", &obs_books_raw::TAX_RECEIPTS),
+    ("treasury_debt", &obs_books_raw::TREASURY_DEBT),
+    ("euro_exchange", &obs_books_raw::EURO_EXCHANGE),
 ];
 
 pub fn find_obs_group(channel_key: &str) -> Option<&'static ObsGroup> {

@@ -1,6 +1,6 @@
 [package]
 name = "worlddata-capi"
-description = "Panic-safe C99 ABI wrapping the full 224-channel WorldData catalog, vector maps, places, scientific fixtures, and live/demo telemetry engine"
+description = "Panic-safe C99 ABI wrapping the full WorldData catalog, vector maps, places, scientific fixtures, and live/demo telemetry engine"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

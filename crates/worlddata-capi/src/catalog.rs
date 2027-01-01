@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 //! Zero-copy static catalog backed by `OnceLock<StaticCatalog>` for ASan/LSan-clean
-//! null-terminated UTF-8 strings across all 7 domains, 15 topics, 70 collections,
-//! 43 providers, and 224 channels.
+//! null-terminated UTF-8 strings across domains, topics, collections, providers and channels.
 
 use crate::types::*;
 use std::collections::HashMap;

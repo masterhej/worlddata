@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
 #![allow(clippy::missing_safety_doc)]
 //! Panic-safe C99 Foreign Function Interface (`worlddata-capi`) wrapping the
-//! complete 224-channel WorldData catalog, static vector map layers, unified
+//! complete WorldData catalog, static vector map layers, unified
 //! places directory, host telemetry, flagship scientific fixtures, and
 //! live/demo telemetry engine. Full C pointer/ownership contracts are specified
 //! in `include/worlddata_capi.h`.
@@ -532,7 +532,7 @@ pub unsafe extern "C" fn wd_grid_fixture_get(
 }
 
 /* =========================================================================
- * 7. Universal 224-Channel Normalized Snapshot API
+ * 7. Universal Normalized Snapshot API
  * ========================================================================= */
 
 #[unsafe(no_mangle)]

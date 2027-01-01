@@ -12,8 +12,9 @@ licenses and attributions listed below. This file is generated automatically fro
 | NERC EDS CEDA / IPCC AR6 WGI Data Archive | 1 | CC BY 4.0 | Open (Commercial OK) | https://catalogue.ceda.ac.uk/ |
 | CelesTrak NORAD GP Orbital Elements | 1 | Public Orbital Elements / Provider Terms | Open (Commercial OK) | https://celestrak.org/ |
 | Climatic Research Unit, University of East Anglia (CRU) | 1 | ODbL 1.0 / DbCL 1.0 | Open (Commercial OK) | https://crudata.uea.ac.uk/ |
+| European Central Bank (ECB) | 1 | ESCB public statistics reuse policy | Open (Commercial OK) | https://data.ecb.europa.eu/data/datasets/EXR |
 | ECCC, UK Environment Agency, Greater Wellington & USDA | 6 | OGL-Canada / OGL v3.0 / CC BY 4.0 / Public Domain | Open (Commercial OK) | https://open.canada.ca/ |
-| Eurostat Official European Statistics | 17 | CC BY 4.0 / Eurostat Reuse Notice | Open (Commercial OK) | https://ec.europa.eu/eurostat |
+| Eurostat Official European Statistics | 19 | CC BY 4.0 / Eurostat Reuse Notice | Open (Commercial OK) | https://ec.europa.eu/eurostat |
 | Food and Agriculture Organization of the United Nations (FAOSTAT) | 1 | CC BY 4.0 | Open (Commercial OK) | https://www.fao.org/faostat/ |
 | Fintraffic Digitraffic, Kystverket & NOAA MarineCadastre | 4 | CC BY 4.0 / Public Domain | Open (Commercial OK) | https://www.digitraffic.fi/ |
 | GWOSC, NIST Atomic Spectra & Spitzer/STScI Spectral Archives | 4 | Public Domain / CC BY 4.0 | Open (Commercial OK) | https://gwosc.org/ |
@@ -43,7 +44,7 @@ licenses and attributions listed below. This file is generated automatically fro
 | Multi-Agency Open Science Archives (EHT, CERN, IERS, GFZ, ZTF & Partners) | 11 | Public Domain / CC BY 4.0 | Open (Commercial OK) | https://www.ncei.noaa.gov/ |
 | Public Service Status Pages & GitHub Releases | 2 | Public Status / Atom Feeds | Open (Commercial OK) | https://www.githubstatus.com/ |
 | U.S. Census Bureau, BEA & Bureau of Transportation Statistics | 5 | U.S. Government Public Domain | Open (Commercial OK) | https://www.census.gov/ |
-| U.S. Department of the Treasury | 1 | U.S. Government Public Domain | Open (Commercial OK) | https://home.treasury.gov/ |
+| U.S. Department of the Treasury | 2 | U.S. Government Public Domain | Open (Commercial OK) | https://home.treasury.gov/ |
 | User-Configured Endpoint Probe | 1 | MIT OR Apache-2.0 (User Target) | Open (Commercial OK) | https://cyberfracture.com |
 | USGS Earthquake Hazards, INTERMAGNET, NOAA & PB2002 | 4 | U.S. Government Public Domain / Academic | Open (Commercial OK) | https://earthquake.usgs.gov/ |
 | USGS Water, Volcano, Fault & Nevada Geodetic Laboratory | 10 | U.S. Government Public Domain / CC BY 4.0 | Open (Commercial OK) | https://www.usgs.gov/ |
@@ -63,10 +64,12 @@ licenses and attributions listed below. This file is generated automatically fro
   - Commercial guidance (`open`): Public GP orbital elements; cache aggressively and respect CelesTrak query-rate policies or Space-Track credentials
 - **Climatic Research Unit, University of East Anglia (CRU)** (`cru_uea`): CRU-CY v4.10 country-level monthly climate normals and historical land series (1901-2025) from the University of East Anglia (ODbL 1.0 / DbCL 1.0) — *ODbL 1.0 / DbCL 1.0* (https://crudata.uea.ac.uk/)
   - Commercial guidance (`open`): Commercial use permitted under Open Database License 1.0 / Database Contents License 1.0 with CRU UEA attribution and share-alike obligations for adapted databases
+- **European Central Bank (ECB)** (`ecb`): Source: ECB statistics. Euro foreign exchange reference rates and effective exchange rate indices from EXR, accessed 2026-12-31. — *ESCB public statistics reuse policy* (https://data.ecb.europa.eu/data/datasets/EXR)
+  - Commercial guidance (`open`): The ESCB permits free commercial reuse of official ECB statistics. Retain the source credit, original series identifiers and titles. Keep statistics and metadata unmodified and exclude third-party data. See https://www.ecb.europa.eu/stats/ecb_statistics/governance_and_quality_framework/html/usage_policy.en.html
 - **ECCC, UK Environment Agency, Greater Wellington & USDA** (`eccc_ukea_usda`): Environment and Climate Change Canada (Water Survey, CIS, CanSWE), UK Environment Agency, Greater Wellington Regional Council and USDA NRCS/AMS — *OGL-Canada / OGL v3.0 / CC BY 4.0 / Public Domain* (https://open.canada.ca/)
   - Commercial guidance (`open`): Open government hydrology, snowpack, soil and inland transport datasets; retain OGL-Canada, OGL v3.0, CC BY 4.0 and USDA attributions
-- **Eurostat Official European Statistics** (`eurostat`): European economic, demographic, energy, housing and transport statistics via Eurostat — *CC BY 4.0 / Eurostat Reuse Notice* (https://ec.europa.eu/eurostat)
-  - Commercial guidance (`open`): CC BY 4.0 official EU statistics; retain Eurostat attribution
+- **Eurostat Official European Statistics** (`eurostat`): Eurostat / European Union. European economic, demographic, energy, housing and transport statistics. General government selections (S13, PC_GDP, 1995-2025) accessed 2026-12-31 from gov_10dd_edpt1 (https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=en) and gov_10a_taxag (https://ec.europa.eu/eurostat/databrowser/view/gov_10a_taxag/default/table?lang=en). Eurostat bears no responsibility for these selections or adaptations. — *CC BY 4.0 / Eurostat Reuse Notice* (https://ec.europa.eu/eurostat)
+  - Commercial guidance (`open`): Retain Eurostat attribution, dataset links and access dates. Identify adaptations under CC BY 4.0 and the Eurostat reuse notice at https://ec.europa.eu/eurostat/help/copyright-notice
 - **Food and Agriculture Organization of the United Nations (FAOSTAT)** (`faostat`): FAOSTAT Crops and livestock products (QCL) statistical database via FAO (CC BY 4.0) — *CC BY 4.0* (https://www.fao.org/faostat/)
   - Commercial guidance (`open`): CC BY 4.0 open agricultural statistics under FAO database terms; commercial use permitted with FAOSTAT attribution
 - **Fintraffic Digitraffic, Kystverket & NOAA MarineCadastre** (`fintraffic_kystverket`): Fintraffic Digitraffic rail & maritime AIS telemetry (CC BY 4.0), Kystverket and NOAA MarineCadastre — *CC BY 4.0 / Public Domain* (https://www.digitraffic.fi/)
@@ -125,8 +128,8 @@ licenses and attributions listed below. This file is generated automatically fro
   - Commercial guidance (`open`): Public vendor status feeds and GitHub release Atom feeds
 - **U.S. Census Bureau, BEA & Bureau of Transportation Statistics** (`us_census_bea_bts`): U.S. Census Bureau Business Dynamics Statistics (BDS), Bureau of Economic Analysis (BEA) GDP/SAGDP9 accounts and BTS/CBP border crossing statistics — *U.S. Government Public Domain* (https://www.census.gov/)
   - Commercial guidance (`open`): U.S. Federal Public Domain economic and transport statistics; commercial use permitted with agency attribution
-- **U.S. Department of the Treasury** (`us_treasury`): Daily Treasury par yield curve rates XML feed — *U.S. Government Public Domain* (https://home.treasury.gov/)
-  - Commercial guidance (`open`): U.S. Federal Public Domain data; commercial use permitted
+- **U.S. Department of the Treasury** (`us_treasury`): Daily Treasury par yield curve rates XML feed and Bureau of the Fiscal Service, Debt to the Penny (monthly selections in USD billions, accessed 2026-12-31) — *U.S. Government Public Domain* (https://home.treasury.gov/)
+  - Commercial guidance (`open`): U.S. federal public domain data. Treasury Fiscal Data permits commercial reuse and redistribution under https://fiscaldata.treasury.gov/api-documentation/
 - **User-Configured Endpoint Probe** (`user_probe`): User-configured HTTP/TCP/TLS health probes targeting endpoints chosen by the operator — *MIT OR Apache-2.0 (User Target)* (https://cyberfracture.com)
   - Commercial guidance (`open`): Operator-supplied endpoints; no third-party data redistribution
 - **USGS Earthquake Hazards, INTERMAGNET, NOAA & PB2002** (`usgs_smithsonian`): Real-time earthquakes via USGS, geomagnetic observatories, volcanic advisories and PB2002 plate boundaries — *U.S. Government Public Domain / Academic* (https://earthquake.usgs.gov/)

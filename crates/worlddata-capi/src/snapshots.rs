@@ -1807,7 +1807,8 @@ fn build_deterministic_snapshot(
         }
         "logs" | "pulse_log" => {
             b.push_line(format!(
-                "[{epoch}] INFO  telemetry.bus — 224 channels synchronized"
+                "[{epoch}] INFO  telemetry.bus — {} channels synchronized",
+                worlddata_catalog::CHANNELS.len()
             ));
             b.push_line(format!(
                 "[{epoch}] OK    guardrail.commercial — attribution verified"

@@ -2,7 +2,7 @@
 /*
  * WorldData C99 Foreign Function Interface (worlddata-capi)
  *
- * Panic-safe C ABI exposing the complete 224-channel WorldData catalog,
+ * Panic-safe C ABI exposing the complete WorldData catalog,
  * static vector map layers, unified global places directory, host/hardware
  * telemetry, scientific binary fixtures, and normalized live/demo snapshots.
  */
@@ -100,8 +100,7 @@ void wd_engine_request_poll(wd_engine_t* engine, const char* channel_key);
 uint32_t wd_engine_poll_dirty(wd_engine_t* engine, uint32_t* out_indices, uint32_t cap);
 
 /* =========================================================================
- * 2. Static Zero-Copy Catalog (7 domains, 15 topics, 70 collections,
- *    43 providers, 224 channels)
+ * 2. Static Zero-Copy Catalog
  * ========================================================================= */
 
 typedef struct wd_domain_t {
@@ -348,7 +347,7 @@ int32_t wd_saturn_uvis_get(wd_saturn_view_t* out);
 int32_t wd_grid_fixture_get(const char* channel_key, int32_t place_idx, wd_grid_view_t* out);
 
 /* =========================================================================
- * 7. Universal 224-Channel Normalized Snapshot API
+ * 7. Universal Normalized Snapshot API
  * ========================================================================= */
 
 typedef struct wd_snapshot_meta_t {

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0
-//! Lazy `OnceLock`-cached decoders for all 151 WorldData `Archive` channels:
-//! - 68 Observation Book channels (`observations/{records,atlas,horizon,pulse,currents}.z`)
-//! - 33 WDI Country Matrix channels (`atlas/annual.z` + `observations/{economic,indicators,prices,pulse-world,currents-world}.z`)
-//! - 6 Atlas Binary Pack channels (`monthly.z`, `climate.z`, `sections.z`, `spectra.z`)
-//! - 44 Standalone Scientific Fixture channels (`archives_standalone.rs`)
+//! Lazy `OnceLock`-cached decoders for WorldData `Archive` channels.
+//! - Observation books indexed by `obs_tables::ALL_OBS_GROUPS`
+//! - WDI country matrices (`atlas/annual.z` + `observations/{economic,indicators,prices,pulse-world,currents-world}.z`)
+//! - Atlas binary packs (`monthly.z`, `climate.z`, `sections.z`, `spectra.z`)
+//! - Standalone scientific fixtures (`archives_standalone.rs`)
 
 use crate::archives_standalone::acquire_standalone_archive;
 use crate::fixtures::{read_fixture_bytes, read_fixture_zlib};
@@ -19,7 +19,7 @@ use std::sync::{Mutex, OnceLock};
 use worlddata_model::codec::try_inflate_zlib;
 
 /* =========================================================================
- * 1. Observation Books (`records.z`, `atlas.z`, `horizon.z`, `pulse.z`, `currents.z`)
+ * 1. Observation Books
  * ========================================================================= */
 
 static OBS_BOOK_BYTES: OnceLock<Mutex<HashMap<&'static str, &'static [u8]>>> = OnceLock::new();
@@ -52,6 +52,8 @@ struct ObsFieldJson {
     name: String,
     unit: String,
     values: Vec<Option<f64>>,
+    #[serde(default)]
+    flags: Vec<String>,
     #[serde(default)]
     power: Vec<Vec<u8>>,
 }
@@ -115,9 +117,16 @@ fn decode_obs_group(
         ));
     }
 
+    let balances = group.book.rel_path == "observations/balances.z";
     for field in &page.series {
         let mut xs = Vec::new();
         let mut ys = Vec::new();
+        let mut latest_label = None;
+        let mut qualifiers = [
+            ('p', "provisional", Vec::new()),
+            ('e', "estimated", Vec::new()),
+            ('i', "imputed", Vec::new()),
+        ];
         for (i, opt_v) in field.values.iter().enumerate() {
             if let (Some(&xv), Some(yv)) = (page.x.get(i), *opt_v)
                 && xv.is_finite()
@@ -125,16 +134,37 @@ fn decode_obs_group(
             {
                 xs.push(xv);
                 ys.push(yv);
+                if balances {
+                    // Labels and flags include the gaps omitted from the numeric view.
+                    latest_label = page.labels.get(i);
+                    if let (Some(label), Some(flags)) = (latest_label, field.flags.get(i)) {
+                        for (code, _, dates) in &mut qualifiers {
+                            if flags.contains(*code) {
+                                dates.push(label.as_str());
+                            }
+                        }
+                    }
+                }
             }
         }
         if let Some(&last_y) = ys.last() {
+            let date = latest_label.map_or_else(String::new, |label| format!("{label}, "));
             b.push_line(format!(
-                "{}: {:.3} {} ({} valid readings)",
+                "{}: {:.3} {} ({date}{} valid readings)",
                 field.name,
                 last_y,
                 field.unit,
                 ys.len()
             ));
+            for (code, meaning, dates) in qualifiers {
+                if !dates.is_empty() {
+                    b.push_line(format!(
+                        "{} — {meaning} ({code}) {}",
+                        field.name,
+                        dates.join(", ")
+                    ));
+                }
+            }
         }
         b.push_series(&field.name, &field.unit, xs, ys);
 
@@ -668,7 +698,16 @@ fn decode_stellar_spectra(place_idx: i32) -> Option<WdSnapshot> {
 
 pub fn acquire_archive_snapshot(channel_key: &str, place_idx: i32) -> Option<WdSnapshot> {
     if let Some(obs_group) = find_obs_group(channel_key) {
-        return decode_obs_group(channel_key, obs_group, place_idx);
+        // None would let the engine substitute demo readings for a missing or corrupt book.
+        return Some(
+            decode_obs_group(channel_key, obs_group, place_idx).unwrap_or_else(|| {
+                let mut b = SnapshotBuilder::new(channel_key, "Observation archive", "ERR");
+                b.error_msg =
+                    format!("Could not read or decode the observation archive for {channel_key}");
+                b.push_line(b.error_msg.clone());
+                b.finish()
+            }),
+        );
     }
     if let Some(wdi_group) = find_wdi_group(channel_key) {
         return decode_wdi_group(channel_key, wdi_group, place_idx);

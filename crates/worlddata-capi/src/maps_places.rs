@@ -566,7 +566,7 @@ pub fn places() -> &'static PlacesCatalog {
         push_place_slice(&mut entries, "ocean_sections", goship_sections::places());
         push_place_slice(&mut entries, "stellar_spectra", spitzer_spectra::places());
 
-        // 4. All 68 Observation Book channels (stations, floats, glaciers, wells, stars, regions)
+        // 4. Observation Book channels, including reporting countries and currencies
         for &(ch_key, group) in ALL_OBS_GROUPS {
             push_place_slice(&mut entries, ch_key, group.places);
         }

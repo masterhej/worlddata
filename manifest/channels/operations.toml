@@ -100,8 +100,11 @@ cadence = "realtime"
 mapped = true
 requires_key = false
 provider = "usgs_smithsonian"
-aliases = "quake earthquakes seismic tectonic plate fault"
+aliases = "quake earthquakes seismic tectonic plate fault USGS HANS volcano"
 description = "Earthquakes, active & subsea volcanoes, tectonic plate shifts"
+measurement_note = "Earthquake magnitude describes event size on the reported scale. Local shaking intensity and damage vary by site. USGS HANS alert levels and aviation color codes describe elevated volcanic activity separately."
+reference_period = "Past day (M2.5+) and past week (M4.5+) for earthquakes, current volcano reports"
+source_edition = "USGS earthquake summaries and HANS / NASA EONET / GDACS / PB2002"
 
 [[channels]]
 key = "global_threats"
@@ -271,9 +274,9 @@ cadence = "hourly"
 mapped = true
 requires_key = false
 provider = "open_meteo"
-aliases = "air quality smog aqi particles pm25"
+aliases = "air quality smog aqi particles pm25 pm10 CAMS"
 description = "Modeled air pollution: US AQI and particles"
-measurement_note = "CAMS ENSEMBLE modeled gridded particulate concentrations (PM2.5 and PM10 in ug/m3) and derived US AQI differ from local regulatory ground monitors; Open-Meteo hosted API is non-commercial."
+measurement_note = "CAMS ENSEMBLE modeled gridded particulate mass concentrations (PM2.5 and PM10 in ug/m3) and the derived dimensionless US AQI differ from local regulatory ground monitor readings. The Open-Meteo hosted API is non-commercial."
 reference_period = "Hourly live model forecast"
 source_edition = "Open-Meteo / CAMS ENSEMBLE"
 atlas_ids = ["cams:air_quality_hourly"]
